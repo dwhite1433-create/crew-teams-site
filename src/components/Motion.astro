@@ -1,0 +1,63 @@
+---
+// Scroll-in animations, modeled on the CareTeams.ai (Wix) entrances:
+//  - float: fade in while rising 60px (1s, ease-in-out-sine) for text and cards
+//  - reveal: a left-to-right wipe (1.2s) for large photos
+// Siblings stagger by 0.1s. Content is never hidden without JavaScript, and nothing
+// animates for visitors who ask their device for reduced motion.
+---
+<script is:inline>
+(function () {
+  var FLOAT = [
+    'main h1', 'main h2', 'main .lede', 'main .eyebrow', 'main .kicker', 'main .crumb', 'main .cap-verb', 'main .btn-row',
+    '.pains > *', '.caps > *', '.pillars > *', '.feats > *', '.conn > *', '.roles > *', '.beliefs > *', '.inds > *',
+    '.cases > *', '.tech > *', '.types > *', '.does > *', '.principles > *', '.flows > *', '.more > *', '.halves > *',
+    '.steps > li', '.loop > li', '.journey > li', '.groups > *', '.ag-list > *', '.priv-list > *', '.sms-facts > *',
+    '.cari-facts > *', '.proof-stats > *', '.why-stats > *', '.epo-grid > *', '.stack > .layer', '.flow-col', '.flow-core',
+    '.phone', '.shield', '.paycard', '.hub', '.calc', '.person', '.p-form', '.demo-form', '.faqs > *', '.jump'
+  ];
+  var REVEAL = ['.hero-media img', '.t-media img', '.mod-img', '.field-media img'];
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce || !('IntersectionObserver' in window)) return;
+
+  var f = FLOAT.join(','), r = REVEAL.join(',');
+  var css =
+    '.motion :is(' + f + '):not(.in){opacity:0;transform:translateY(60px)}' +
+    '.motion :is(' + f + '){transition:opacity 1s cubic-bezier(.445,.05,.55,.95),transform 1s cubic-bezier(.445,.05,.55,.95);transition-delay:var(--md,0s)}' +
+    '.motion :is(' + r + '):not(.in){clip-path:inset(0 100% 0 0)}' +
+    '.motion :is(' + r + '){transition:clip-path 1.2s cubic-bezier(.645,.045,.355,1);transition-delay:var(--md,0s)}' +
+    '@media print{.motion *{opacity:1!important;transform:none!important;clip-path:none!important}}';
+  var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
+  document.documentElement.classList.add('motion');
+
+  function start() {
+    var els = Array.prototype.slice.call(document.querySelectorAll(f + ',' + r));
+    // Don't animate an element that sits inside another animated element.
+    els = els.filter(function (el) { var p = el.parentElement && el.parentElement.closest(f + ',' + r); return !p; });
+    // Watch a stand-in where the element itself can't be seen yet: a photo hidden by its
+    // wipe has no visible area, and items in a sideways-scrolling row may sit off-screen.
+    var watched = new Map();
+    function watchFor(el) {
+      if (el.matches(r)) return el.parentElement;
+      var row = el.closest('.journey'); if (row) return row;
+      return el;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        (watched.get(e.target) || []).forEach(function (t) { t.classList.add('in'); });
+        io.unobserve(e.target);
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
+    els.forEach(function (el) {
+      // Stagger siblings that animate together, e.g. a row of cards.
+      var i = 0, s = el.previousElementSibling;
+      while (s) { if (els.indexOf(s) > -1) i++; s = s.previousElementSibling; }
+      el.style.setProperty('--md', (0.1 + Math.min(i, 6) * 0.1).toFixed(1) + 's');
+      var w = watchFor(el);
+      if (!watched.has(w)) { watched.set(w, []); io.observe(w); }
+      watched.get(w).push(el);
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+})();
+</script>
