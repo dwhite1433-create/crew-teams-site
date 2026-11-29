@@ -1,10 +1,12 @@
 ---
 const { active = '' } = Astro.props;
 const items = [
-  { k: 'hire', label: 'Hire & Onboard', href: '/hire-onboard/' },
   { k: 'platform', label: 'Platform', href: '/platform/', children: [
-    { k: 'verify', label: 'Verify™ · Biometric Time & Attendance', href: '/verify/' },
+    { k: 'hire', label: 'Hire & Onboard', href: '/hire-onboard/' },
+    { k: 'verify', label: 'Verify™ · Time & Attendance', href: '/verify/' },
     { k: 'comply', label: 'Compliance Shield™', href: '/compliance-shield/' },
+    { k: 'schedule', label: 'Schedule & Fill', href: '/schedule/' },
+    { k: 'pay', label: 'Pay', href: '/pay/' },
     { k: 'mobilize', label: 'Mobilize™ · The Crew App', href: '/mobilize/' },
     { k: 'cari', label: 'CARI™ · Agentic AI', href: '/cari/' },
     { k: 'studio', label: 'Workflow Studio', href: '/workflow-studio/' },
@@ -14,7 +16,7 @@ const items = [
   { k: 'start', label: 'Get Started', href: '/get-started/' },
   { k: 'demo', label: 'Request a demo', href: '/see-it-live/' },
 ];
-const platformKeys = ['platform','verify','comply','mobilize','cari','studio','integrations'];
+const platformKeys = ['platform','hire','verify','comply','schedule','pay','mobilize','cari','studio','integrations'];
 ---
 <div class="a-subnav">
   <div class="a-wrap a-subnav-inner">
