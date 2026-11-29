@@ -1,0 +1,69 @@
+---
+// Illustrative console view with CARI's panel open (demo data). Matches the Baytown story in CariConvo.
+const rows = [
+  { c: 'Gulf Coast Electric', h: '1,180', p: '+0 h', s: 'ok' },
+  { c: 'Bayou Mechanical', h: '960', p: '+9 h', s: 'warn' },
+  { c: 'Delta Steel · Crew 4', h: '410', p: '+31 h', s: 'bad', focus: true },
+  { c: 'Site B civil', h: '720', p: '+0 h', s: 'ok' },
+];
+---
+<figure class="cc" aria-label="Illustrative CrewTeams console with the CARI panel open, using demo data">
+  <div class="cc-top">
+    <span class="cc-brand">CrewTeams console</span>
+    <span class="cc-scope">Baytown site · this week</span>
+    <span class="cc-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="18" height="18"><path d="M12 3a9 9 0 1 0 6.4 15.4L21 21l-1-4.2A9 9 0 0 0 12 3z" fill="#7FD3C9"/><path d="M12 7.5l1.1 2.9 2.9 1.1-2.9 1.1L12 15.5l-1.1-2.9L8 11.5l2.9-1.1z" fill="#0B1F33"/></svg>
+    </span>
+  </div>
+  <div class="cc-body">
+    <div class="cc-main">
+      <div class="cc-h"><b>Overtime forecast by crew</b><span>Projected to Sunday · against plan</span></div>
+      <div class="cc-kpi"><b>+40 h</b><span>overtime above plan</span></div>
+      <ul class="cc-rows">
+        {rows.map(r => <li class={r.focus ? 'cc-focus' : ''}><span class="cc-c">{r.c}</span><span class="cc-hrs">{r.h} h</span><span class={`cc-p cc-${r.s}`}>{r.p}</span></li>)}
+      </ul>
+    </div>
+    <aside class="cc-panel">
+      <div class="cc-ph"><span class="cc-av">C</span><b>CARI</b></div>
+      <div class="cc-msg">Six workers on Crew 4 pass 40 hours by Thursday at this pace, 31 overtime hours over plan.</div>
+      <div class="cc-msg">Site B civil has four qualified workers with room. I’ve drafted Friday’s swap for the superintendent. Send it?</div>
+      <div class="cc-acts"><span class="cc-b1">Send swap</span><span class="cc-b2">Not now</span></div>
+      <div class="cc-log">Every message and action is logged</div>
+    </aside>
+  </div>
+  <figcaption>Illustrative · demo data</figcaption>
+</figure>
+<style>
+  .cc { margin: 0 0 4px; background: #fff; border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 14px 40px rgba(17,35,55,.14); overflow: hidden; font-size: .85rem; }
+  .cc-top { display: flex; align-items: center; gap: 10px; padding: 10px 14px; background: #0B1F33; color: #fff; }
+  .cc-brand { font-weight: 700; }
+  .cc-brand sup { font-size: .6em; }
+  .cc-scope { font-size: .78rem; opacity: .75; }
+  .cc-icon { margin-left: auto; width: 30px; height: 30px; border-radius: 8px; display: grid; place-items: center; background: #1C3350; outline: 2px solid #7FD3C9; }
+  .cc-body { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
+  .cc-main { padding: 14px; display: grid; gap: 10px; align-content: start; }
+  .cc-h { display: grid; gap: 2px; }
+  .cc-h span, .cc-kpi span { color: var(--muted); font-size: .76rem; }
+  .cc-kpi { display: flex; align-items: baseline; gap: 8px; }
+  .cc-kpi b { font-size: 1.5rem; color: #9A4A00; }
+  .cc-rows { list-style: none; margin: 0; padding: 0; display: grid; }
+  .cc-rows li { display: grid; grid-template-columns: 1fr auto 52px; gap: 8px; align-items: center; padding: 7px 6px; border-top: 1px solid var(--line); }
+  .cc-c { font-weight: 600; }
+  .cc-hrs { color: var(--muted); font-size: .78rem; }
+  .cc-p { text-align: center; font-weight: 700; font-size: .75rem; border-radius: 4px; padding: 3px 0; }
+  .cc-ok { background: #E9FBF0; color: #1E6B2E; }
+  .cc-warn { background: #FFF1E6; color: #9A4A00; }
+  .cc-bad { background: #FDE8E4; color: #C02B0A; }
+  .cc-focus { background: #FFF8F2; box-shadow: inset 3px 0 0 #C02B0A; }
+  .cc-panel { background: #F4F6FA; border-left: 1px solid var(--line); padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+  .cc-ph { display: flex; align-items: center; gap: 8px; }
+  .cc-av { width: 24px; height: 24px; border-radius: 7px; background: #0B1F33; color: #7FD3C9; display: grid; place-items: center; font-weight: 800; font-size: .72rem; }
+  .cc-msg { background: #fff; border-radius: 10px; padding: 8px 10px; line-height: 1.4; box-shadow: 0 1px 2px rgba(17,35,55,.06); }
+  .cc-acts { display: flex; gap: 6px; }
+  .cc-acts span { font-weight: 700; font-size: .78rem; border-radius: 6px; padding: 7px 10px; }
+  .cc-b1 { background: #1E63A5; color: #fff; }
+  .cc-b2 { background: #fff; color: #1E63A5; border: 1px solid #C9CDD6; }
+  .cc-log { color: var(--muted); font-size: .72rem; }
+  .cc figcaption { font-size: .72rem; color: var(--muted); padding: 6px 14px 8px; border-top: 1px solid var(--line); }
+  @media (max-width: 560px) { .cc-body { grid-template-columns: 1fr; } .cc-panel { border-left: 0; border-top: 1px solid var(--line); } }
+</style>

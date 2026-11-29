@@ -1,0 +1,58 @@
+---
+// Illustrative console: per-capability choice of CrewTeams or the customer's own system (demo data).
+const rows = [
+  { a: 'Workers & HR record', who: 'yours', sys: 'ADP', flow: 'Workers in · hourly' },
+  { a: 'Hiring', who: 'wc', flow: 'Apply by text, offers' },
+  { a: 'Onboarding', who: 'wc', flow: 'Construction pair' },
+  { a: 'Time & face check', who: 'wc', flow: 'Phone + wall clock' },
+  { a: 'Scheduling', who: 'wc', flow: 'Open shifts by tier' },
+  { a: 'Payroll', who: 'yours', sys: 'ADP', flow: 'Verified hours out · Mon 6 AM' },
+  { a: 'Job cost', who: 'yours', sys: 'Sage 300 CRE', flow: 'Cost codes in · nightly' },
+];
+---
+<figure class="cf" aria-label="Illustrative CrewTeams console configuration screen, using demo data">
+  <div class="cf-top"><span class="cf-brand">CrewTeams console</span><span class="cf-scope">Settings · Keystone Builders</span></div>
+  <div class="cf-body">
+    <div class="cf-h"><b>Who runs what</b><span>Pick CrewTeams or keep your system, per capability</span></div>
+    <ul class="cf-rows">
+      {rows.map(r => (
+        <li>
+          <span class="cf-a">{r.a}</span>
+          <span class="cf-seg"><span class={r.who === 'wc' ? 'on' : ''}>CrewTeams</span><span class={r.who === 'yours' ? 'on' : ''}>{r.sys ?? 'Your system'}</span></span>
+          <span class="cf-flow">{r.flow}</span>
+        </li>
+      ))}
+    </ul>
+    <div class="cf-rules">
+      <div><b>Pay rules</b><span>Texas overtime · prevailing wage · 30-min meal after 5 h</span></div>
+      <span class="cf-edit">Edit rules</span>
+    </div>
+    <div class="cf-foot"><span class="cf-dot"></span>Configured, not coded · last test with a real pay period passed</div>
+  </div>
+  <figcaption>Illustrative · demo data</figcaption>
+</figure>
+<style>
+  .cf { margin: 0; background: #fff; border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 14px 40px rgba(17,35,55,.14); overflow: hidden; font-size: .84rem; }
+  .cf-top { display: flex; align-items: center; gap: 10px; padding: 10px 14px; background: #0B1F33; color: #fff; }
+  .cf-brand { font-weight: 700; }
+  .cf-brand sup { font-size: .6em; }
+  .cf-scope { margin-left: auto; font-size: .78rem; opacity: .75; }
+  .cf-body { padding: 14px; display: grid; gap: 10px; }
+  .cf-h { display: grid; gap: 2px; }
+  .cf-h span { color: var(--muted); font-size: .76rem; }
+  .cf-rows { list-style: none; margin: 0; padding: 0; }
+  .cf-rows li { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "a seg" "flow seg"; column-gap: 10px; align-items: center; padding: 7px 0; border-top: 1px solid var(--line); }
+  .cf-a { grid-area: a; font-weight: 600; }
+  .cf-flow { grid-area: flow; color: var(--muted); font-size: .74rem; }
+  .cf-seg { grid-area: seg; display: inline-flex; background: #EEF1F6; border-radius: 7px; padding: 2px; gap: 2px; }
+  .cf-seg span { font-size: .72rem; font-weight: 700; padding: 5px 8px; border-radius: 5px; color: #5B6474; white-space: nowrap; }
+  .cf-seg span.on { background: #fff; color: #1E63A5; box-shadow: 0 1px 2px rgba(17,35,55,.15); }
+  .cf-rules { display: flex; align-items: center; gap: 10px; background: #E8FBFE; border-radius: 8px; padding: 9px 10px; }
+  .cf-rules div { display: grid; gap: 2px; }
+  .cf-rules b { color: #0F4450; }
+  .cf-rules span { font-size: .74rem; color: #3D4555; }
+  .cf-edit { margin-left: auto; font-weight: 700; font-size: .74rem; color: #1E63A5 !important; border: 1px solid #C9CDD6; background: #fff; border-radius: 6px; padding: 6px 9px; white-space: nowrap; }
+  .cf-foot { display: flex; align-items: center; gap: 8px; font-size: .74rem; color: var(--muted); }
+  .cf-dot { width: 8px; height: 8px; border-radius: 50%; background: #2E8B13; flex: none; }
+  .cf figcaption { font-size: .72rem; color: var(--muted); padding: 6px 14px 8px; border-top: 1px solid var(--line); }
+</style>

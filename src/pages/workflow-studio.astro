@@ -1,0 +1,57 @@
+---
+import Layout from '../layouts/Site.astro';
+import PageHero from '../components/PageHero.astro';
+import Faq from '../components/Faq.astro';
+import StudioEditor from '../components/StudioEditor.astro';
+import StudioBlocked from '../components/StudioBlocked.astro';
+const processes = [
+  { t: 'Hiring', d: 'Openings, applications by text, screening and offers, handed straight to onboarding.' },
+  { t: 'Onboarding', d: 'Forms, credentials, safety and site steps until each new hire is cleared to work.' },
+  { t: 'Credential renewals', d: 'Expiring cards found early, new photos requested and checked before anyone is blocked at clock-in.' },
+  { t: 'Incidents & injuries', d: 'A report from the field, the follow-up and the paperwork, on one board with deadlines.' },
+  { t: 'Pay disputes', d: 'A worker’s question about hours or pay, routed, answered and recorded.' },
+  { t: 'Offboarding & rehire', d: 'Final steps when someone leaves, and a fast path back for the people you want again.' },
+];
+const how = [
+  { t: 'Stages and steps', d: 'Lay out the process the way your team runs it. Each step has an owner, a status and a place on the board.' },
+  { t: 'Rules that hold the line', d: 'Someone moves on only when the required steps are done and the rules pass, such as a current OSHA-10 card.' },
+  { t: 'Deadlines that warn early', d: 'I-9 in three business days, a safety course before the first shift: each step can carry a clock that warns before it’s missed.' },
+  { t: 'Follow-up on its own', d: 'Texts in each worker’s language, document requests and hand-offs to the next workflow, triggered by what happens.' },
+  { t: 'Versions you can trust', d: 'Publish a change in minutes. People already in progress finish on the version they started.' },
+  { t: 'One live board', d: 'Every person in every stage, with time in stage, bottlenecks and missed deadlines in view.' },
+];
+const who = [
+  { t: 'Start from templates', d: 'Your workflows start from proven templates for your industry, set up with our team around your policies and your state’s rules.' },
+  { t: 'Your admins adjust', d: 'Add a step, change a deadline or a message without a ticket. Who can change what is set by role.' },
+  { t: 'Workers see their next step', d: 'On their phone, in their language: “3 of 5 done · Next: upload your OSHA-10 card.”' },
+];
+const faqs = [
+  { q: 'Do we need IT to change a workflow?', a: 'No. Workflows are configured, not coded. An admin with the right role can add a stage, change a deadline or edit a message, then publish.' },
+  { q: 'What happens to people already in a workflow when we change it?', a: 'They finish on the version they started, so nobody is caught halfway between two processes. New people start on the new version.' },
+  { q: 'Can a manager push someone through anyway?', a: 'Yes, if their role allows it. An override needs a reason and is recorded with who, when and why, so the file still holds up in an audit.' },
+];
+---
+<Layout section={true} active="studio" title="Workflow Studio | CrewTeams">
+  <PageHero eyebrow="Workflow Studio" title="Every process, your way. Configured, not coded." lede="Workflow Studio is where hiring, onboarding, renewals and every other people process are built: stages, steps, rules, deadlines and automatic texts. Your team changes them in minutes, without a software project.">
+    <div slot="aside"><StudioEditor /></div>
+  </PageHero>
+  <section class="section soft"><div class="wrap"><span class="eyebrow">One engine, any process</span><h2>Every people process on its own board.</h2><div class="feat">{processes.map(p => <div><h3>{p.t}</h3><p>{p.d}</p></div>)}</div></div></section>
+  <section class="section"><div class="wrap"><span class="eyebrow">How it works</span><h2>Built from the way your team already works.</h2><div class="feat">{how.map(f => <div><h3>{f.t}</h3><p>{f.d}</p></div>)}</div></div></section>
+  <section class="section soft"><div class="wrap ws-two">
+    <div><span class="eyebrow">Guardrails</span><h2>Nobody skips a step by accident.</h2><p class="lede">When a move breaks a rule, the board says why in plain words and offers the fix. A manager can still decide, with a reason that’s kept on file.</p>
+      <ul class="ws-points"><li><b>Plain reasons.</b> “OSHA-10 expired Oct 30”, not an error code.</li><li><b>The fix, one tap away.</b> Ask the worker for what’s missing, in their language.</li><li><b>Every change recorded.</b> Moves, overrides and edits, with who, when and why.</li></ul>
+    </div>
+    <StudioBlocked />
+  </div></section>
+  <section class="section"><div class="wrap"><span class="eyebrow">Who changes what</span><h2>Start from a template. Make it yours.</h2><div class="feat">{who.map(f => <div><h3>{f.t}</h3><p>{f.d}</p></div>)}</div></div></section>
+  <section class="section soft"><div class="wrap ws-tpl"><div><span class="eyebrow">Template library</span><h2>Start from a workflow that already works.</h2><p class="lede">Ready-made hiring, onboarding and renewal workflows for construction, healthcare and manufacturing, in linked pairs.</p></div><a class="a-btn a-btn-blue" href="/hire-onboard/#templates"><span class="a-arrow">→</span>See the templates</a></div></section>
+  <Faq items={faqs} title="What operators ask about Workflow Studio." />
+</Layout>
+<style>
+  .ws-two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 44px; align-items: center; }
+  @media (max-width: 900px) { .ws-two { grid-template-columns: 1fr; gap: 24px; } }
+  .ws-points { list-style: none; padding: 0; margin: 18px 0 0; display: grid; gap: 10px; color: var(--muted); }
+  .ws-points b { color: var(--ink, #0B1F33); }
+  .ws-tpl { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+  .ws-tpl .lede { margin-bottom: 0; }
+</style>

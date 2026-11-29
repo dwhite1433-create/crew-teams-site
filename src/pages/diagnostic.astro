@@ -1,0 +1,460 @@
+---
+import Layout from '../layouts/Site.astro';
+import Sources from '../components/Sources.astro';
+import { sources } from '../data/sources.js';
+const S = sources(['apa', 'nucleus', 'irs_7220', 'wotc_kpmg', 'wotc_elig', 'wotc_cleared', 'wotc_bill', 'osha_pen', 'dol_whd', 'abc']);
+const sup = (id) => S.n(id);
+---
+<Layout section={true} active="start" cta={false} title="Field labor savings diagnostic | CrewTeams">
+<div class="dg">
+  <section class="dg-hero">
+    <div class="a-wrap">
+      <p class="a-kicker">Field labor savings diagnostic · CrewTeams</p>
+      <h1>What is your field labor savings opportunity with CrewTeams?</h1>
+      <p class="dg-answer" id="headline">Recoverable value: <span class="n">—</span> a year</p>
+      <p class="dg-lede">Follows a field worker from hire to exit, sized against your own payroll and scored on how your sites run today. Cash savings come first, tax credits count only if you enter them, and the cost of CrewTeams is netted out, so the number a CFO sees is the number that survives a challenge.</p>
+
+      <div class="kpis" aria-live="polite">
+        <div class="kpi hero"><span>Net value, year 1</span><b id="k-net">—</b><em id="k-net-sub">—</em></div>
+        <div class="kpi"><span>Cash savings alone</span><b id="k-cash">—</b><em id="k-cash-sub">—</em></div>
+        <div class="kpi"><span>Return on CrewTeams</span><b id="k-roi">—</b><em>gross value ÷ year-1 cost</em></div>
+        <div class="kpi"><span>Payback</span><b id="k-pay">—</b><em>on cash savings only</em></div>
+      </div>
+
+      <div class="scen">
+        <span>Scenario</span>
+        <div class="seg" role="group" aria-label="Scenario">
+          <button type="button" data-s="low">Conservative</button>
+          <button type="button" data-s="base" aria-pressed="true">Base</button>
+          <button type="button" data-s="high">Stretch</button>
+        </div>
+        <span class="scen-note" id="scen-note"></span>
+      </div>
+    </div>
+  </section>
+
+  <div class="a-wrap">
+    <div class="grid">
+      <div class="col">
+        <section class="panel">
+          <h2>The basis</h2>
+          <p class="sub-h">Workforce</p>
+          <div class="fields">
+            <div><label for="co">Company</label><input type="text" id="co" placeholder="Company name"></div>
+            <div><label for="w">Field workers</label><input type="number" id="w" value="320" min="1" step="10"></div>
+            <div><label for="r">Average wage / hr ($)</label><input type="number" id="r" value="34" min="1" step="1"></div>
+            <div><label for="h">Paid hours / week</label><input type="number" id="h" value="45" min="1" max="80" step="1"></div>
+            <div><label for="turn">Annual turnover %</label><input type="number" id="turn" value="55" min="0" max="300" step="5"></div>
+            <div><label for="hires">Field hires / year</label><input type="number" id="hires" value="176" min="0" step="5"></div>
+          </div>
+          <div class="fields">
+            <div><label for="pwa">Clean&#8209;energy tax credits claimed / yr ($)</label><input type="number" id="pwa" value="0" min="0" step="50000"></div>
+          </div>
+          <label class="toggle"><input type="checkbox" id="nocred" checked> We claim no clean-energy tax credits</label>
+          <p class="hint">Turnover and hires are linked; set whichever you know. Clean-energy credits apply to work on qualifying energy and data-center projects. Under the 2025 law, wind and solar qualify only if construction began by July 4, 2026 (or the project is in service by the end of 2027), and 179D only for buildings that began construction by June 30, 2026. Tick the box if you don’t claim them, and the two credit lines fall away.</p>
+          <div class="basis-out"><span>Annual field payroll</span><b id="payroll">—</b></div>
+        </section>
+        <div id="dims" class="col"></div>
+      </div>
+
+      <aside class="side">
+        <section class="panel">
+          <h2>Value bridge, year 1</h2>
+          <ul class="bridge" id="bridge"></ul>
+          <div class="btns">
+            <button class="a-btn a-btn-blue dg-btn" id="copy" type="button"><span class="a-arrow">→</span>Copy CFO summary</button>
+            <button class="dg-plain" id="reset" type="button">Reset</button>
+            <span class="copied" id="copied" hidden>Copied</span>
+          </div>
+        </section>
+        <section class="panel">
+          <h2>So what</h2>
+          <p class="so-what" id="sowhat"></p>
+        </section>
+      </aside>
+    </div>
+
+    <section class="block">
+      <h2>Where to start</h2>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>Lever</th><th>Type</th><th>Evidence</th><th class="r">Value</th><th>Wave</th><th>Why this order</th></tr></thead>
+          <tbody id="rank"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="block">
+      <h2>Prove it in 90 days</h2>
+      <div class="plan">
+        <div class="step"><p class="stage">Days 0–30 · Baseline</p><h3>Measure before we move</h3>
+          <ul><li>Pick two sites: one tightly run, one loose</li><li>Run CrewTeams capture alongside the current clock</li><li>Pull 90 days of payroll and apprentice hours for the same crews</li></ul>
+          <p class="exit">Exit: a measured gap per site, signed off by your payroll lead</p></div>
+        <div class="step"><p class="stage">Days 31–60 · Capture</p><h3>Switch over and bank the cash</h3>
+          <ul><li>CrewTeams becomes the system of record on both sites</li><li>Daily ratio alerts live on any crew of four or more</li><li>Screening and training records attached to every new hire</li></ul>
+          <p class="exit">Exit: paid hours reconciled to on-site presence, week over week</p></div>
+        <div class="step"><p class="stage">Days 61–90 · Decide</p><h3>Scale on the measured number</h3>
+          <ul><li>Replace this page’s rates with the pilot’s own</li><li>Re-run the case for every site in the portfolio</li><li>Roll out in order of measured gap, largest first</li></ul>
+          <p class="exit">Exit: a go/no-go on full rollout, priced on proven savings</p></div>
+      </div>
+    </section>
+
+    <section class="block">
+      <h2>Deliberately not counted</h2>
+      <div class="excl">
+        <div><b>Deploy · Apprenticeship correction penalties</b>$50 per short labor hour, or $500 for intentional disregard, plus $5,000 per worker on the wage side<sup class="src-sup"><a href={`#src-${sup('irs_7220')}`}>{sup('irs_7220')}</a></sup>. Counted inside the credit-at-risk line rather than added on top.</div>
+        <div><b>Work · Overtime discipline</b>Late clock-outs that tip a week past 40 hours are paid at 1.5×. The time-capture line counts only the straight-time value.</div>
+        <div><b>Work · Supervisor and payroll admin hours</b>Time saved chasing timesheets and rebuilding training files. Estimate it with your team; it isn’t claimed here.</div>
+        <div><b>Work · OSHA citations</b>Up to $16,550 per serious violation and $165,514 per willful or repeated violation in 2026<sup class="src-sup"><a href={`#src-${sup('osha_pen')}`}>{sup('osha_pen')}</a></sup>. Expired credentials and unsigned briefings are where they start. Left out because they depend on inspections.</div>
+        <div><b>Work · Wage-and-hour back pay</b>The U.S. Department of Labor recovered $259M in back wages for about 177,000 workers in fiscal 2025<sup class="src-sup"><a href={`#src-${sup('dol_whd')}`}>{sup('dol_whd')}</a></sup>. Missed breaks and unpaid overtime are where it comes from. Left out because exposure varies by state.</div>
+        <div><b>Exit · Late final-pay penalties</b>Some states charge a penalty for each day a final paycheck is late. Real, but it varies by state, so it stays out.</div>
+      </div>
+    </section>
+
+    <details class="block arith-box">
+      <summary>The arithmetic, and where each rate came from</summary>
+      <div class="assume" id="assume"></div>
+    </details>
+
+    <section class="dg-cta">
+      <h2>Turn this estimate into a measured number.</h2>
+      <p>A 30-minute demo, then a two-site pilot that replaces these assumptions with your own data.</p>
+      <div class="a-btn-row">
+        <a class="a-btn a-btn-blue" href="/see-it-live/"><span class="a-arrow">→</span>Request a demo</a>
+        <a class="a-btn a-btn-cyan" href="/"><span class="a-arrow">→</span>Back to overview</a>
+      </div>
+    </section>
+
+    <p class="foot">Scores are your own assessment of your sites. Nothing here is a quote or a guarantee of recovery; it sizes the opportunity well enough that the next conversation is about proving it in a pilot. Not tax or legal advice. The Work Opportunity Tax Credit lapsed on December 31, 2025 and, as of November 2026, has not been renewed.</p>
+  </div>
+</div>
+<Sources list={S.list} asOf="November 2026" />
+</Layout>
+
+<style is:global>
+.dg { --acc: var(--blue); --acc-soft: #EBEBFF; --st: #0B1F33; --st-soft: #E3FBFE; --sunk: #F3F4F7; --good: #1A7F3C; --warn: #8A5A00; --neg: #C02B0A; padding-bottom: 56px; }
+.dg-hero { background: var(--bg-soft); padding: 32px 0 30px; border-bottom: 1px solid var(--line); }
+.dg-hero h1 { font-size: clamp(1.9rem, 3.8vw, 3rem); font-weight: 500; line-height: 1.1; letter-spacing: -.03em; color: #111; margin: 0 0 14px; max-width: 26ch; }
+.dg-answer { font-size: clamp(1.25rem, 2.4vw, 1.6rem); font-weight: 700; margin: 0 0 10px; color: #111; }
+.dg-answer .n { color: var(--acc); font-variant-numeric: tabular-nums; }
+.dg-lede { margin: 0; max-width: 70ch; color: var(--muted); }
+.dg h2 { font-size: .8rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--blue); margin: 0 0 14px; }
+.dg h3 { font-size: 1.05rem; font-weight: 600; margin: 0; }
+.dg .kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; margin-top: 22px; }
+@media (max-width: 760px) { .dg .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.dg .kpi { background: #fff; padding: 14px 16px; }
+.dg .kpi span { display: block; font-size: .78rem; font-weight: 700; color: var(--muted); }
+.dg .kpi b { display: block; font-size: clamp(1.35rem, 3vw, 1.8rem); font-weight: 800; font-variant-numeric: tabular-nums; margin-top: 2px; color: #111; }
+.dg .kpi em { display: block; font-style: normal; font-size: .82rem; color: var(--muted); }
+.dg .kpi.hero { background: var(--navy); } .kpi.hero span, .kpi.hero em { color: #AFC0D2; } .kpi.hero b { color: var(--cyan); }
+.dg .scen { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-top: 16px; }
+.dg .scen > span:first-child { font-size: .85rem; font-weight: 700; color: var(--muted); }
+.dg .seg { display: inline-flex; border: 1px solid #C9CDD6; border-radius: 6px; overflow: hidden; background: #fff; }
+.dg .seg button { border: 0; background: transparent; padding: 9px 14px; font: inherit; font-weight: 700; font-size: .9rem; color: var(--muted); cursor: pointer; min-height: 40px; }
+.dg .seg button[aria-pressed="true"] { background: var(--blue); color: #fff; }
+.dg .scen-note { font-size: .85rem; color: var(--muted); }
+.dg .grid { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 28px; align-items: start; margin-top: 28px; }
+@media (max-width: 900px) { .dg .grid { grid-template-columns: 1fr; } .dg .side { position: static !important; } }
+.dg .col { min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+.dg .panel { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 18px; }
+.dg .fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 14px; }
+.dg .fields + .fields { margin-top: 14px; padding-top: 14px; border-top: 1px dashed var(--line); }
+.dg .fields > div { display: flex; flex-direction: column; justify-content: flex-end; min-width: 0; }
+.dg label { display: block; font-size: .82rem; font-weight: 700; color: #3D4555; margin-bottom: 5px; }
+.dg input[type=text], .dg input[type=number] { width: 100%; height: 44px; background: #fff; color: #111; border: 1px solid #C9CDD6; border-radius: 6px; padding: 0 10px; font: inherit; font-size: 16px; font-variant-numeric: tabular-nums; }
+.dg input:disabled { opacity: .45; }
+.dg input:focus-visible, .dg select:focus-visible, .dg button:focus-visible, .dg input[type=range]:focus-visible { outline: 3px solid var(--cyan); outline-offset: 2px; }
+.dg .sub-h { font-size: .74rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin: 0 0 10px; }
+.dg .hint { font-size: .85rem; color: var(--muted); margin: 10px 0 0; }
+.dg .basis-out { margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--line); display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.dg .basis-out span { font-size: .85rem; color: var(--muted); font-weight: 700; }
+.dg .basis-out b { font-size: 1.4rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+.dg .toggle { display: flex !important; align-items: center; gap: 8px; margin-top: 12px; font-size: .9rem !important; color: #111 !important; }
+.dg .toggle input { width: 20px; height: 20px; accent-color: var(--blue); flex: none; }
+.dg .dim { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 16px 18px; }
+.dg .dim-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+.dg .stage { font-size: .72rem; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; color: var(--blue); margin: 0 0 3px; }
+.dg .dim-val b { display: block; font-size: 1.35rem; font-weight: 800; color: var(--acc); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.dg .tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+.dg .tag { display: inline-block; font-size: .7rem; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; padding: 3px 8px; border-radius: 99px; white-space: nowrap; border: 1px solid transparent; }
+.dg .tag.cash { background: var(--acc-soft); color: var(--blue); }
+.dg .tag.risk, .dg .tag.avoid { background: var(--st-soft); color: var(--st); }
+.dg .tag.ok { color: var(--good); border-color: var(--good); }
+.dg .tag.ph { color: var(--warn); border-color: var(--warn); }
+.dg .tag.cont { color: var(--muted); border-color: var(--line); background: var(--sunk); }
+.dg .dim-q { margin: 10px 0 0; font-size: .92rem; color: #333; font-weight: 600; }
+.dg input[type=range] { width: 100%; accent-color: var(--blue); height: 28px; cursor: pointer; margin-top: 6px; }
+.dg .ticks { display: flex; justify-content: space-between; font-size: .7rem; color: var(--muted); font-weight: 700; letter-spacing: .04em; margin-top: -4px; }
+.dg select.pick { width: 100%; margin-top: 9px; background: #fff; color: #111; border: 1px solid #C9CDD6; border-radius: 6px; padding: 0 11px; height: 44px; font: inherit; font-weight: 600; font-size: 16px; cursor: pointer; }
+.dg select.pick:hover { border-color: var(--blue); }
+.dg .state { margin: 9px 0 0; font-size: .9rem; line-height: 1.45; color: var(--muted); }
+.dg .lever-math { margin: 10px 0 0; font-size: .82rem; color: var(--muted); font-variant-numeric: tabular-nums; padding: 8px 10px; background: var(--sunk); border-radius: 6px; }
+.dg .nocred-note { margin: 9px 0 0; font-size: .85rem; font-weight: 700; color: var(--warn); }
+.dg .side { position: sticky; top: 76px; display: flex; flex-direction: column; gap: 14px; }
+.dg .bridge { margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.dg .bridge li { list-style: none; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: .9rem; }
+.dg .bridge .lab { color: var(--muted); min-width: 0; }
+.dg .bridge .amt { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.dg .bar { grid-column: 1/-1; height: 8px; background: var(--sunk); border-radius: 2px; position: relative; }
+.dg .bar i { position: absolute; top: 0; bottom: 0; border-radius: 2px; }
+.dg .bar i.cash { background: var(--blue); } .bar i.risk { background: var(--cyan); } .bar i.cost { background: var(--neg); } .bar i.cont { background: repeating-linear-gradient(45deg, var(--muted) 0 3px, transparent 3px 6px); }
+.dg .bridge li.total { border-bottom: 0; padding-top: 12px; }
+.dg .bridge li.total .lab { color: #111; font-weight: 800; }
+.dg .bridge li.total .amt { font-size: 1.4rem; color: var(--blue); }
+.dg .btns { display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap; align-items: center; }
+.dg-btn { border: none; cursor: pointer; font-size: 1rem; padding: 6px 18px 6px 6px; gap: 12px; }
+.dg-btn .a-arrow { width: 34px; height: 34px; }
+.dg-plain { font: inherit; font-weight: 700; font-size: .9rem; border-radius: 6px; padding: 10px 14px; cursor: pointer; border: 1px solid #C9CDD6; background: #fff; color: #111; min-height: 46px; }
+.dg .copied { font-size: .85rem; color: var(--good); font-weight: 700; }
+.dg .so-what { font-size: .92rem; line-height: 1.5; margin: 0; }
+.dg .so-what b { color: #111; }
+.dg .block { margin-top: 32px; }
+.dg .tbl-wrap { overflow-x: auto; background: #fff; border: 1px solid var(--line); border-radius: 8px; }
+.dg table { width: 100%; border-collapse: collapse; font-size: .9rem; min-width: 640px; }
+.dg th, .dg td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.dg th { font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 800; background: var(--bg-soft); }
+.dg th.r, .dg td.num { text-align: right; }
+.dg td.num { font-variant-numeric: tabular-nums; white-space: nowrap; font-weight: 700; }
+.dg tr:last-child td { border-bottom: 0; }
+.dg .wave { font-weight: 800; font-size: .78rem; letter-spacing: .06em; white-space: nowrap; color: var(--blue); }
+.dg .plan { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+@media (max-width: 760px) { .dg .plan { grid-template-columns: 1fr; } }
+.dg .plan .step { background: #fff; border: 1px solid var(--line); border-top: 4px solid var(--blue); border-radius: 8px; padding: 16px; }
+.dg .plan .step ul { margin: 8px 0 0; padding-left: 18px; font-size: .9rem; color: var(--muted); }
+.dg .plan .step .exit { margin: 10px 0 0; font-size: .85rem; font-weight: 700; border-top: 1px dashed var(--line); padding-top: 8px; }
+.dg .excl { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.dg .excl div { background: #fff; border: 1px dashed #C9CDD6; border-radius: 8px; padding: 14px; font-size: .9rem; color: var(--muted); }
+.dg .excl b { display: block; color: #111; font-weight: 700; margin-bottom: 3px; }
+.dg .arith-box { background: #fff; border: 1px solid var(--line); border-radius: 8px; }
+.dg .arith-box summary { cursor: pointer; padding: 16px 18px; font-size: .8rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--blue); }
+.dg .assume { padding: 0 18px 18px; }
+.dg .arith { padding: 14px 0; border-top: 1px solid var(--line); }
+.dg .arith h4 { font-size: 1rem; font-weight: 700; margin: 0 0 6px; }
+.dg .arith p { margin: 6px 0 0; font-size: .9rem; color: var(--muted); max-width: 76ch; }
+.dg .arith p b { color: #111; }
+.dg .rates { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 8px; }
+.dg .rates label { display: flex !important; align-items: center; gap: 6px; margin: 0 !important; font-size: .82rem; }
+.dg .rates input { width: 100px !important; height: 38px !important; text-align: right; }
+.dg-cta { margin-top: 40px; background: #E7E7E7; border-radius: 8px; padding: 32px 24px; text-align: center; }
+.dg-cta h2 { font-size: clamp(1.5rem, 3vw, 2.2rem) !important; letter-spacing: -.01em !important; text-transform: none !important; color: var(--blue) !important; font-weight: 500 !important; }
+.dg-cta p { color: #333; margin: 0 auto 20px; max-width: 560px; }
+.dg .foot { margin-top: 24px; font-size: .82rem; color: var(--muted); max-width: 80ch; }
+@media (max-width: 640px) {
+  .dg-hero { padding: 20px 0 22px; }
+  .dg .panel, .dg .dim { padding: 14px; }
+  .dg .dg-cta .a-btn-row { flex-direction: column; align-items: stretch; }
+  .dg .dg-cta .a-btn { justify-content: flex-start; }
+}
+@media (prefers-reduced-motion: reduce) { .dg * { transition: none !important; } }
+</style>
+
+<script is:inline>
+(function(){
+const $=id=>document.getElementById(id);
+const SCEN={
+  low:{label:'Conservative',cap:0.6,time:0.02,note:'60% of each gap closed; time leakage at the 2% floor of the industry estimate range.'},
+  base:{label:'Base',cap:0.8,time:0.03,note:'80% of each gap closed; time leakage at 3%, inside the 2–5% industry estimate range.'},
+  high:{label:'Stretch',cap:1.0,time:0.05,note:'Full gap closed; time leakage at 5%, the top of the industry estimate range.'}
+};
+const RATES={elig:15,credit:2400,pmax:35,disallow:10,mult:80,early:30,repl:4000,redux:15,invest:85000};
+const DIMS=[
+ {k:'wotc',name:'WOTC screening',stage:'01 · Hire',kind:'cont',ev:'cont',evl:'Contingent on renewal',def:2,
+  q:'How many new hires get screened for eligibility?',
+  levels:['Every hire, at onboarding','Most, a few slip through','Whenever someone remembers','Only on large intakes','Not screened'],
+  notes:['Full capture on everyone who qualifies.','The misses are the ones hired in a hurry.','Capture tracks whoever is paying attention that week.','The small crews are where the eligible hires are.','Every eligible hire is an unclaimed credit.']},
+ {k:'train',name:'Training substantiation',stage:'02 · Qualify',kind:'risk',ev:'ph',evl:'Assumption',def:2,
+  q:'If an examiner asked today, what could you print?',
+  levels:['Course, date, result and attempts, per worker','Logged, with gaps in the fields','Paper certificates in a folder','Reconstructed from memory when asked','No record'],
+  notes:['The file is the proof, and it is already built.','Gaps are where a claim gets challenged.','A folder is not an audit trail.','Reconstruction is what an examiner is trained to doubt.','The work happened; the credit cannot be defended.']},
+ {k:'ratio',name:'Apprenticeship ratio',stage:'03 · Deploy',kind:'risk',ev:'ph',evl:'Assumption',def:3,
+  q:'When do you find out a ratio has slipped?',
+  levels:['Tracked daily, alerts before the slip','Tracked weekly','Checked monthly','Checked at payroll close','Found at audit'],
+  notes:['The ratio is fixed while the job can still absorb it.','A week of exposure before anyone sees it.','A month of work priced on a ratio you no longer hold.','By then the hours are already paid.','The credit is gone before anyone knew it was at risk.']},
+ {k:'time',name:'Time capture',stage:'04 · Work',kind:'cash',ev:'ok',evl:'Industry estimate',def:3,
+  q:'How is time captured on site today?',
+  levels:['Biometric capture at the point of work','Digital clock with supervisor approval','Mobile app, self-reported','Spreadsheets from the foreman','Paper timecards'],
+  notes:['Little room for a punch that did not happen.','Approval catches the obvious, not the pattern.','Start times drift early and end times drift late.','Nobody reconciles a spreadsheet against who was actually there.','Buddy punching, early clock-in and late clock-out, all unverifiable.']},
+ {k:'exit',name:'Early turnover',stage:'05 · Exit',kind:'avoid',ev:'ph',evl:'Assumption',def:2,
+  q:'How do you find out someone is about to leave?',
+  levels:['Attendance and hours flag it early, acted on weekly','Exit reasons tracked and reviewed','The foreman knows; nothing is recorded','When they stop showing up','When payroll is still paying them'],
+  notes:['You get a chance to keep the worker you already trained.','You learn why, but only after they have gone.','The warning signs leave with the foreman.','The replacement search starts a week late.','You pay for a worker who has already left, then pay to replace them.']}
+];
+const DEF={w:320,r:34,h:45,turn:55,hires:176,pwa:0};
+let scen='base', sel={}, wotcOn=false, wotcRate=40;
+DIMS.forEach(d=>sel[d.k]=d.def);
+const fmt=n=>{const a=Math.abs(n),s=n<0?'−':'';if(a>=1e6)return s+'$'+(a/1e6).toFixed(a>=1e7?1:2)+'M';if(a>=1e3)return s+'$'+Math.round(a/1e3)+'K';return s+'$'+Math.round(a)};
+const full=n=>'$'+Math.round(n).toLocaleString('en-US');
+const num=id=>Math.max(0,parseFloat($(id).value)||0);
+const credits=()=>$('nocred').checked?0:num('pwa');
+
+function buildDims(){
+  $('dims').innerHTML=DIMS.map(d=>`
+  <article class="dim" id="dim-${d.k}">
+    <div class="dim-head">
+      <div><p class="stage">${d.stage}</p><h3>${d.name}</h3>
+        <div class="tags"><span class="tag ${d.kind}">${d.kind==='cash'?'Cash savings':d.kind==='risk'?'Credit protected':d.kind==='avoid'?'Cost avoided':'Credit preserved'}</span><span class="tag ${d.ev}">${d.evl}</span></div></div>
+      <div class="dim-val"><b id="v-${d.k}">—</b></div>
+    </div>
+    <p class="dim-q">${d.q}</p>
+    <input type="range" id="s-${d.k}" min="0" max="4" step="1" value="${d.def}" aria-label="${d.name} score">
+    <div class="ticks"><span>Under control</span><span>Wide open</span></div>
+    <select class="pick" id="p-${d.k}" aria-label="${d.name}: choose the description">${d.levels.map((l,i)=>`<option value="${i}">${l}</option>`).join('')}</select>
+    <p class="state" id="n-${d.k}"></p>
+    ${d.k==='wotc'?`<label class="toggle"><input type="checkbox" id="wotc-on"> Count it: WOTC has been renewed</label><label class="toggle wrate" id="wotc-rate-wrap" hidden>Renewed at <select id="wotc-rate"><option value="40">40% (as before: $2,400 max)</option><option value="50">50% (pending bill: $3,000 max)</option></select></label>`:''}
+    <p class="nocred-note" id="z-${d.k}" hidden>No clean-energy credits, so this line is zero.</p>
+    <p class="lever-math" id="m-${d.k}"></p>
+  </article>`).join('');
+  DIMS.forEach(d=>{
+    const s=$('s-'+d.k), p=$('p-'+d.k);
+    s.addEventListener('input',()=>{sel[d.k]=+s.value;calc()});
+    p.addEventListener('change',()=>{sel[d.k]=+p.value;calc()});
+  });
+  $('wotc-on').addEventListener('change',e=>{wotcOn=e.target.checked;$('wotc-rate-wrap').hidden=!wotcOn;calc()});
+  $('wotc-rate').addEventListener('change',e=>{wotcRate=+e.target.value;calc()});
+}
+
+function buildAssume(){
+  $('assume').innerHTML=`
+  <div class="arith" style="border-top:0"><h4>How a score becomes money</h4>
+    <p>Each lever has a <b>gap</b>: 0% at the best state, 100% at the worst, evenly spaced. Value = full exposure × gap × <b>capture rate</b>, where capture is the share of the gap CrewTeams is assumed to close (60 / 80 / 100% by scenario). Credit lines are sized on the credits themselves, not on payroll, so the same dollar is never counted twice.</p></div>
+  <div class="arith"><h4>01 · Hire: WOTC screening · contingent</h4>
+    <p>Hires × eligible share × credit per hire × gap × capture. The credit is 40% of first-year wages up to $6,000, so <b>$2,400 is the maximum</b> for the main target groups ($9,600 for certain veterans)<sup class="src-sup"><a href="#src-4">4</a></sup>. Published eligibility runs 20–30% of hourly hires<sup class="src-sup"><a href="#src-5">5</a></sup>; the 15% default is deliberately conservative. Authorization lapsed for hires after December 31, 2025, but 2025 hires still earn the credit on first-year wages<sup class="src-sup"><a href="#src-6">6</a></sup>. A bipartisan bill would renew it retroactively from January 1, 2026 at a 50% rate<sup class="src-sup"><a href="#src-7">7</a></sup>. It is shown hatched and kept out of the headline until renewal; screening now preserves the 28-day certification window. <b>Not in the annual totals:</b> 2025 hires still earn the credit through their first year, a one-time value. Ask your tax advisor to confirm those certifications.</p>
+    <div class="rates"><label>Eligible hires % <input type="number" id="a-elig" min="0" max="100" step="1"></label><label>Credit / hire $ (max $2,400; typical realized $1,000–$2,150) <input type="number" id="a-cred" min="0" max="9600" step="100"></label></div></div>
+  <div class="arith"><h4>02 · Qualify: Training substantiation · credit protected</h4>
+    <p>Records don’t create a credit; they keep one. Value = credits claimed (project credits, plus WOTC if counted) × share disallowed when records are missing × gap × capture. The IRS requires specific recordkeeping to claim the increased credit amounts, and a claim that cannot be evidenced is a claim that gets disallowed. No published disallowance rate exists; set it from what your advisers have seen.</p>
+    <div class="rates"><label>Disallowed at worst state % <input type="number" id="a-dis" min="0" max="100" step="1"></label></div></div>
+  <div class="arith"><h4>03 · Deploy: Apprenticeship ratio · credit protected</h4>
+    <p>Projects beginning construction on or after 1 January 2024 must have apprentices work <b>at least 15% of total labor hours</b>, follow the registered program’s apprentice-to-journeyworker ratio, and employ <b>at least one qualified apprentice on any crew of four or more</b>. Missing prevailing wage and apprenticeship drops the clean-energy credit to its base rate, one fifth of the full amount, so <b>80% of the credit is at stake</b>. Exposure = project credits × 80% × chance of a miss at the worst state × gap × capture. The miss probability is an assumption to set with your team.</p>
+    <div class="rates"><label>Miss probability at worst state % <input type="number" id="a-pmax" min="0" max="100" step="5"></label></div></div>
+  <div class="arith"><h4>04 · Work: Time capture · cash</h4>
+    <p>Payroll × leakage rate × gap × capture. Industry estimates put unverified time at <b>2–5% of wages</b>; the conservative case sits on the 2% floor, so the number only moves one way once a site is measured. Industry estimates put time theft at up to 5% of gross payroll<sup class="src-sup"><a href="#src-1">1</a></sup>, and buddy punching alone at 2.2%<sup class="src-sup"><a href="#src-2">2</a></sup>: corroboration for the range, not a guarantee for your sites.</p></div>
+  <div class="arith"><h4>05 · Exit: Early turnover · cost avoided</h4>
+    <p>Hires × share who leave in their first 90 days × cost to replace each one × share of those exits that earlier warning could prevent × gap × capture. Only early exits are counted, because that is where attendance and hours data gives a usable warning. All three rates are assumptions to set with your team; replacement cost should include recruiting, onboarding, training and lost output. For context, construction must attract 349,000 net new workers in 2026<sup class="src-sup"><a href="#src-10">10</a></sup>, so a trained worker who stays is worth more each year.</p>
+    <div class="rates"><label>Leave in 90 days % <input type="number" id="a-early" min="0" max="100" step="5"></label><label>Replacement cost $ <input type="number" id="a-repl" min="0" step="500"></label><label>Avoidable % <input type="number" id="a-redux" min="0" max="100" step="5"></label></div></div>
+  <div class="arith"><h4>Platform investment</h4>
+    <p>A single year-one figure covering licence and setup, used only to net the case down and to produce the return and payback above. It is an <b>example to replace before any pricing conversation</b>; commercial terms are set with you, not on this page.</p>
+    <div class="rates"><label>Year-1 investment $ <input type="number" id="a-inv" min="0" step="5000"></label></div></div>`;
+  const map={'a-pmax':'pmax','a-dis':'disallow','a-elig':'elig','a-cred':'credit','a-early':'early','a-repl':'repl','a-redux':'redux','a-inv':'invest'};
+  Object.entries(map).forEach(([id,k])=>{const el=$(id);el.value=RATES[k];el.addEventListener('input',()=>{RATES[k]=Math.max(0,parseFloat(el.value)||0);calc()})});
+}
+
+let last={};
+function calc(){
+  const S=SCEN[scen], W=num('w'), R=num('r'), H=num('h'), hires=num('hires'), C=credits();
+  const noCred=$('nocred').checked;
+  $('pwa').disabled=noCred;
+  const payroll=W*R*H*52, gap=k=>sel[k]/4;
+  const time=payroll*S.time*gap('time')*S.cap;
+  const credHire=RATES.credit*(wotcOn?wotcRate/40:1);
+  const wotcGross=hires*RATES.elig/100*credHire;
+  const wotc=wotcGross*gap('wotc')*S.cap;
+  const ratio=C*RATES.mult/100*RATES.pmax/100*gap('ratio')*S.cap;
+  const train=(C+(wotcOn?wotcGross:0))*RATES.disallow/100*gap('train')*S.cap;
+  const exitV=hires*RATES.early/100*RATES.repl*RATES.redux/100*gap('exit')*S.cap;
+  const cost=RATES.invest;
+  const risk=ratio+train+(wotcOn?wotc:0);
+  const gross=time+risk+exitV, net=gross-cost;
+  const roi=cost>0?gross/cost:0, pay=time>0?cost/(time/12):Infinity;
+  last={payroll,time,wotc,ratio,train,exitV,cost,gross,net,roi,pay,risk,S};
+
+  $('payroll').textContent=full(payroll);
+  const vals={time,ratio,train,wotc,exit:exitV};
+  DIMS.forEach(d=>{
+    $('v-'+d.k).textContent=fmt(vals[d.k]);
+    const i=sel[d.k];
+    $('s-'+d.k).value=i; $('p-'+d.k).value=i;
+    $('n-'+d.k).textContent=d.notes[i];
+    const z=$('z-'+d.k); if(z) z.hidden=!(noCred&&(d.k==='ratio'||(d.k==='train'&&!wotcOn)));
+  });
+  const pct=x=>Math.round(x*100)+'%';
+  $('m-time').textContent=`${fmt(payroll)} payroll × ${(S.time*100).toFixed(1)}% × ${pct(gap('time'))} gap × ${pct(S.cap)} capture`;
+  $('m-ratio').textContent=`${fmt(C)} credits × ${RATES.mult}% at stake × ${RATES.pmax}% miss × ${pct(gap('ratio'))} gap × ${pct(S.cap)}`;
+  $('m-train').textContent=`${fmt(C+(wotcOn?wotcGross:0))} claimed × ${RATES.disallow}% disallowed × ${pct(gap('train'))} gap × ${pct(S.cap)}`;
+  $('m-exit').textContent=`${Math.round(hires)} hires × ${RATES.early}% leave early × ${full(RATES.repl)} to replace × ${RATES.redux}% avoidable × ${pct(gap('exit'))} gap × ${pct(S.cap)}`;
+  $('m-wotc').textContent=`${Math.round(hires)} hires × ${RATES.elig}% eligible × ${full(credHire)}${wotcOn&&wotcRate===50?' (at 50%)':''} × ${pct(gap('wotc'))} gap × ${pct(S.cap)}${wotcOn?'':' · not in totals'}`;
+
+  const co=$('co').value.trim();
+  $('headline').innerHTML=`${co?co.replace(/[&<>"]/g,'')+' can recover':'Recoverable value:'} <span class="n">${fmt(gross)}</span> a year`;
+  $('k-net').textContent=fmt(net); $('k-net').style.color=net<0?'#FF8A73':'';
+  $('k-net-sub').textContent=`after ${fmt(cost)} platform investment`;
+  $('k-cash').textContent=fmt(time);
+  $('k-cash-sub').textContent=cost>0?`covers the investment ${(time/cost).toFixed(1)}×`:'no investment entered';
+  $('k-roi').textContent=roi?roi.toFixed(1)+'×':'—';
+  $('k-pay').textContent=isFinite(pay)?(pay<1?'< 1 month':pay.toFixed(1)+' months'):'—';
+  $('scen-note').textContent=S.note;
+
+  const rows=[
+    ['Hire · WOTC screening'+(wotcOn?'':' (if renewed)'),'cont',wotc],['Qualify · Training records','risk',train],
+    ['Deploy · Apprenticeship ratio','risk',ratio],['Work · Time capture','cash',time],['Exit · Early turnover avoided','risk',exitV],['Platform investment, year 1','cost',-cost]];
+  const max=Math.max(gross+(wotcOn?0:wotc),cost,1);
+  let run=0;
+  $('bridge').innerHTML=rows.map(([l,k,v])=>{
+    let left,width;
+    if(k==='cost'){width=cost/max*100;left=Math.max(0,gross-cost)/max*100;}
+    else if(k==='cont'&&!wotcOn){left=gross/max*100;width=v/max*100;}
+    else{left=run/max*100;width=v/max*100;run+=v;}
+    return `<li><span class="lab">${l}</span><span class="amt">${k==='cost'?'−'+fmt(cost).replace('−',''):fmt(v)}</span><span class="bar"><i class="${k}" style="left:${left}%;width:${Math.max(width,v?0.8:0)}%"></i></span></li>`;
+  }).join('')+`<li class="total"><span class="lab">Net value</span><span class="amt">${fmt(net)}</span></li>`;
+
+  const ranked=[
+    {n:'Time capture',t:'Cash',e:'Industry estimate',v:time,w:'Wave 1',why:'Hard cash on the P&L, measurable in the first 30 days, and it alone pays for the platform.'},
+    {n:'Apprenticeship ratio',t:'Credit protected',e:'Assumption',v:ratio,w:'Wave 1',why:'Largest single exposure when project credits are material; a slip is only fixable while the job is running.'},
+    {n:'Training substantiation',t:'Credit protected',e:'Assumption',v:train,w:'Wave 2',why:'Falls out of the same rollout at no extra effort; its value is defending the credits above.'},
+    {n:'Early turnover',t:'Cost avoided',e:'Assumption',v:exitV,w:'Wave 2',why:'Runs on the same attendance and hours data as time capture; the value grows with turnover.'},
+    {n:'WOTC screening',t:'Contingent',e:'Pending renewal',v:wotc,w:'Wave 3',why:wotcOn?'Credit is live: add screening to onboarding at every site.':'Screen now to keep the option; claim only if Congress restores the credit.'}
+  ].sort((a,b)=>(a.w>b.w)-(a.w<b.w)||b.v-a.v);
+  $('rank').innerHTML=ranked.map(r=>`<tr><td><b>${r.n}</b></td><td>${r.t}</td><td>${r.e}</td><td class="num">${fmt(r.v)}</td><td class="wave">${r.w}</td><td>${r.why}</td></tr>`).join('');
+
+  const riskShare=gross>0?Math.round((risk+exitV)/gross*100):0;
+  $('sowhat').innerHTML=time>=cost
+    ? `<b>Time capture alone covers the platform ${(time/cost).toFixed(1)}× over</b>, so every credit protected and every early exit avoided is upside. ${riskShare}% of the value rests on assumptions; a two-site pilot turns those into measured numbers before anyone signs a rollout.`
+    : `<b>Cash savings don’t yet cover the investment</b> at these settings, so the case rests on credit protection and avoided turnover (${riskShare}% of value). Lead with the apprenticeship exposure and price the pilot against it, or check whether time capture is scored too generously.`;
+}
+
+function syncTurn(src){
+  const W=num('w');
+  if(src==='turn')$('hires').value=Math.round(W*num('turn')/100);
+  else if(src==='hires'&&W)$('turn').value=Math.round(num('hires')/W*100);
+}
+['w','r','h','pwa','co'].forEach(id=>$(id).addEventListener('input',()=>{if(id==='w')syncTurn('turn');calc()}));
+$('turn').addEventListener('input',()=>{syncTurn('turn');calc()});
+$('hires').addEventListener('input',()=>{syncTurn('hires');calc()});
+$('nocred').addEventListener('change',calc);
+document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{
+  scen=b.dataset.s;document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));calc();
+}));
+
+function summary(){
+  const L=last, co=$('co').value.trim()||'Company';
+  return `${co}: CrewTeams field labor savings case (${L.S.label} scenario)
+Annual field payroll: ${full(L.payroll)}
+
+Gross value, year 1: ${full(L.gross)}
+  01 Hire - WOTC screening: ${full(L.wotc)}${wotcOn?'':' (excluded until renewal)'}
+  02 Qualify - Training records (credits defended): ${full(L.train)}
+  03 Deploy - Apprenticeship credit protected: ${full(L.ratio)}
+  04 Work - Time capture (cash): ${full(L.time)}
+  05 Exit - Early turnover avoided: ${full(L.exitV)}
+Platform investment, year 1: ${full(L.cost)}
+Net value, year 1: ${full(L.net)}
+Return: ${L.roi.toFixed(1)}x  |  Payback on cash savings: ${isFinite(L.pay)?L.pay.toFixed(1)+' months':'n/a'}
+
+Recommendation: two-site, 90-day pilot to replace assumed rates with measured ones, then roll out in order of measured gap.
+Scores are the company's own assessment. Not a quote, a guarantee, or tax advice.`;
+}
+$('copy').addEventListener('click',()=>{
+  const t=summary(), done=()=>{$('copied').hidden=false;setTimeout(()=>$('copied').hidden=true,1800)};
+  try{navigator.clipboard.writeText(t).then(done).catch(()=>fallback(t,done))}catch(e){fallback(t,done)}
+});
+function fallback(t,done){const ta=document.createElement('textarea');ta.value=t;ta.style.cssText='position:fixed;opacity:0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e){}ta.remove()}
+$('reset').addEventListener('click',()=>{
+  Object.entries(DEF).forEach(([k,v])=>$(k).value=v);$('co').value='';$('nocred').checked=true;
+  DIMS.forEach(d=>{sel[d.k]=d.def});
+  Object.assign(RATES,{elig:15,credit:2400,pmax:35,disallow:10,mult:80,early:30,repl:4000,redux:15,invest:85000});
+  [['a-pmax','pmax'],['a-dis','disallow'],['a-elig','elig'],['a-cred','credit'],['a-early','early'],['a-repl','repl'],['a-redux','redux'],['a-inv','invest']].forEach(([id,k])=>$(id).value=RATES[k]);
+  wotcOn=false;wotcRate=40;$('wotc-on').checked=false;$('wotc-rate').value='40';$('wotc-rate-wrap').hidden=true;scen='base';
+  document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.s==='base'));calc();
+});
+buildDims();buildAssume();calc();
+})();
+</script>

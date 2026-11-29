@@ -1,0 +1,41 @@
+---
+import Layout from '../layouts/Site.astro';
+import PageHero from '../components/PageHero.astro';
+import Capabilities from '../components/Capabilities.astro';
+import Proof from '../components/Proof.astro';
+const onePlace = ['Verified identity', 'Credentials & training', 'Apprentice status', 'Schedules', 'Attendance', 'Labor & wage rules', 'Pay & recognition'];
+const roles = [
+  { who: 'Workers', gets: 'Their shifts, pay, credentials and recognition in one app, in their own language. Paid the same day.' },
+  { who: 'Superintendents', gets: 'Who’s on site, who’s missing and which crews are off ratio, from one screen. No more chasing people by phone and group text.' },
+  { who: 'Operations & HR', gets: 'Every credential tracked and every labor rule enforced, across every site and subcontractor, without spreadsheets.' },
+  { who: 'Finance & payroll', gets: 'Verified hours only, wages checked before payroll closes, and labor cost by job, site and subcontractor as the work happens.' },
+];
+const mods = [
+  { v: 'Verify™', t: 'Biometric Time & Attendance', d: 'Know that the person on the clock is the person on the jobsite.', href: '/verify/' },
+  { v: 'Comply', t: 'Compliance Shield™', d: 'Only qualified people on the job, every hour under the right rules.', href: '/compliance-shield/' },
+  { v: 'Engage', t: 'Mobilize™, the Crew App', d: 'Everything a worker needs, on the phone already in their pocket.', href: '/mobilize/' },
+  { v: 'AI', t: 'CARI™', d: 'The agentic AI that connects it all and flags a problem before it costs you.', href: '/cari/' },
+  { v: 'Configure', t: 'Workflow Studio', d: 'Every people process built your way: configured, not coded.', href: '/workflow-studio/' },
+  { v: 'Connect', t: 'Integrations', d: 'Works with the HR, payroll and ERP systems you already run.', href: '/integrations/' },
+];
+---
+<Layout section={true} active="platform" title="Platform | CrewTeams">
+  <PageHero eyebrow="The CrewTeams platform" title="Everything a field worker touches, from first day to payday." lede="Time clocks, credential tracking, crew communication and pay usually live in separate systems that don’t talk to each other. CrewTeams keeps everything about every worker in one place, so a lapsed certification, a missed punch or an apprentice-ratio slip can’t fall between the cracks." img="/img/cleaning-lead.jpg" primary={{ label: 'Get started', href: '/get-started/' }} />
+  <section class="section soft">
+    <div class="wrap">
+      <span class="eyebrow">One place</span>
+      <h2>Everything about every worker, in one record.</h2>
+      <div class="pill-row">{onePlace.map(p => <span>{p}</span>)}</div>
+      <div class="mod-cards">{mods.map(m => <a class="mod-card" href={m.href}><span class="v">{m.v}</span><h3>{m.t}</h3><p>{m.d}</p><span class="go">Learn more →</span></a>)}</div>
+    </div>
+  </section>
+  <Capabilities />
+  <section class="section">
+    <div class="wrap">
+      <span class="eyebrow">Who it’s for</span>
+      <h2>One platform. Something different for everyone who touches a shift.</h2>
+      <div class="pains">{roles.map(r => <div class="pain" style="border-left-color:var(--blue)"><h3>{r.who}</h3><p>{r.gets}</p></div>)}</div>
+    </div>
+  </section>
+  <Proof />
+</Layout>

@@ -1,0 +1,58 @@
+---
+import Layout from '../layouts/Site.astro';
+import PageHero from '../components/PageHero.astro';
+import Faq from '../components/Faq.astro';
+import Stat from '../components/Stat.astro';
+import Sources from '../components/Sources.astro';
+import { sources } from '../data/sources.js';
+const S = sources(['apa', 'nucleus']);
+const pains = [
+  { t: 'Paper timesheets and spreadsheets', d: 'Foremen fill in the week’s hours from memory, and the office re-keys them into payroll. Every step adds minutes and mistakes.', s: { big: '$400B', text: 'a year in lost productivity from time theft at U.S. employers, by industry estimate.', src: 'apa' } },
+  { t: 'Buddy punching', d: 'One worker clocks in a friend who’s running late, or not coming at all.', s: { big: '2.2%', text: 'of gross payroll is lost to buddy punching alone, on average.', src: 'nucleus' } },
+  { t: 'Off-site clock-ins', d: 'Punches from the parking lot, the truck or home get paid as time on the job.' },
+  { t: 'Hours that won’t hold up', d: 'Without proof of who was on site, subcontractor hours, billed hours and prevailing-wage hours are just numbers on a sheet.' },
+];
+const steps = [
+  { t: 'Worker arrives on site', d: 'Clocks in on their own phone, the supervisor’s phone or a wall-mounted tablet, whichever mode the site uses.' },
+  { t: 'Face match + liveness', d: 'The camera matches their face to their enrolled profile and checks it’s a live person, not a photo.' },
+  { t: 'Location confirmed', d: 'Geofencing confirms the punch is inside the jobsite boundary.' },
+  { t: 'Verified punch recorded', d: 'Who, where, when, trade and apprentice status are stored together. Payroll gets clean hours.' },
+];
+const features = [
+  { t: 'Facial geometry matching', d: 'Matches each worker’s face to their enrolled profile at every clock-in and clock-out.' },
+  { t: 'Liveness detection', d: 'Tells a live person from a photo or video, so nobody can punch in for someone else.' },
+  { t: 'Jobsite geofencing', d: 'Each site gets a boundary. A punch only counts when it’s made inside it, unless a supervisor approves an exception, which is logged with the reason.' },
+  { t: 'Works offline', d: 'No signal on a remote site? The live-person check, geofence and credentials are checked on the phone, and the punch is saved with its time and location. The identity match is confirmed and everything syncs, in the order it happened, when the connection returns.' },
+  { t: 'Live attendance view', d: 'Superintendents see who’s on site and who’s missing across every location and subcontractor.' },
+  { t: 'Audit-ready history', d: 'Every punch keeps its identity check, location and time, ready for payroll reviews, client audits and disputes.' },
+];
+const privacy = [
+  { t: 'Consent before enrollment', d: 'Each worker is told what’s collected, why and for how long, and gives written consent before their face is enrolled.' },
+  { t: 'Used only to verify identity', d: 'Face data confirms who is clocking in and out. It is never sold or used for anything else.' },
+  { t: 'Retention limits and deletion', d: 'Biometric data is deleted when a worker leaves or when the legal retention period ends, whichever comes first.' },
+  { t: 'Records for your compliance team', d: 'Consent records and retention settings for every worker and location, ready for audits.' },
+];
+const modes = [
+  { t: 'Personal mode', d: 'The app runs on the worker’s own phone, tied to that one worker. Best for crews who move between sites or work alone.' },
+  { t: 'Supervisor mode', d: 'Each worker clocks in on the supervisor’s or manager’s phone, which becomes a mobile biometric clock for the crew. Best for crews that arrive together at remote locations.' },
+  { t: 'Wall clock mode', d: 'A shared tablet hung on a wall or other mount at the site entrance, gate or trailer. Every worker clocks in on the same device. Best for fixed sites and workers without smartphones.' },
+];
+const laws = ['Illinois · BIPA', 'Texas · CUBI', 'Washington · HB 1493'];
+const faqs = [
+  { q: 'Is workers’ face data sold or shared?', a: 'No. It’s used only to verify identity at clock-in and clock-out, with the worker’s written consent, and deleted when it’s no longer needed.' },
+  { q: 'What if a site has no cell signal?', a: 'The app captures the punch, photo, time and location on the phone, then completes verification and syncs when the connection comes back. The original time and location are kept.' },
+  { q: 'Can workers clock in from home or the parking lot?', a: 'No. A punch only counts inside the jobsite geofence set for each location.' },
+  { q: 'Can someone use a photo of a coworker?', a: 'No. Liveness detection checks that a real, present person is in front of the camera before the face match is accepted.' },
+  { q: 'How does verified time get to payroll?', a: 'Verified hours flow to your payroll system through integrations, so nobody re-keys timesheets.' },
+];
+---
+<Layout section={true} active="verify" title="Verify™ Biometric Time & Attendance | CrewTeams">
+  <PageHero eyebrow="Verify™ · Biometric Time & Attendance" title="Pay for the hours actually worked. On the actual jobsite." lede="Replace paper timesheets and spreadsheets with a verified punch. Every punch is confirmed with a face match, a liveness check and the jobsite location, even on sites with patchy signal. Bad punches stop reaching payroll, and every hour can be proven." img="/img/hero-biometrics.jpg" primary={{ label: 'Get started', href: '/get-started/' }} />
+  <section class="section soft"><div class="wrap"><span class="eyebrow">The problem</span><h2>Every bad punch goes straight into payroll, and into every invoice.</h2><div class="pains">{pains.map(p => <div class="pain"><h3>{p.t}</h3><p>{p.d}</p>{p.s && <Stat big={p.s.big} text={p.s.text} n={S.n(p.s.src)} />}</div>)}</div></div></section>
+  <section class="section"><div class="wrap"><span class="eyebrow">How a verified punch works</span><h2>Four checks. A few seconds. No more paper timesheets or spreadsheets.</h2><div class="numbered">{steps.map(s => <div><h3>{s.t}</h3><p>{s.d}</p></div>)}</div></div></section>
+  <section class="section soft"><div class="wrap"><span class="eyebrow">Three ways to clock in</span><h2>Runs on a phone or tablet. Pick the mode that fits the site.</h2><p class="lede">Every mode uses the same face match, liveness check and geofence. A site can run more than one mode at once.</p><div class="feat">{modes.map(f => <div><h3>{f.t}</h3><p>{f.d}</p></div>)}</div></div></section>
+  <section class="section"><div class="wrap"><span class="eyebrow">What’s included</span><h2>Built for jobsites, not office lobbies.</h2><div class="feat">{features.map(f => <div><h3>{f.t}</h3><p>{f.d}</p></div>)}</div></div></section>
+  <section class="section soft"><div class="wrap two-col"><div><span class="eyebrow">Biometric privacy &amp; consent</span><h2>Designed for the strictest biometric privacy laws.</h2><p class="lede">Face data is sensitive, and more states regulate it every year. Consent, retention and deletion are built into the product, not left to a policy binder.</p><div class="pill-row">{laws.map(l => <span>{l}</span>)}</div><p class="calc-note">CrewTeams is designed to help employers meet their obligations under these laws. Employers remain responsible for their own compliance and should confirm requirements with counsel.</p></div><div class="feat" style="grid-template-columns:1fr 1fr;margin-top:0">{privacy.map(f => <div><h3>{f.t}</h3><p>{f.d}</p></div>)}</div></div></section>
+  <Faq items={faqs} title="What operators ask about biometric time & attendance." />
+  <Sources list={S.list} asOf="November 2026" />
+</Layout>

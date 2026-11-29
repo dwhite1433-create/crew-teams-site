@@ -1,0 +1,56 @@
+---
+import ConfigConsole from '../components/ConfigConsole.astro';
+import Layout from '../layouts/Site.astro';
+import PageHero from '../components/PageHero.astro';
+import Faq from '../components/Faq.astro';
+const pains = [
+  { t: 'Re-keying timesheets', d: 'Someone types hours from one system into another every pay period, and mistakes ride along.' },
+  { t: 'Worker lists that don’t match', d: 'New hires, terminations and rate changes land in HR but never reach the time clock.' },
+  { t: 'One more silo', d: 'A tool that doesn’t connect is just another place to check, and another place to be wrong.' },
+];
+const systems = [
+  { name: 'HR / HRIS', dir: 'In', lead: 'Your HR system stays the source of truth for who works for you.', flows: ['New hires, terminations and job changes', 'Worker details, roles and sites', 'Schedules, where your HR system holds them'] },
+  { name: 'Payroll', dir: 'Out', lead: 'Payroll gets verified hours only. Nobody re-keys a timesheet.', flows: ['Verified hours by worker, site, job and wage class', 'Overtime and break premiums under your rules', 'Exceptions flagged before the pay run'] },
+  { name: 'ERP, project & certified payroll', dir: 'Both', lead: 'Labor data where finance and operations already look.', flows: ['Job, site and cost codes in', 'Labor hours and cost by job out', 'Hours and wages by trade for certified payroll'] },
+];
+const named = [
+  { name: 'Paylocity', status: 'Designed', d: 'Verified hours sent as Paylocity’s punch-file import.' },
+  { name: 'ADP Workforce Now', status: 'Planned', d: 'Through the ADP Marketplace: workers in, verified hours out.' },
+  { name: 'Sage 100 / 300 CRE', status: 'Planned', d: 'Job and cost codes in, labor hours and cost by job out, for contractors on Sage.' },
+  { name: 'Any payroll', status: 'Available', d: 'A clean export of verified hours by worker, job and wage class, in the layout your payroll imports.' },
+];
+const steps = [
+  { t: 'Tell us what you run', d: 'Your HR, payroll, ERP and project systems, and what needs to move between them.' },
+  { t: 'We map the data', d: 'Workers, sites, jobs, trades and pay codes are matched between your systems and CrewTeams.' },
+  { t: 'Test with your data', d: 'Real workers and a real pay period run through the connection before anything goes live.' },
+  { t: 'Go live and monitor', d: 'Data flows on the schedule you choose, and the first pay runs are watched with you.' },
+];
+const faqs = [
+  { q: 'Do you connect to the payroll or HR system we use?', a: 'Tell us what you run and we’ll confirm how we connect. Open APIs mean most modern HR, payroll and ERP systems can be connected.' },
+  { q: 'Do we have to replace our HR or payroll system?', a: 'No. CrewTeams works alongside the systems you already have. HR stays the source of truth for workers, and payroll keeps running payroll.' },
+];
+---
+<Layout section={true} active="integrations" title="Integrations | CrewTeams">
+  <PageHero eyebrow="Integrations" title="Works with the systems you already run." lede="CrewTeams isn’t “one size fits all” like most workforce platforms. It’s highly configurable: it fills the gaps you have and improves the ones that need it."><div slot="aside"><ConfigConsole /></div></PageHero>
+  <section class="section soft"><div class="wrap"><span class="eyebrow">The problem</span><h2>Double entry, and systems that don’t talk to each other.</h2><div class="pains three">{pains.map(p => <div class="pain"><h3>{p.t}</h3><p>{p.d}</p></div>)}</div></div></section>
+  <section class="section"><div class="wrap"><span class="eyebrow">What moves, and which way</span><h2>Three connections cover most operators.</h2><div class="flowrow">{systems.map(s => <div><span class="dir">{s.dir}</span><h3>{s.name}</h3><p style="color:var(--muted);margin:6px 0 0">{s.lead}</p><ul>{s.flows.map(f => <li>{f}</li>)}</ul></div>)}</div></div></section>
+  <section class="section soft"><div class="wrap"><span class="eyebrow">How we connect</span><h2>Mapped, tested, then live.</h2><div class="numbered">{steps.map(s => <div><h3>{s.t}</h3><p>{s.d}</p></div>)}</div></div></section>
+  <section class="section soft"><div class="wrap"><span class="eyebrow">Named connections</span><h2>The connections operators ask for most.</h2>
+    <div class="in-named">{named.map(n => <div><h3>{n.name}</h3><p>{n.d}</p></div>)}</div>
+    <p class="in-fine">Each connection is tested with a real pay period before go-live.</p>
+  </div></section>
+  <Faq items={faqs} title="What operators ask about integrations." />
+</Layout>
+
+<style>
+  .in-named { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 22px; }
+  @media (max-width: 900px) { .in-named { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 560px) { .in-named { grid-template-columns: 1fr; } }
+  .in-named > div { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 16px; }
+  .in-named h3 { margin: 8px 0 4px; font-size: 1.05rem; }
+  .in-named p { margin: 0; color: var(--muted); font-size: .92rem; }
+  .in-st { font-size: .72rem; font-weight: 700; border-radius: 4px; padding: 3px 7px; background: #EEF1FF; color: #1E63A5; }
+  .in-available { background: #E9FBF0; color: #1E6B2E; }
+  .in-planned { background: #F3F3F3; color: #555; }
+  .in-fine { margin-top: 14px; font-size: .85rem; color: var(--muted); }
+</style>
