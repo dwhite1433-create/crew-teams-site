@@ -1,0 +1,61 @@
+---
+// Illustrative Workflow Studio editor: adding a stage to a published workflow (demo data).
+const stages = [
+  { n: 'Offer accepted', s: 2 },
+  { n: 'Forms', s: 4 },
+  { n: 'Drug test', s: 2, isNew: true },
+  { n: 'Credentials', s: 3 },
+  { n: 'Safety and site', s: 2 },
+  { n: 'Cleared to work', s: 1 },
+];
+---
+<figure class="se" aria-label="Illustrative Workflow Studio editor adding a Drug test stage, using demo data">
+  <div class="se-top"><span class="se-brand">Workflow Studio</span><span class="se-scope">Onboarding · Field Laborer</span><span class="se-ver">Draft v2</span></div>
+  <div class="se-body">
+    <ol class="se-stages">
+      {stages.map((s, i) => <li class={s.isNew ? 'se-new' : ''}><span class="se-i">{i + 1}</span><span class="se-n">{s.n}</span><span class="se-s">{s.isNew ? 'New' : `${s.s} step${s.s === 1 ? '' : 's'}`}</span></li>)}
+      <li class="se-add">+ Add stage</li>
+    </ol>
+    <div class="se-panel">
+      <div class="se-ph"><b>Drug test</b><span>Stage 3 of 6</span></div>
+      <div class="se-f"><span class="se-l">Steps</span><span class="se-chip">Collect sample · partner clinic</span><span class="se-chip">Result received</span></div>
+      <div class="se-f"><span class="se-l">Deadline</span><span>2 business days · warn at 75%</span></div>
+      <div class="se-f"><span class="se-l">Rule to move on</span><code>result is “negative”</code><span class="se-test"><span class="se-ok">✓</span> Tested on M. Ortiz: passes</span></div>
+      <div class="se-f"><span class="se-l">When someone arrives</span><span>Text the clinic address, in their language</span></div>
+      <div class="se-pub"><span class="se-btn">Publish v2</span><span class="se-note">12 people in progress finish on v1</span></div>
+    </div>
+  </div>
+  <figcaption>Illustrative · demo data</figcaption>
+</figure>
+<style>
+  .se { margin: 0; background: #fff; border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 14px 40px rgba(17,35,55,.14); overflow: hidden; font-size: .84rem; }
+  .se-top { display: flex; align-items: center; gap: 10px; padding: 10px 14px; background: #0B1F33; color: #fff; }
+  .se-brand { font-weight: 700; }
+  .se-scope { font-size: .78rem; opacity: .75; }
+  .se-ver { margin-left: auto; font-size: .72rem; font-weight: 700; background: #FFF3C4; color: #4A3B00; border-radius: 999px; padding: 3px 9px; white-space: nowrap; }
+  .se-body { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.2fr); }
+  .se-stages { list-style: none; margin: 0; padding: 12px; display: grid; gap: 6px; align-content: start; background: #F4F6FA; border-right: 1px solid var(--line); }
+  .se-stages li { display: grid; grid-template-columns: 20px 1fr auto; gap: 8px; align-items: center; background: #fff; border: 1px solid var(--line); border-radius: 7px; padding: 7px 8px; }
+  .se-i { width: 20px; height: 20px; border-radius: 5px; background: #EEF1F6; color: #3D4555; display: grid; place-items: center; font-size: .7rem; font-weight: 700; }
+  .se-n { font-weight: 600; }
+  .se-s { color: var(--muted); font-size: .72rem; }
+  .se-new { border: 2px solid #1E63A5 !important; }
+  .se-new .se-i { background: #1E63A5; color: #fff; }
+  .se-new .se-s { color: #1E63A5; font-weight: 700; }
+  .se-add { color: #1E63A5; font-weight: 700; justify-content: center; display: flex !important; border-style: dashed !important; }
+  .se-panel { padding: 12px 14px; display: grid; gap: 10px; align-content: start; }
+  .se-ph { display: flex; align-items: baseline; gap: 8px; }
+  .se-ph b { font-size: 1rem; }
+  .se-ph span { color: var(--muted); font-size: .74rem; }
+  .se-f { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+  .se-l { width: 100%; font-size: .7rem; font-weight: 700; color: #0F4450; text-transform: uppercase; letter-spacing: .04em; }
+  .se-chip { background: #EEF1F6; border-radius: 6px; padding: 4px 8px; font-size: .76rem; }
+  .se-f code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; background: #E8FBFE; color: #0F4450; border-radius: 6px; padding: 4px 8px; font-size: .76rem; }
+  .se-test { font-size: .74rem; color: #1E6B2E; }
+  .se-ok { font-weight: 800; }
+  .se-pub { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; border-top: 1px solid var(--line); padding-top: 10px; }
+  .se-btn { background: #1E63A5; color: #fff; font-weight: 700; font-size: .78rem; border-radius: 6px; padding: 7px 12px; }
+  .se-note { color: var(--muted); font-size: .74rem; }
+  .se figcaption { font-size: .72rem; color: var(--muted); padding: 6px 14px 8px; border-top: 1px solid var(--line); }
+  @media (max-width: 560px) { .se-body { grid-template-columns: 1fr; } .se-stages { border-right: 0; border-bottom: 1px solid var(--line); } }
+</style>

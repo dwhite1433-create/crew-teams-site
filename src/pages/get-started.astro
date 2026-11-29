@@ -1,0 +1,12 @@
+---
+import Layout from '../layouts/Site.astro';
+import PageHero from '../components/PageHero.astro';
+import Diagnostic from '../components/Diagnostic.astro';
+import Pilot from '../components/Pilot.astro';
+import { site } from '../data/site.js';
+---
+<Layout section={true} active="start" title="Get started | CrewTeams">
+  <PageHero eyebrow="Get started" title="Size it in five minutes. Prove it in ninety days." lede="Start with the diagnostic on your own payroll, then go live on one or two sites and scale on what you measured." primary={{ label: 'Run the diagnostic', href: site.diagnosticUrl }} secondary={{ label: 'Request a demo', href: '/see-it-live/' }} />
+  <Diagnostic />
+  <Pilot />
+</Layout>

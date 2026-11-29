@@ -1,414 +1,279 @@
 ---
-import Base from '../layouts/Base.astro';
-import { capabilities, site } from '../data/site.js';
+import Layout from '../layouts/Site.astro';
+import PageHero from '../components/PageHero.astro';
+import Screens from '../components/Screens.astro';
+import OfficeList from '../components/OfficeList.astro';
+import { site } from '../data/site.js';
+import Stat from '../components/Stat.astro';
+import Sources from '../components/Sources.astro';
+import { sources } from '../data/sources.js';
+const S = sources(['apa', 'osha_pen', 'abc', 'nahb', 'deloitte']);
 
-const industries = ['Construction', 'Industrial Cleaning', 'Manufacturing', 'Security Services', 'Transportation & Logistics'];
-
-// PAIN -> OUTCOME. Each card names a problem the buyer has today, then what changes.
-const pains = [
-  {
-    pain: 'You’re paying for bad punches.',
-    detail: 'Buddy punching, off-site clock-ins and padded hours slip straight into payroll.',
-    fix: 'Every punch is face-matched, liveness-checked and tied to the job-site geofence. You pay for hours actually worked.',
-    tag: 'Verify',
-  },
-  {
-    pain: 'Credentials are expiring on the job.',
-    detail: 'You find out about the lapsed card when an inspector or a client does.',
-    fix: 'Compliance Shield™ tracks every credential and warns the worker and supervisor before it expires, so unqualified people never start a shift.',
-    tag: 'Comply',
-  },
-  {
-    pain: 'People don’t show up.',
-    detail: 'You learn about the no-show when the crew is already short.',
-    fix: 'Verified attendance from every site shows who’s on the job and who’s missing, in real time, from one screen.',
-    tag: 'Verify',
-  },
-  {
-    pain: 'Supervisors spend the day chasing people.',
-    detail: 'Calls, texts and group chats that nobody reads.',
-    fix: 'CARI™ reaches every worker by text in their own language. 95% of messages are read within 3 minutes.',
-    tag: 'Engage',
-  },
-  {
-    pain: 'Your best workers walk.',
-    detail: 'Waiting two weeks to get paid and never hearing “good job” makes the next offer easy to take.',
-    fix: 'Same-shift pay and recognition tied to real performance give crews a reason to stay.',
-    tag: 'Reward',
-  },
+const challenges = [
+  { t: 'Paying for hours no one can verify', d: 'Paper timesheets, buddy punching and end-of-week estimates inflate payroll.', s: { big: 'Up to 5%', text: 'of gross payroll is lost to time theft, by industry estimate.', src: 'apa' } },
+  { t: 'Supervisors buried in admin', d: 'Chasing timesheets, re-keying hours and fixing pay errors instead of running crews.' },
+  { t: 'Compliance that slips between sites', d: 'Expired certifications, missed meal breaks and wrong pay rates surface later, as fines or back pay.', s: { big: '$16,550', text: 'maximum OSHA penalty per serious violation in 2026, and $165,514 if willful or repeated.', src: 'osha_pen' } },
+  { t: 'Hiring and onboarding that never stops', d: 'Crews turn over constantly. Every new hire means paperwork, credentials, safety training and a first-day scramble, usually chased by text and on paper.' },
 ];
-
-// ONE WORKER. ONE RECORD. EVERY SHIFT.
-const journey = [
-  { step: 'Onboarded', cap: 'Engage' },
-  { step: 'Credentialed', cap: 'Comply' },
-  { step: 'Shows up', cap: 'Verify' },
-  { step: 'Verified', cap: 'Verify' },
-  { step: 'Works compliant', cap: 'Comply' },
-  { step: 'Paid', cap: 'Reward' },
-  { step: 'Recognized', cap: 'Reward' },
+const steps = [
+  { n: '1', t: 'Hire & onboard', d: 'Workflows move each new hire from offer to cleared to work: documents, credentials and training on their own phone.' },
+  { n: '2', t: 'Verify', d: 'Every clock-in confirmed by face and location, even with no signal.' },
+  { n: '3', t: 'Check', d: 'Credentials, breaks, wage rates and apprentice ratios checked on every shift.' },
+  { n: '4', t: 'Pay & prove', d: 'Payroll gets verified hours. Finance gets an audit-ready labor file.' },
 ];
-
-const pillars = [
-  { step: 'Engage', text: 'Every worker connected by app or text, in their own language, from their first shift.' },
-  { step: 'Predict', text: 'Verified attendance and credential data give supervisors an early read on who’s missing and where risk is building.' },
-  { step: 'Orchestrate', text: 'Attendance, credentials, labor rules and pay work from the same record, so qualified people are on every site and every hour is paid right.' },
+const outcomes = [
+  { t: 'Lower labor costs', d: 'Pay for hours actually worked and see overtime coming before it happens.' },
+  { t: 'Less admin', d: 'No re-keyed timesheets. Exceptions surface before payroll closes.' },
+  { t: 'Faster to productive', d: 'New hires reach cleared to work sooner, with nothing lost in a truck or an inbox.' },
+  { t: 'Accurate time and pay', d: 'Face-verified punches, with breaks and wage rates checked automatically.' },
+  { t: 'Audit-ready compliance', d: 'Every credential, break and pay line recorded as the work happens.' },
+  { t: 'Crews that stay longer', d: 'A faster start, pay on time and recognition on the phone give good people fewer reasons to leave.' },
+];
+const caps = [
+  { t: 'Hire and onboard by workflow', d: 'Start from a ready-made template, adjust it without code, and let finished hiring hand off to onboarding on its own.', p: 'Workflow Studio', href: '/workflow-studio/' },
+  { t: 'Know who’s really on site', d: 'Face, liveness and geofence check on a phone or tablet, including offline.', p: 'Verify™', href: '/verify/' },
+  { t: 'Stay compliant on every shift', d: 'Credentials, breaks, overtime, union and apprenticeship rules checked automatically.', p: 'Compliance Shield™', href: '/compliance-shield/' },
+  { t: 'Reach every worker', d: 'Shifts, pay and credentials in each worker’s language, on their own phone.', p: 'Mobilize™', href: '/mobilize/' },
+  { t: 'Catch problems early', d: 'AI flags shortfalls and exceptions before they reach payroll.', p: 'CARI™', href: '/cari/' },
+  { t: 'Keep your systems', d: 'Verified hours flow to payroll, workers from HR, cost codes from your ERP.', p: 'Integrations', href: '/integrations/' },
+  { t: 'Fill every shift', d: 'Open shifts offered to the right qualified people in the right order, with call-outs and time off handled by text.', p: 'Schedule & Fill', href: '/schedule/' },
+  { t: 'Records your advisors can use', d: 'Optional: the hiring, wage and apprenticeship records your tax advisor needs if your projects qualify for credits.', p: 'Compliance Shield™', href: '/compliance-shield/' },
+];
+const why = [
+  { t: 'One platform, first day to payday', d: 'Hiring, onboarding, time, compliance and pay share one record, instead of five tools that don’t talk to each other.' },
+  { t: 'Built for the field', d: 'Works offline, in English and Spanish, on phones or shared tablets, with subcontractors included.' },
+  { t: 'Compliance at the moment of work', d: 'Rules are checked at clock-in, not discovered at audit.' },
+  { t: 'Proven before you scale', d: 'A 90-day pilot on two of your sites, with a measured baseline, before any rollout decision.' },
+];
+const trust = [
+  { t: 'Prove it in 90 days', d: 'Baseline, capture, decide, on two of your own sites.', href: '/get-started/' },
+  { t: 'Connected, tested, then live', d: 'Your HR, payroll and ERP mapped and tested with a real pay period before go-live.', href: '/integrations/' },
+  { t: 'Privacy and fairness by design', d: 'Consent before any face is enrolled, withdrawn from the phone in a tap. AI gives your people the insight; a person makes every decision.', href: '/verify/' },
+];
+const faqs = [
+  { q: 'How do we get started?', a: 'Start with one or two sites. We connect your payroll and HR systems, load your sites, crews and rules from ready-made templates, and your crews join by text. Then you scale on what you measured.' },
+  { q: 'Do we have to replace our payroll or HR system?', a: 'No. CrewTeams works alongside them: HR stays the source of truth for workers, and payroll receives verified hours.' },
+  { q: 'Does CrewTeams replace our applicant tracking system?', a: 'It can. CrewTeams runs hiring from apply to offer (apply by text, screening, offers and e-signature), or picks up from your current ATS at the offer if you prefer to keep it.' },
+  { q: 'What do workers need?', a: 'Their own phone, or a shared tablet on site. It works in English and Spanish, and offline.' },
 ];
 ---
-<Base title="CrewTeams — Built for job sites, not desks">
-  <!-- 1. HERO: PAIN FIRST -->
-  <section class="hero">
-    <div class="wrap hero-grid">
-      <div class="hero-copy">
-        <p class="kicker">{site.positioning}</p>
-        <h1>No-shows, expired credentials and bad punches <span class="grad-text">cost you every shift.</span></h1>
-        <p class="lede"><strong>Built for job sites, not desks.</strong> CrewTeams puts every worker’s verified shifts, credentials and pay in one place, from onboarding to payday, so the right people show up, stay compliant and get paid right.</p>
-        <div class="btn-row">
-          <a class="btn btn-primary" href={site.demoUrl}>Request a Demo</a>
-          <a class="btn btn-ghost" href="#problems">See what it fixes</a>
-        </div>
-      </div>
-      <div class="hero-media">
-        <img src="/img/hero-biometrics.jpg" alt="Construction worker verifying his shift with facial biometrics on a phone at a job site" width="1800" height="982" />
-        <div class="chip chip-verify">
-          <span class="dot"></span>
-          <div><strong>Shift verified</strong><small>Face + liveness · inside site geofence</small></div>
-        </div>
-        <div class="chip chip-pay">
-          <strong>Same-shift pay</strong><small>Sent after clock-out</small>
-        </div>
-      </div>
-    </div>
-  </section>
+<Layout section={true} active="overview" cta={false} title="CrewTeams | Hire, onboard, verify and pay your frontline crews">
+  <PageHero
+    eyebrow="Frontline workforce platform"
+    title="Hire, onboard, verify and pay your field workforce. One platform."
+    lede="From first day to every payday: CrewTeams manages your hiring and onboarding by workflow, verifies every hour with a face check on site, applies your labor rules and sends clean hours to payroll, across every crew, site and subcontractor."
+    img="/img/hero-biometrics.jpg"
+    primary={{ label: 'Request a demo', href: '/see-it-live/' }}
+    secondary={{ label: 'See how it works', href: '#how' }}
+    note="Works with your payroll and HR systems · Runs offline on remote sites · English and Spanish"
+  />
 
-  <!-- INDUSTRIES STRIP -->
-  <section class="industries">
+  <section class="section soft" id="challenges">
     <div class="wrap">
-      <p>Built for the crews behind</p>
-      <ul>{industries.map((i) => <li>{i}</li>)}</ul>
+      <span class="eyebrow">The challenge</span>
+      <h2>Field labor is your biggest cost, and the hardest to see.</h2>
+      <div class="fw-grid fw-2x2">
+        {challenges.map(c => <div class="pain"><h3>{c.t}</h3><p>{c.d}</p>{c.s && <Stat big={c.s.big} text={c.s.text} n={S.n(c.s.src)} />}</div>)}
+      </div>
+      <h3 class="fw-sub">Why now</h3>
+      <div class="why-now">
+        <div class="wn"><b>456,000</b><p>net new construction workers the industry must attract in 2027. Every trained crew member is harder to replace.<sup class="src-sup"><a href={`#src-${S.n('abc')}`}>{S.n('abc')}</a></sup></p></div>
+        <div class="wn"><b>32.8%</b><p>of the construction labor force is Hispanic, and about 60% in Texas and California. Tools have to work in Spanish.<sup class="src-sup"><a href={`#src-${S.n('nahb')}`}>{S.n('nahb')}</a></sup></p></div>
+        <div class="wn"><b>23%</b><p>of frontline workers believe they have the technology they need to be productive.<sup class="src-sup"><a href={`#src-${S.n('deloitte')}`}>{S.n('deloitte')}</a></sup></p></div>
+      </div>
     </div>
   </section>
 
-  <!-- 2. PAIN -> OUTCOME -->
-  <section class="section soft" id="problems">
+  <section class="section" id="how">
     <div class="wrap">
-      <div class="head">
-        <span class="eyebrow">Sound familiar?</span>
-        <h2>The problems that cost you money this week.</h2>
-        <p class="lede">None of these are software problems until you try to fix them with spreadsheets, punch clocks and group texts.</p>
-      </div>
-      <div class="pains">
-        {pains.map((p) => (
-          <article class="pain">
-            <div class="pain-problem">
-              <h3>{p.pain}</h3>
-              <p>{p.detail}</p>
-            </div>
-            <div class="pain-fix">
-              <span class="fix-label">With CrewTeams <em>{p.tag}</em></span>
-              <p>{p.fix}</p>
-            </div>
-          </article>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <!-- 2b. SIZE THE PROBLEM -->
-  <section class="section worth" id="savings">
-    <div class="wrap worth-grid">
-      <div>
-        <span class="eyebrow">What it’s worth</span>
-        <h2>Employers on our platform save <span class="grad-text">2–5% of total labor cost.</span></h2>
-        <p class="lede">The savings come from the problems above: hours you no longer pay for, overtime and compliance penalties you avoid, and fewer people to replace when your best workers stay.</p>
-      </div>
-      <div class="calc" aria-labelledby="calc-title">
-        <h3 id="calc-title">What 2–5% looks like for you</h3>
-        <label for="labor">Your annual frontline labor cost</label>
-        <div class="calc-input">
-          <span>$</span>
-          <input id="labor" type="text" inputmode="numeric" value="25,000,000" autocomplete="off" />
-        </div>
-        <div class="calc-out" aria-live="polite">
-          <span class="calc-range"><span id="lo">$500,000</span> – <span id="hi">$1,250,000</span></span>
-          <span class="calc-note">potential savings every year</span>
-        </div>
-        <p class="calc-fine">Based on results reported by employers on the underlying platform. Your results depend on workforce size, labor rules and how you run time and attendance today.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- 3. PROOF -->
-  <section class="section dark proof">
-    <div class="wrap">
-      <div class="head">
-        <span class="eyebrow">Not a pilot. Already running.</span>
-        <h2>Proven technology, already in the field.</h2>
-        <p class="lede">CrewTeams is built on a certified biometric time &amp; attendance platform that already runs payroll-grade attendance for frontline employers under some of the world’s most complex labor rules.</p>
-      </div>
-      <div class="proof-stats">
-        <div><span class="num">70,000+</span><span>frontline workers on the underlying platform today</span></div>
-        <div><span class="num">4,000</span><span>workers at the largest single employer</span></div>
-        <div><span class="num">Certified</span><span>biometric time &amp; attendance, proven in even the most strict union and government regulations</span></div>
-        <div><span class="num">AWS</span><span>enterprise cloud infrastructure with facial recognition built in</span></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="wrap field">
-      <div class="field-media">
-        <img class="f1" src="/img/crew-site.jpg" alt="Road construction crew in high-visibility vests on a job site" width="800" height="533" />
-        <img class="f2" src="/img/cleaning-lead.jpg" alt="Industrial cleaning team lead reviewing live site status" width="900" height="900" />
-      </div>
-      <div>
-        <span class="eyebrow">Built for job sites, not desks</span>
-        <h2>Works where your crews actually work.</h2>
-        <p class="lede">From a remote pipeline to a night shift at a plant, CrewTeams is designed for patchy signal, shared devices, many languages and union rules.</p>
-        <ul class="ticks dark-ticks">
-          <li><strong>Offline biometrics</strong> — verified punches even with no signal</li>
-          <li><strong>Geofenced sites</strong> — attendance tied to the actual job location</li>
-          <li><strong>Union &amp; CBA aware</strong> — overtime, rest and meal-break rules enforced automatically</li>
-          <li><strong>Localized for the U.S. and Canada</strong> — built on technology already proven at scale</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- 4. PLATFORM: THE WHOLE IS BETTER THAN THE PIECES -->
-  <section class="section soft" id="platform">
-    <div class="wrap">
-      <div class="head center">
-        <span class="eyebrow">The platform</span>
-        <h2>One worker. One record. Every shift.</h2>
-        <p class="lede">Most operators stitch this together from four or five tools that don’t talk to each other. In CrewTeams it’s one connected record, so nothing falls through the gaps between systems.</p>
-      </div>
-      <p class="swipe-hint" aria-hidden="true">Swipe to follow one worker’s shift <span>→</span></p>
-      <div class="journey-wrap">
-      <ol class="journey" aria-label="A worker's journey through CrewTeams">
-        {journey.map((j) => (
-          <li><span class="j-step">{j.step}</span><span class="j-cap">{j.cap}</span></li>
-        ))}
+      <span class="eyebrow">The solution</span>
+      <h2>One record for every worker, from first day to payday.</h2>
+      <p class="lede">CrewTeams puts recruiting, onboarding, verified time, compliance checks and pay rules on the phones your crews already carry, and sends clean hours to payroll. CARI™ follows up on the routine work every day, so your people only handle what needs a person.</p>
+      <ol class="fw-steps">
+        {steps.map(s => <li><span class="fw-n">{s.n}</span><div><h3>{s.t}</h3><p>{s.d}</p></div></li>)}
       </ol>
-      </div>
-      <div class="caps">
-        {capabilities.map((c) => (
-          <article class="cap">
-            <div class="cap-top"><span class="cap-verb">{c.verb}</span></div>
-            <h3>{c.name}</h3>
-            <p>{c.text}</p>
-          </article>
-        ))}
-      </div>
-      <div class="epo">
-        <h3 class="epo-title">Engage. Predict. Orchestrate.</h3>
-        <div class="epo-grid">
-          {pillars.map((p) => (
-            <div><strong>{p.step}</strong><p>{p.text}</p></div>
-          ))}
+      <div class="fw-model">
+        <h3>What changes from day one</h3>
+        <div class="model">
+          <div class="m1"><h3>Your team gets</h3><ul><li>Your sites, crews, rules and workflows, configured not coded</li><li>One list each morning of what needs attention: recruiting, onboarding, credentials, engagement and exceptions</li><li>Exceptions surfaced before payroll closes</li><li>Answers from CARI™, in plain language, on any site or crew</li></ul></div>
+          <div class="m2"><h3>CrewTeams captures</h3><ul><li>Every new hire, from apply and offer to cleared for work</li><li>Face-verified hours by worker, crew, subcontractor and site</li><li>Credentials and apprentice ratios checked at every clock-in</li><li>Breaks, overtime and pay rates checked on every shift</li><li>Where and when crews worked, with geofences and breadcrumbs</li></ul></div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 5. CARI -->
-  <section class="section dark">
-    <div class="wrap cari">
-      <div>
-        <span class="eyebrow">The intelligence layer</span>
-        <h2>Meet CARI™, the AI your crews actually talk to.</h2>
-        <p class="lede">CARI answers questions from workers and supervisors, flags compliance issues before they become problems and keeps everyone informed across sites. It works by text message, so no one has to download anything to get started.</p>
-        <ul class="ticks">
-          <li>Plain-language answers for supervisors and workers</li>
-          <li>Alerts before a credential expires</li>
-          <li>95% of messages read within 3 minutes</li>
-          <li>Works in each worker’s language</li>
-        </ul>
+  <OfficeList />
+
+  <section class="section soft" id="outcomes">
+    <div class="wrap">
+      <span class="eyebrow">Business outcomes</span>
+      <h2>What changes for your business</h2>
+      <div class="fw-grid fw-3 fw-outcomes">
+        {outcomes.map(o => <div class="fw-tile"><h3>{o.t}</h3><p>{o.d}</p></div>)}
       </div>
-      <div class="phone" aria-label="Example CARI text conversation">
-        <div class="phone-bar"><img src="/img/icon.png" alt="" width="28" height="28" /> CARI™</div>
-        <div class="msg in">Morning Luis — your OSHA-10 card expires in 14 days. Reply with a photo of your renewed card and I’ll update your record.</div>
-        <div class="msg out">Will do tonight.</div>
-        <div class="msg in">Thanks. Yesterday’s shift at Site 14 is verified, and your pay is on its way.</div>
-        <div class="msg-meta">Read · 1 min</div>
+      <div class="fw-roi" aria-labelledby="roi-h">
+        <div class="fw-roi-head"><span class="fw-tag">Illustrative example, not a customer result</span><h3 id="roi-h">What the numbers can look like for 300 field workers</h3></div>
+        <dl class="fw-roi-rows">
+          <div><dt>Labor spend</dt><dd>300 workers × 2,000 h × $35 loaded ≈ <b>$21M a year</b></dd></div>
+          <div><dt>Unverified time</dt><dd>Every 1% of paid hours that can’t be verified ≈ <b>$210,000 a year</b>. Industry estimates put time theft at up to 5% of gross payroll.<sup class="src-sup"><a href={`#src-${S.n('apa')}`}>{S.n('apa')}</a></sup></dd></div>
+          <div><dt>Turnover</dt><dd>300 workers × 50% a year × $4,000 to hire and onboard each ≈ <b>$600,000 a year</b>; every 10 points less turnover ≈ $120,000</dd></div>
+          <div><dt>Supervisor admin</dt><dd>15 supervisors × 3 h a week on timesheets × $45 ≈ <b>$105,000 a year</b></dd></div>
+        </dl>
+        <p class="fw-foot">Illustrative arithmetic, not a forecast. Run the diagnostic on your own payroll.</p>
+        <div class="a-btn-row a-btn-row-left">
+          <a class="a-btn a-btn-blue" href="/see-it-live/"><span class="a-arrow">→</span>Request a demo</a>
+          <a class="a-btn a-btn-cyan" href={site.diagnosticUrl}><span class="a-arrow">→</span>Size it on your payroll</a>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- 6. DEMO -->
-  <section class="cta">
-    <div class="wrap cta-inner">
-      <div>
-        <h2>Bring us your three biggest crew problems.</h2>
-        <p>We’ll walk through a shift at one of your sites, from verified clock-in to same-shift pay, and show you how each one gets fixed.</p>
-      </div>
-      <div class="btn-row">
-        <a class="btn btn-light" href={site.demoUrl}>Request a Demo</a>
-        <a class="btn btn-outline-light" href={`mailto:${site.email}`}>Email us</a>
+  <section class="section" id="capabilities">
+    <div class="wrap">
+      <span class="eyebrow">Core capabilities</span>
+      <h2>Everything your field operation needs, in one place</h2>
+      <div class="fw-caps">
+        {caps.map(c => <a class="fw-cap" href={c.href}><div><h3>{c.t}</h3><p>{c.d}</p></div><span class="fw-prod">{c.p} →</span></a>)}
       </div>
     </div>
   </section>
-  <script>
-  const input = document.getElementById('labor');
-  const lo = document.getElementById('lo');
-  const hi = document.getElementById('hi');
-  const fmt = (n) => '$' + Math.round(n).toLocaleString('en-US');
-  const update = () => {
-    const digits = (input.value || '').replace(/[^0-9]/g, '');
-    const n = Number(digits) || 0;
-    input.value = digits ? n.toLocaleString('en-US') : '';
-    lo.textContent = fmt(n * 0.02);
-    hi.textContent = fmt(n * 0.05);
-  };
-  input?.addEventListener('input', update);
-  </script>
-</Base>
 
+  <Screens />
+
+  <section class="section soft" id="why">
+    <div class="wrap">
+      <span class="eyebrow">Why CrewTeams</span>
+      <h2>More than a time clock</h2>
+      <div class="fw-grid fw-2x2">
+        {why.map(w => <div class="fw-tile fw-why"><h3>{w.t}</h3><p>{w.d}</p></div>)}
+      </div>
+      <h3 class="fw-sub">How we earn your trust</h3>
+      <div class="fw-grid fw-3">
+        {trust.map(x => <a class="fw-trust" href={x.href}><b>{x.t}</b><span>{x.d}</span></a>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section fw-demo" id="demo">
+    <div class="wrap fw-demo-grid">
+      <div>
+        <span class="eyebrow">Talk to us</span>
+        <h2>See CrewTeams on your own crews.</h2>
+        <p class="lede">A 30-minute demo shaped around your sites, systems and labor rules.</p>
+        <p class="fw-alt">Want a look first? <a href="/demo/">Try the worker app demo</a> or <a href={site.diagnosticUrl}>run the 5-minute diagnostic</a>.</p>
+      </div>
+      <form class="fw-form" name="demo" method="POST" action="/demo-thanks/" data-netlify="true" netlify-honeypot="bot-field">
+        <input type="hidden" name="form-name" value="demo">
+        <p class="fw-hp"><label>Leave this empty <input name="bot-field"></label></p>
+        <label>Name<input name="name" autocomplete="name" required></label>
+        <label>Work email<input type="email" name="email" autocomplete="email" required></label>
+        <label>Company<input name="company" autocomplete="organization" required></label>
+        <label>Number of field workers
+          <select name="workers" required>
+            <option value="">Choose</option><option>Under 100</option><option>100–499</option><option>500–1,999</option><option>2,000 or more</option>
+          </select>
+        </label>
+        <button class="a-btn a-btn-blue" type="submit"><span class="a-arrow">→</span>Request a walkthrough</button>
+        <p class="fw-fine">Requests go to the CrewTeams team.</p>
+      </form>
+    </div>
+    <div class="wrap">
+      <div class="faq fw-faq">
+        {faqs.map(f => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
+      </div>
+    </div>
+  </section>
+
+  <Sources list={S.list} asOf="November 2026" />
+
+  <div class="fw-sticky" id="fw-sticky" hidden>
+    <a class="a-btn a-btn-blue" href="/see-it-live/"><span class="a-arrow">→</span>Request a demo</a>
+  </div>
+</Layout>
 
 <style>
-  /* Hero */
-  .hero { padding: 72px 0 56px; background: radial-gradient(1200px 500px at 85% -10%, rgba(26,138,80,.10), transparent 60%), radial-gradient(900px 500px at -10% 10%, rgba(30,99,165,.10), transparent 60%); }
-  .hero-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 56px; align-items: center; }
-  .hero h1 { font-size: clamp(2.1rem, 4.2vw, 3.3rem); text-wrap: balance; }
-  .hero-copy .lede { margin: 18px 0 30px; }
-  .hero-copy .lede strong { color: var(--ink); font-weight: 700; }
-  .kicker { font-size: clamp(1.1rem, 1.6vw, 1.3rem); font-weight: 700; line-height: 1.35; color: var(--teal); margin: 0 0 18px; padding-left: 14px; border-left: 4px solid var(--gold); text-wrap: balance; }
-  .hero-media { position: relative; }
-  .hero-media img { border-radius: 22px; box-shadow: 0 30px 60px rgba(11,31,51,.18); aspect-ratio: 4/3.4; object-fit: cover; object-position: 55% center; width: 100%; }
-  .chip { position: absolute; background: #fff; border-radius: 14px; box-shadow: var(--shadow); padding: 12px 16px; display: flex; gap: 10px; align-items: center; font-size: .9rem; }
-  .chip strong { display: block; color: var(--ink); }
-  .chip small { color: var(--muted); }
-  .chip-verify { left: -28px; bottom: 36px; }
-  .chip-pay { right: -18px; top: 28px; flex-direction: column; align-items: flex-start; gap: 0; border-left: 4px solid var(--gold); }
-  .dot { width: 12px; height: 12px; border-radius: 50%; background: var(--green-bright); box-shadow: 0 0 0 5px rgba(42,145,86,.18); flex: none; }
-
-  /* Industries strip */
-  .industries { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 22px 0; }
-  .industries .wrap { display: flex; align-items: center; gap: 28px; flex-wrap: wrap; justify-content: center; }
-  .industries p { margin: 0; color: var(--muted); font-size: .9rem; text-transform: uppercase; letter-spacing: .12em; font-weight: 500; }
-  .industries ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px 28px; justify-content: center; }
-  .industries li { font-weight: 700; color: var(--ink); }
-
-  .head { max-width: 760px; margin-bottom: 44px; }
-  .head.center { margin-left: auto; margin-right: auto; }
-  .head h2 { text-wrap: balance; }
-
-  /* Pain -> outcome */
-  .pains { display: grid; gap: 14px; }
-  .pain { display: grid; grid-template-columns: 1fr 1.15fr; background: #fff; border-radius: var(--radius); overflow: hidden; box-shadow: 0 2px 10px rgba(11,31,51,.05); }
-  .pain-problem { padding: 24px 28px; border-left: 4px solid #C8553D; }
-  .pain-problem h3 { font-size: 1.2rem; margin-bottom: 6px; }
-  .pain-problem p { margin: 0; color: var(--muted); font-size: .97rem; }
-  .pain-fix { padding: 24px 28px; background: #EEF6F2; }
-  .pain-fix p { margin: 0; color: var(--text); }
-  .fix-label { display: flex; align-items: center; gap: 10px; font-size: .78rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--green); margin-bottom: 8px; }
-  .fix-label em { font-style: normal; color: #fff; background: var(--brand-grad); padding: 2px 9px; border-radius: 999px; letter-spacing: .1em; }
-
-
-  /* Size the problem */
-  .worth-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 64px; align-items: center; }
-  .worth h2 { text-wrap: balance; }
-  .calc { background: var(--bg-soft); border-radius: 20px; padding: 32px; display: grid; gap: 12px; border: 1px solid var(--line); }
-  .calc h3 { margin: 0 0 4px; }
-  .calc label { font-weight: 500; font-size: .95rem; color: var(--muted); }
-  .calc-input { display: flex; align-items: center; gap: 6px; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 0 16px; }
-  .calc-input:focus-within { outline: 2px solid var(--teal); border-color: transparent; }
-  .calc-input span { font-size: 1.4rem; font-weight: 700; color: var(--muted); }
-  .calc-input input { font: inherit; font-size: 1.4rem; font-weight: 700; color: var(--ink); border: 0; outline: 0; padding: 12px 0; width: 100%; background: transparent; font-variant-numeric: tabular-nums; }
-  .calc-out { background: var(--ink); border-radius: 14px; padding: 20px 22px; display: grid; gap: 4px; margin-top: 6px; }
-  .calc-range { font-size: clamp(1.5rem, 2.6vw, 2rem); font-weight: 900; color: #fff; font-variant-numeric: tabular-nums; line-height: 1.15; }
-  .calc-note { color: #AFC0D2; font-size: .95rem; }
-  .calc-fine { margin: 4px 0 0; font-size: .8rem; color: var(--muted); line-height: 1.5; }
-
-  /* Proof */
-  .proof { padding-bottom: 88px; }
-  .proof-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: rgba(255,255,255,.12); border-radius: var(--radius); overflow: hidden; }
-  .proof-stats > div { background: var(--ink-2); padding: 28px 24px; display: flex; flex-direction: column; gap: 8px; color: #AFC0D2; font-size: .95rem; }
-  .proof-stats .num { font-size: 2.3rem; font-weight: 900; line-height: 1; color: #fff; }
-
-  /* Field */
-  .field { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
-  .field-media { position: relative; padding-bottom: 60px; }
-  .field-media img { border-radius: 18px; object-fit: cover; }
-  .f1 { width: 88%; aspect-ratio: 4/3; }
-  .f2 { position: absolute; right: 0; bottom: 0; width: 46%; aspect-ratio: 1; border: 6px solid #fff; box-shadow: var(--shadow); }
-  .ticks { list-style: none; padding: 0; margin: 24px 0 0; }
-  .ticks li { position: relative; padding-left: 30px; margin-bottom: 12px; }
-  .ticks li::before { content: ''; position: absolute; left: 0; top: .45em; width: 16px; height: 9px; border-left: 3px solid var(--gold); border-bottom: 3px solid var(--gold); transform: rotate(-45deg); }
-  .dark-ticks li::before { border-color: var(--green-bright); }
-
-  /* Journey */
-  .journey-wrap { margin-bottom: 40px; }
-  .swipe-hint { display: none; justify-content: center; align-items: center; gap: 6px; margin: 0 0 14px; font-size: .85rem; font-weight: 700; letter-spacing: .06em; color: var(--teal); }
-  .swipe-hint span { font-size: 1.1rem; }
-  .journey { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(7, 1fr); position: relative; }
-  .journey::before { content: ''; position: absolute; left: 7%; right: 7%; top: 11px; height: 3px; background: var(--brand-grad); border-radius: 2px; }
-  .journey li { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px; padding-top: 34px; }
-  .journey li::before { content: ''; position: absolute; top: 3px; width: 19px; height: 19px; border-radius: 50%; background: #fff; border: 4px solid var(--teal); }
-  .j-step { font-weight: 700; color: var(--ink); line-height: 1.25; }
-  .j-cap { font-size: .72rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
-
-  /* Capabilities */
-  .caps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
-  .cap { border: 1px solid var(--line); border-radius: var(--radius); padding: 24px 22px; background: #fff; }
-  .cap-top { margin-bottom: 14px; }
-  .cap-verb { font-size: .75rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #fff; background: var(--brand-grad); padding: 4px 10px; border-radius: 999px; }
-  .cap h3 { font-size: 1.05rem; }
-  .cap p { color: var(--muted); font-size: .95rem; margin: 0; }
-
-  /* Engage Predict Orchestrate */
-  .epo { margin-top: 48px; border-top: 1px solid var(--line); padding-top: 36px; }
-  .epo-title { font-size: 1.5rem; text-align: center; margin-bottom: 24px; }
-  .epo-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
-  .epo-grid strong { display: block; font-size: 1.15rem; font-weight: 900; color: var(--blue-deep); margin-bottom: 6px; }
-  .epo-grid div:nth-child(2) strong { color: var(--teal); }
-  .epo-grid div:nth-child(3) strong { color: var(--green); }
-  .epo-grid p { margin: 0; color: var(--muted); font-size: .97rem; }
-
-  /* CARI */
-  .cari { display: grid; grid-template-columns: 1.2fr 1fr; gap: 64px; align-items: center; }
-  .phone { background: #0F2A44; border: 1px solid rgba(255,255,255,.08); border-radius: 28px; padding: 22px; max-width: 380px; justify-self: center; width: 100%; box-shadow: 0 30px 60px rgba(0,0,0,.35); }
-  .phone-bar { display: flex; align-items: center; gap: 10px; color: #fff; font-weight: 700; padding-bottom: 14px; border-bottom: 1px solid rgba(255,255,255,.1); margin-bottom: 16px; }
-  .phone-bar img { border-radius: 50%; background: #fff; }
-  .msg { padding: 12px 14px; border-radius: 16px; margin-bottom: 10px; font-size: .95rem; max-width: 85%; line-height: 1.45; }
-  .msg.in { background: #1B3D5E; color: #E6EEF6; border-bottom-left-radius: 4px; }
-  .msg.out { background: var(--brand-grad); color: #fff; margin-left: auto; border-bottom-right-radius: 4px; }
-  .msg-meta { text-align: right; font-size: .75rem; color: #7F95AB; }
-
-  /* CTA */
-  .cta { background: var(--brand-grad); color: #fff; padding: 72px 0; }
-  .cta h2 { color: #fff; margin-bottom: .3em; }
-  .cta p { margin: 0; opacity: .9; font-size: 1.1rem; max-width: 620px; }
-  .cta-inner { display: flex; justify-content: space-between; align-items: center; gap: 32px; flex-wrap: wrap; }
-
-  @media (max-width: 960px) {
-    .hero-grid, .cari, .field, .worth-grid { grid-template-columns: 1fr; gap: 40px; }
-    .caps, .proof-stats { grid-template-columns: 1fr 1fr; }
-    .epo-grid { grid-template-columns: 1fr; gap: 18px; }
-    .chip-verify { left: 12px; }
-    .chip-pay { right: 12px; }
-    .section { padding: 72px 0; }
-    /* Phones & tablets: horizontal swipe row; part of the next step peeks in so it's clear there's more */
-    .journey-wrap { position: relative; margin: 0 -24px 40px; }
-    .journey-wrap::after { content: ''; position: absolute; top: 0; right: 0; bottom: 18px; width: 48px; background: linear-gradient(90deg, rgba(244,247,250,0), var(--bg-soft)); pointer-events: none; }
-    .journey { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: 24px; padding: 0 24px 18px; margin: 0; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
-    .journey::-webkit-scrollbar { display: none; }
-    .journey::before { display: none; }
-    .journey li { flex: 0 0 38%; scroll-snap-align: start; }
-    .journey li::after { content: ''; position: absolute; top: 11px; left: 50%; width: 100%; height: 3px; background: var(--teal); z-index: -1; }
-    .journey li:last-child::after { display: none; }
-    .journey li::before { z-index: 1; }
-    .journey li { z-index: 0; }
-    .swipe-hint { display: flex; }
-  }
-  @media (max-width: 700px) {
-    .pain { grid-template-columns: 1fr; }
-  }
+  .fw-grid { display: grid; gap: 14px; margin-top: 24px; }
+  .fw-2x2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fw-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  @media (max-width: 900px) { .fw-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 560px) { .fw-2x2, .fw-3 { grid-template-columns: 1fr; } }
+  .fw-tile { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 18px; }
+  .fw-tile h3 { font-size: 1.05rem; margin: 0 0 6px; }
+  .fw-tile p { margin: 0; color: var(--muted); font-size: .95rem; }
+  .fw-why { border-top: 4px solid var(--blue); }
+  .fw-steps { list-style: none; padding: 0; margin: 28px 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+  @media (max-width: 1000px) { .fw-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 760px) { .fw-steps { grid-template-columns: 1fr; } }
+  .fw-steps li { display: flex; gap: 14px; align-items: flex-start; background: var(--bg-soft); border-radius: 8px; padding: 18px; }
+  .fw-n { flex: none; width: 40px; height: 40px; border-radius: 6px; background: var(--blue); color: #fff; display: grid; place-items: center; font-weight: 800; }
+  .fw-steps h3 { margin: 0 0 4px; font-size: 1.1rem; }
+  .fw-steps p { margin: 0; color: var(--muted); font-size: .95rem; }
+  .fw-model { margin-top: 36px; }
+  .fw-model > h3 { font-size: 1.25rem; margin: 0; }
+  .fw-roi { margin-top: 28px; background: var(--navy); color: #D5DEE8; border-radius: 12px; padding: 24px; }
+  .fw-roi h3 { color: #fff; margin: 8px 0 14px; font-size: 1.2rem; }
+  .fw-tag { display: inline-block; background: #FFF3C4; color: #4A3B00; font-size: .75rem; font-weight: 800; border-radius: 999px; padding: 4px 10px; }
+  .fw-roi-rows { margin: 0; display: grid; gap: 10px; }
+  .fw-roi-rows > div { display: grid; grid-template-columns: 220px 1fr; gap: 12px; border-top: 1px solid #2B4058; padding-top: 10px; }
+  @media (max-width: 640px) { .fw-roi-rows > div { grid-template-columns: 1fr; gap: 2px; } }
+  .fw-roi dt { color: var(--cyan); font-weight: 700; font-size: .92rem; }
+  .fw-roi dd { margin: 0; }
+  .fw-roi dd b { color: #fff; }
+  .fw-foot { font-size: .85rem; color: #AFC0D2; margin: 14px 0 18px; }
+  .fw-caps { margin-top: 24px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  @media (max-width: 760px) { .fw-caps { grid-template-columns: 1fr; } }
+  .fw-cap { display: flex; flex-direction: column; justify-content: space-between; gap: 10px; border: 1px solid var(--line); border-radius: 8px; padding: 18px; color: inherit; text-decoration: none; transition: border-color .15s; }
+  .fw-cap:hover { border-color: var(--blue); }
+  .fw-cap h3 { margin: 0 0 4px; font-size: 1.05rem; }
+  .fw-cap p { margin: 0; color: var(--muted); font-size: .95rem; }
+  .fw-prod { font-family: var(--serif); color: var(--blue); font-size: .95rem; }
+  .fw-sub { margin: 40px 0 0; font-size: 1.2rem; }
+  .fw-trust { display: flex; flex-direction: column; gap: 4px; background: #fff; border: 1px solid var(--line); border-left: 4px solid var(--cyan); border-radius: 8px; padding: 16px; color: inherit; text-decoration: none; }
+  .fw-trust span { color: var(--muted); font-size: .93rem; }
+  .fw-demo { background: #E7E7E7; }
+  .fw-demo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+  @media (max-width: 860px) { .fw-demo-grid { grid-template-columns: 1fr; gap: 20px; } }
+  .fw-demo h2 { color: var(--blue); }
+  .fw-alt { color: #333; }
+  .fw-form { background: #fff; border-radius: 12px; padding: 22px; display: flex; flex-direction: column; gap: 14px; }
+  .fw-form label { display: flex; flex-direction: column; gap: 6px; font-weight: 600; font-size: .92rem; color: #222; }
+  .fw-form input, .fw-form select { height: 50px; border: 1px solid #C9CDD6; border-radius: 6px; padding: 0 14px; font: inherit; font-weight: 400; font-size: 16px; background: #fff; }
+  .fw-form input:focus, .fw-form select:focus { outline: 3px solid var(--cyan); outline-offset: 1px; border-color: var(--blue); }
+  .fw-form button { border: none; cursor: pointer; justify-content: flex-start; min-height: 56px; width: 100%; }
+  .fw-hp { position: absolute; left: -9999px; }
+  .fw-fine { margin: 0; font-size: .8rem; color: var(--muted); }
+  .fw-faq { margin-top: 32px; }
+  .fw-sticky { position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: rgba(255,255,255,.96); box-shadow: 0 -6px 20px rgba(17,35,55,.12); }
+  .fw-sticky .a-btn { width: 100%; justify-content: flex-start; min-height: 52px; }
+  @media (min-width: 761px) { .fw-sticky { display: none !important; } }
   @media (max-width: 560px) {
-    .caps, .proof-stats { grid-template-columns: 1fr; }
-    .chip-pay { display: none; }
-    .chip-verify { left: 10px; bottom: 10px; padding: 8px 12px; font-size: .8rem; }
-    .calc { padding: 22px; }
-    .hero { padding-top: 40px; }
+    .fw-outcomes { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 10px; }
+    .fw-outcomes .fw-tile { padding: 12px; }
+    .fw-outcomes .fw-tile h3 { font-size: .95rem; }
+    .fw-outcomes .fw-tile p { font-size: .84rem; line-height: 1.45; }
+    .fw-tile, .fw-cap, .fw-steps li, .fw-trust { padding: 14px; }
+    .fw-tile p, .fw-cap p, .fw-steps p, .fw-trust span { font-size: .9rem; line-height: 1.5; }
+    .fw-grid, .fw-caps { gap: 10px; margin-top: 18px; }
+    .fw-model .model { gap: 10px; }
+    .fw-model :global(ul) { font-size: .9rem; }
+    .fw-roi { padding: 18px; }
+    .fw-sub { margin-top: 28px; }
+  }
+  /* product screens: swipe on phones */
+  @media (max-width: 760px) {
+    :global(.screens) { display: flex !important; overflow-x: auto; scroll-snap-type: x mandatory; gap: 14px; padding-bottom: 12px; margin-right: -20px; padding-right: 20px; }
+    :global(.screens .screen) { flex: 0 0 86%; scroll-snap-align: start; }
   }
 </style>
+
+<script>
+  const sticky = document.getElementById('fw-sticky');
+  const hero = document.querySelector('.a-page-hero');
+  const demo = document.getElementById('demo');
+  if (sticky && hero && demo && 'IntersectionObserver' in window) {
+    let pastHero = false, atDemo = false;
+    const update = () => { sticky.hidden = !(pastHero && !atDemo); };
+    new IntersectionObserver(([e]) => { pastHero = !e.isIntersecting; update(); }).observe(hero);
+    new IntersectionObserver(([e]) => { atDemo = e.isIntersecting; update(); }, { threshold: 0.05 }).observe(demo);
+  }
+</script>

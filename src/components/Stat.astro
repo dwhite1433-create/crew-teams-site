@@ -1,0 +1,5 @@
+---
+// A sourced statistic. Props: big (headline figure), text, n (source number), tone ('light'|'dark')
+const { big, text, n, tone = 'light' } = Astro.props;
+---
+<p class={`stat-line ${tone}`}><b>{big}</b> <span>{text}<sup><a href={`#src-${n}`} aria-label={`Source ${n}`}>{n}</a></sup></span></p>

@@ -1,0 +1,13 @@
+---
+// Numbered source list for a page. Usage: const S = sources([...]); <Sources list={S.list} asOf="November 2026" />
+const { list, asOf } = Astro.props;
+---
+<section class="section src-sec" id="sources" aria-labelledby="src-h">
+  <div class="wrap">
+    <h2 id="src-h" class="src-h">Sources</h2>
+    <ol class="src-list">
+      {list.map(s => <li id={`src-${s.n}`}><a href={s.u} rel="noopener" target="_blank">{s.t}</a></li>)}
+    </ol>
+    {asOf && <p class="src-asof">Figures and tax rules as of {asOf}. Industry figures are estimates. Credit eligibility depends on each project; confirm with your tax advisor.</p>}
+  </div>
+</section>

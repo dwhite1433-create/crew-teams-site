@@ -1,0 +1,43 @@
+---
+import Layout from '../layouts/Site.astro';
+import PageHero from '../components/PageHero.astro';
+import Faq from '../components/Faq.astro';
+import Stat from '../components/Stat.astro';
+import Sources from '../components/Sources.astro';
+import { sources } from '../data/sources.js';
+const S = sources(['bls_cfoi', 'osha_pen', 'dol_whd']);
+const pains = [
+  { t: 'Wage problems surface after payroll', d: 'A wrong rate, a missed meal break or a crew over its apprentice ratio shows up months later as back pay, penalties or a failed client audit.' },
+  { t: 'The inspector finds it first', d: 'An expired certification on a jobsite means a stop-work order, a fine or a lost client.', s: { big: '$16,550', text: 'maximum OSHA penalty per serious violation in 2026, and $165,514 if willful or repeated.', src: 'osha_pen' } },
+  { t: 'Break and overtime penalties', d: 'A missed meal break or unplanned overtime turns into premium pay, penalties and class-action risk.', s: { big: '$259M', text: 'in back wages recovered by the U.S. Department of Labor for about 177,000 workers in fiscal 2025.', src: 'dol_whd' } },
+  { t: 'Spreadsheets nobody trusts', d: 'Certification and apprentice tracking lives in a spreadsheet that was out of date the day it was built.' },
+];
+const creds = [
+  { ind: 'Construction & energy', ex: 'OSHA-10 / OSHA-30, NCCER, forklift, scaffold, confined space, arc flash' },
+  { ind: 'Registered apprentices', ex: 'DOL or state program registration, program sponsor, wage step, journeyworker ratio' },
+  { ind: 'Electrical & mechanical trades', ex: 'Journeyman and master licenses, NFPA 70E, refrigerant handling' },
+  { ind: 'Transportation & logistics', ex: 'CDL, DOT medical card, hazmat endorsement' },
+];
+const rules = ['Apprentice-to-journeyworker ratios', 'Prevailing wage by trade and county', 'Daily & weekly overtime', 'Meal breaks', 'Rest periods', 'Union & CBA terms', 'Site-specific requirements'];
+const steps = [
+  { t: 'Set the requirements', d: 'Define which credentials, apprentice ratios, wage determinations and labor rules apply to each site, role and crew.' },
+  { t: 'Credentials on file', d: 'Cards, certificates and apprentice registrations are stored with each profile. Workers update them with a photo from the app.' },
+  { t: 'Checked at every clock-in', d: 'Before a shift starts, the worker’s credentials and apprentice status are confirmed for that site.' },
+  { t: 'Rules applied to every hour', d: 'Verified hours are checked against ratio, wage, overtime, break and CBA rules, and exceptions are flagged before payroll.' },
+];
+const faqs = [
+  { q: 'Which credentials can we track?', a: 'Any certification, license, training or apprenticeship registration your sites require. You define them by site, role or crew.' },
+  { q: 'What happens when a credential or registration lapses?', a: 'The worker and supervisor are warned ahead of time. If it lapses, the worker can’t start a shift that requires it, and apprentice hours stop counting toward the 15% until it is renewed.' },
+  { q: 'Can different sites follow different rules?', a: 'Yes. Each site, crew or union agreement carries its own ratio, wage, overtime, break and rest rules, so a union site and a non-union site can run side by side.' },
+  { q: 'Does this replace legal or tax advice?', a: 'No. Compliance Shield™ enforces the rules you set and keeps the records. You and your counsel decide what the rules should be.' },
+];
+---
+<Layout section={true} active="comply" title="Compliance Shield™ | CrewTeams">
+  <PageHero eyebrow="Compliance Shield™" title="Only qualified people on the job. Every hour under the right rules." lede="Compliance Shield™ tracks every credential and apprentice registration, warns before anything expires, stops an unqualified worker from starting a shift, and applies ratio, wage, overtime, break and union rules to every verified hour." img="/img/crew-site.jpg" primary={{ label: 'Get started', href: '/get-started/' }} />
+  <section class="section soft"><div class="wrap"><span class="eyebrow">The problem</span><h2>Compliance fails on the jobsite, not in the office.</h2><div class="pains">{pains.map(p => <div class="pain"><h3>{p.t}</h3><p>{p.d}</p>{p.s && <Stat big={p.s.big} text={p.s.text} n={S.n(p.s.src)} />}</div>)}</div></div></section>
+  <section class="section"><div class="wrap two-col"><div><span class="eyebrow">Credentials</span><h2>Right person, right credentials, every shift.</h2><Stat big="1,075" text="construction workers died on the job in 2023, the most of any sector. Falls, slips and trips caused 39.2%." n={S.n('bls_cfoi')} /><ul class="checks"><li>Tracks certifications, licenses, training and apprentice registration for every worker</li><li>Warns the worker and supervisor before anything expires</li><li>Workers update a renewed card with a photo from the app</li><li>Stops an unqualified worker from starting a shift at a site that requires it</li></ul></div><div class="ind" style="margin-top:0">{creds.map(c => <div style="grid-template-columns:200px 1fr"><h3>{c.ind}</h3><p>{c.ex}</p></div>)}</div></div></section>
+  <section class="section soft"><div class="wrap"><span class="eyebrow">Labor rules</span><h2>Every verified hour, under the right rules.</h2><p class="lede">Rules are applied automatically, per site, crew or union agreement, with a record of every check for audits, client reviews and grievances.</p><div class="pill-row">{rules.map(r => <span>{r}</span>)}</div></div></section>
+  <section class="section"><div class="wrap"><span class="eyebrow">How it works</span><h2>Set the rules once. Checked every shift.</h2><div class="numbered">{steps.map(s => <div><h3>{s.t}</h3><p>{s.d}</p></div>)}</div></div></section>
+  <Faq items={faqs} title="What operators ask about compliance." />
+  <Sources list={S.list} asOf="November 2026" />
+</Layout>

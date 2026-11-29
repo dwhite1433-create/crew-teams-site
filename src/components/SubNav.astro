@@ -1,0 +1,59 @@
+---
+const { active = '' } = Astro.props;
+const items = [
+  { k: 'platform', label: 'Platform', href: '/platform/', children: [
+    { k: 'hire', label: 'Hire & Onboard', href: '/hire-onboard/' },
+    { k: 'verify', label: 'Verify™ · Time & Attendance', href: '/verify/' },
+    { k: 'comply', label: 'Compliance Shield™', href: '/compliance-shield/' },
+    { k: 'schedule', label: 'Schedule & Fill', href: '/schedule/' },
+    { k: 'pay', label: 'Pay', href: '/pay/' },
+    { k: 'mobilize', label: 'Mobilize™ · The Crew App', href: '/mobilize/' },
+    { k: 'cari', label: 'CARI™ · Agentic AI', href: '/cari/' },
+    { k: 'studio', label: 'Workflow Studio', href: '/workflow-studio/' },
+    { k: 'integrations', label: 'Integrations', href: '/integrations/' },
+  ] },
+  { k: 'industries', label: 'Industries', href: '/industries/' },
+  { k: 'start', label: 'Get Started', href: '/get-started/' },
+  { k: 'demo', label: 'Request a demo', href: '/see-it-live/' },
+];
+const platformKeys = ['platform','hire','verify','comply','schedule','pay','mobilize','cari','studio','integrations'];
+---
+<div class="a-subnav">
+  <div class="a-wrap a-subnav-inner">
+    <a class="a-subnav-title ct-brand" href="/" aria-label="CrewTeams home"><img src="/img/logo-nav.png" alt="CrewTeams" width="150" height="50"></a>
+    <button class="a-sub-burger" type="button" aria-expanded="false" aria-controls="a-sub-mobile" aria-label="Open menu"><span class="bars"><span></span><span></span><span></span></span></button>
+    <nav class="a-subnav-links" aria-label="Main">
+      {items.map(i => i.children ? (
+        <div class="a-sub-item has-menu">
+          <a href={i.href} class={platformKeys.includes(active) ? 'is-active' : ''} aria-haspopup="true">{i.label} <span aria-hidden="true">▾</span></a>
+          <div class="a-drop a-sub-drop">
+            <a href={i.href}>Platform overview</a>
+            {i.children.map(c => <a href={c.href} class={active === c.k ? 'is-active' : ''}>{c.label}</a>)}
+          </div>
+        </div>
+      ) : (
+        <a href={i.href} class={active === i.k ? 'is-active' : ''}>{i.label}</a>
+      ))}
+    </nav>
+  </div>
+  <nav id="a-sub-mobile" class="a-sub-mobile" aria-label="Main (mobile)" hidden>
+    <div class="a-wrap">
+      {items.map(i => (
+        <>
+          <a href={i.href} class={(active === i.k || (i.children && active === 'platform')) ? 'is-active' : ''}>{i.children ? 'Platform overview' : i.label}</a>
+          {i.children && i.children.map(c => <a href={c.href} class={'child' + (active === c.k ? ' is-active' : '')}>{c.label}</a>)}
+        </>
+      ))}
+    </div>
+  </nav>
+</div>
+<script>
+  const sb = document.querySelector('.a-sub-burger');
+  const sm = document.getElementById('a-sub-mobile');
+  if (sb && sm) sb.addEventListener('click', () => {
+    const open = sb.getAttribute('aria-expanded') === 'true';
+    sb.setAttribute('aria-expanded', String(!open));
+    sb.setAttribute('aria-label', open ? 'Open menu' : 'Close menu');
+    sm.hidden = open;
+  });
+</script>

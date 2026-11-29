@@ -1,0 +1,19 @@
+---
+const { eyebrow, title, lede, img, primary, secondary, note } = Astro.props;
+---
+<section class="a-page-hero">
+  <div class="a-wrap a-page-hero-grid">
+    <div>
+      <p class="a-kicker">{eyebrow}</p>
+      <h1 set:html={title} />
+      {lede && <p class="a-page-lede">{lede}</p>}
+      <div class="a-btn-row a-btn-row-left">
+        {primary && <a class="a-btn a-btn-blue" href={primary.href}><span class="a-arrow">→</span>{primary.label}</a>}
+        {secondary && <a class="a-btn a-btn-cyan" href={secondary.href}><span class="a-arrow">→</span>{secondary.label}</a>}
+      </div>
+      {note && <p class="a-hero-note" set:html={note} />}
+    </div>
+    {img && <div class="a-page-hero-img"><img src={img} alt="" /><slot name="overlay" /></div>}
+    {!img && <div><slot name="aside" /></div>}
+  </div>
+</section>

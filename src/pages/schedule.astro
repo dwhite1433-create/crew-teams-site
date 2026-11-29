@@ -1,0 +1,49 @@
+---
+import Layout from '../layouts/Site.astro';
+import PageHero from '../components/PageHero.astro';
+import Faq from '../components/Faq.astro';
+const pains = [
+  { t: 'Call-outs at 5 a.m.', d: 'A worker texts the superintendent before dawn, and the morning starts with a phone tree.' },
+  { t: 'Shifts go to whoever answers', d: 'The first person to pick up gets the shift, whether or not they are qualified or already near overtime.' },
+  { t: 'Overtime nobody planned', d: 'The same reliable people cover every gap, and the overtime shows up on the payroll register.' },
+  { t: 'Schedules on a whiteboard', d: 'Crews learn about changes from a group chat, if they see it at all.' },
+];
+const steps = [
+  { t: 'Build the schedule', d: 'Crews, sites and shifts from templates, published to every worker’s phone in their language.' },
+  { t: 'A gap opens', d: 'A call-out, a new job or a no-show creates an open shift the moment it happens.' },
+  { t: 'Offered in the right order', d: 'Your own qualified crew first, then other sites, then on-call and outside labor, skipping anyone near overtime.' },
+  { t: 'Filled and confirmed', d: 'Workers accept with one tap. The superintendent sees the shift filled, and the credential check is already done.' },
+];
+const feats = [
+  { t: 'Only qualified people', d: 'Compliance Shield™ checks certifications and site requirements before anyone is offered a shift.' },
+  { t: 'Overtime before it happens', d: 'CARI™ forecasts overtime by crew and suggests swaps before the hours are worked.' },
+  { t: 'Call-outs and time off by text', d: 'Workers report a call-out or request time off from their phone, and the gap starts filling right away.' },
+];
+const faqs = [
+  { q: 'Can we keep our current scheduling tool?', a: 'Yes. CrewTeams can take schedules from the system you run today and handle only open shifts and call-outs, or run scheduling end to end.' },
+  { q: 'Who decides the order shifts are offered in?', a: 'You do. The order is a setting per site and role, and a supervisor can always assign someone directly.' },
+  { q: 'Do workers need the app?', a: 'No. Workers without the app get open shifts and reminders by text and accept by replying.' },
+];
+---
+<Layout active="schedule" title="Schedule & Fill | CrewTeams">
+  <PageHero eyebrow="Schedule & fill" title="Every shift covered by the right person." lede="Publish schedules to every worker’s phone, handle call-outs and time off by text, and fill open shifts with qualified people in the order you set, before overtime or outside labor." primary={{ label: 'Request a demo', href: '/see-it-live/' }}>
+    <div slot="aside">
+      <div class="screen">
+        <div class="screen-top"><div class="t">Open shift</div><div class="s">Saturday 6:00 AM · Summit Line crew · 3 needed</div></div>
+        <div class="srow"><div><b>R. Alvarez</b><small>Same crew · OSHA-10 current · 32 h this week</small></div><span class="pill ok">Accepted</span></div>
+        <div class="srow"><div><b>M. Chen</b><small>Same crew · 38 h this week · would go into overtime</small></div><span class="pill warn">Skipped</span></div>
+        <div class="srow"><div><b>D. Okafor</b><small>Cedar Ridge yard · qualified · 30 h this week</small></div><span class="pill info">Offered</span></div>
+        <div class="srow"><div><b>J. Price</b><small>On-call list · forklift card expired</small></div><span class="pill bad">Not eligible</span></div>
+        <div class="screen-cap"><b>1 of 3 filled.</b> Next offers go out at 2 p.m. if nobody else accepts.</div>
+      </div>
+      <p class="sf-cap">Illustrative · demo data</p>
+    </div>
+  </PageHero>
+  <section class="section soft"><div class="wrap"><span class="eyebrow">The problem</span><h2>Coverage still runs on phone calls and group texts.</h2><div class="pains">{pains.map(p => <div class="pain"><h3>{p.t}</h3><p>{p.d}</p></div>)}</div></div></section>
+  <section class="section"><div class="wrap"><span class="eyebrow">How it works</span><h2>From call-out to covered, without the phone tree.</h2><div class="numbered">{steps.map(s => <div><h3>{s.t}</h3><p>{s.d}</p></div>)}</div></div></section>
+  <section class="section soft"><div class="wrap"><span class="eyebrow">Built in</span><h2>Scheduling that knows who can work.</h2><div class="feat">{feats.map(f => <div><h3>{f.t}</h3><p>{f.d}</p></div>)}</div></div></section>
+  <Faq items={faqs} title="What operators ask about scheduling." />
+</Layout>
+<style>
+  .sf-cap { font-size: .8rem; color: var(--muted); margin: 10px 0 0; }
+</style>

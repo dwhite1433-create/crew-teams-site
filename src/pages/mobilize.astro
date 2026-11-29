@@ -1,0 +1,70 @@
+---
+import Layout from '../layouts/Site.astro';
+import PageHero from '../components/PageHero.astro';
+import Faq from '../components/Faq.astro';
+import Stat from '../components/Stat.astro';
+import Sources from '../components/Sources.astro';
+import { sources } from '../data/sources.js';
+const S = sources(['deloitte', 'nahb']);
+const pains = [
+  { t: 'Crews don’t get the message', d: 'Shift changes and site updates get lost in group chats, voicemails and paper notices.', s: { big: '23%', text: 'of frontline workers believe they have the technology they need to be productive.', src: 'deloitte' } },
+  { t: 'Supervisors become the help desk', d: 'The same questions about pay, shifts and paperwork, all day, by phone.' },
+  { t: 'Language gets in the way', d: 'Instructions in one language for a crew that speaks three.', s: { big: '32.8%', text: 'of the U.S. construction labor force is Hispanic; about 60% in Texas and California.', src: 'nahb' } },
+  { t: 'Paperwork lives in a truck', d: 'Cards, certificates, offer letters and tax forms get lost, expire or never reach the office.' },
+];
+const inApp = [
+  { t: 'My shifts', d: 'Where and when they’re working, with site details, all in one place.' },
+  { t: 'Clock in', d: 'Verified clock-in and clock-out with a face match, right from the app.' },
+  { t: 'My pay', d: 'Hours, earnings and same-shift pay as soon as a shift is verified.' },
+  { t: 'My credentials', d: 'What’s current and what’s expiring. Snap a photo of a renewed card to update it.' },
+  { t: 'My apprenticeship', d: 'Verified hours by work process, toward the next level and pay step.' },
+  { t: 'Ask CARI™', d: 'Plain-language answers about pay, shifts and credentials, any time of day.' },
+];
+const faqs = [
+  { q: 'Do workers have to download an app?', a: 'No. Workers without the app, or without data, still get messages and can talk to CARI™ by text. The app adds clock-in, pay and credentials in one place.' },
+  { q: 'Which languages are supported?', a: 'Mobilize™ and CARI™ communicate with each worker in their own language, so a mixed crew gets the same update in the languages they actually speak.' },
+  { q: 'Does it work on workers’ own phones?', a: 'Yes. Mobilize™ runs on the smartphones your crews already carry. Workers without one can still clock in on a supervisor’s phone or a wall-mounted tablet, and reach CARI™ by text.' },
+  { q: 'How do new hires sign their forms?', a: 'Offer letters, tax forms and policies arrive with the offer, on the worker’s phone and in their language, and are signed there.' },
+];
+const shots = [
+  { src: '/img/app/onshift.webp', t: 'On the clock', d: 'Live timer, meal-break countdown and one-tap break, switch and clock-out.', alt: 'On-shift screen with a running timer and meal break countdown' },
+  { src: '/img/app/shifts.webp', t: 'My shifts', d: 'Today on top, with the pay estimate and everything to know before you go: where to report, who to ask for, what to bring and site hazards.', alt: 'Work tab with today’s shift expanded: pay estimate, where to report, the site lead, what to bring, credentials and site hazards' },
+  { src: '/img/app/wallet.webp', t: 'Pay and credentials', d: 'Pay this week, same-shift pay, credentials and apprenticeship hours.', alt: 'Wallet screen with weekly pay, credentials and apprenticeship progress' },
+  { src: '/img/app/cari.webp', t: 'Ask CARI™', d: 'Plain answers about shifts, pay, breaks and credentials, in English or Spanish.', alt: 'Ask CARI chat answering whether there are shifts this weekend, with suggested questions about pay, credentials and meal breaks' },
+];
+---
+<Layout section={true} active="mobilize" title="Mobilize™ Crew App | CrewTeams">
+  <PageHero eyebrow="Mobilize™ · The Crew App" title="Everything a worker needs about their job, on the phone already in their pocket." lede="Shifts, pay, credentials, apprenticeship progress and recognition in one place, in each worker’s own language. Workers without the app can still be reached by text." primary={{ label: 'Request a demo', href: '/see-it-live/' }} secondary={{ label: 'Get started', href: '/get-started/' }}>
+    <div slot="aside" class="mz-hero">
+      <figure class="mz-phone mz-back"><img src="/img/app/onshift_es.webp" width="370" height="824" alt="The CrewTeams app on shift, in Spanish: timer, meal break due time, and buttons to start a meal break, switch task or clock out" loading="eager" /></figure>
+      <figure class="mz-phone mz-front"><img src="/img/app/punch_home.webp" width="370" height="824" alt="The CrewTeams app home screen: today’s shift at Site 14, credentials cleared to work, and a Clock in button" loading="eager" /></figure>
+      <p class="mz-note">Screens from the CrewTeams worker-app prototype · <a href="/demo/">Try it</a></p>
+    </div>
+  </PageHero>
+  <section class="section soft"><div class="wrap"><span class="eyebrow">The problem</span><h2>Supervisors chasing people, and workers who never got the message.</h2><div class="pains">{pains.map(p => <div class="pain"><h3>{p.t}</h3><p>{p.d}</p>{p.s && <Stat big={p.s.big} text={p.s.text} n={S.n(p.s.src)} />}</div>)}</div></div></section>
+  <section class="section"><div class="wrap"><span class="eyebrow">In the app</span><h2>One app per worker.</h2><div class="feat">{inApp.map(f => <div><h3>{f.t}</h3><p>{f.d}</p></div>)}</div>
+    <div class="mz-strip" role="list">
+      {shots.map(x => <figure class="mz-shot" role="listitem"><div class="mz-phone"><img src={x.src} width="370" height="824" alt={x.alt} loading="lazy" /></div><figcaption><b>{x.t}</b>{x.d}</figcaption></figure>)}
+    </div>
+    <div class="a-btn-row a-btn-row-left mz-cta"><a class="a-btn a-btn-blue" href="/see-it-live/"><span class="a-arrow">→</span>Request a demo</a></div>
+  </div></section>
+  <Faq items={faqs} title="What operators ask about the crew app." />
+  <Sources list={S.list} asOf="November 2026" />
+</Layout>
+
+<style>
+  .mz-hero { position: relative; display: flex; flex-direction: column; align-items: center; padding: 10px 0 0; }
+  .mz-phone { margin: 0; background: #0B0F18; border-radius: 38px; padding: 8px; box-shadow: 0 30px 60px rgba(17,35,55,.28); }
+  .mz-phone img { display: block; width: 100%; height: auto; border-radius: 30px; }
+  .mz-hero .mz-front { width: 270px; position: relative; z-index: 2; margin-left: 110px; }
+  .mz-hero .mz-back { width: 240px; position: absolute; top: 46px; left: calc(50% - 205px); z-index: 1; opacity: .96; transform: rotate(-4deg); }
+  .mz-note { margin: 14px 0 0; font-size: .8rem; color: var(--muted); text-align: center; }
+  @media (max-width: 900px) { .mz-hero .mz-front { width: 230px; margin-left: 96px; } .mz-hero .mz-back { width: 205px; left: calc(50% - 170px); top: 34px; } }
+  @media (max-width: 420px) { .mz-hero .mz-front { width: 200px; margin-left: 84px; } .mz-hero .mz-back { width: 178px; left: calc(50% - 150px); } }
+  .mz-strip { margin-top: 36px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+  .mz-shot { margin: 0; display: flex; flex-direction: column; gap: 12px; }
+  .mz-shot figcaption { font-size: .92rem; color: var(--muted); display: flex; flex-direction: column; gap: 2px; }
+  .mz-shot figcaption b { color: #111; }
+  @media (max-width: 900px) { .mz-strip { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 16px; padding-bottom: 10px; margin-right: -20px; padding-right: 20px; } .mz-shot { flex: 0 0 62%; scroll-snap-align: start; } }
+  .mz-cta { margin-top: 28px; }
+</style>

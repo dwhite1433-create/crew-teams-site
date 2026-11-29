@@ -1,0 +1,78 @@
+---
+import Layout from '../layouts/Site.astro';
+import { site } from '../data/site.js';
+const live = site.liveDemo;
+const doors = [
+  { k: 'console', t: 'Open the console', d: 'The office view: onboarding boards, Workflow Studio, the Needs you list and CARI.', href: live.consoleUrl },
+  { k: 'app', t: 'Open the worker app', d: 'The crew member’s phone: clock-in with a face check, shifts, pay and Ask CARI.', href: live.appUrl },
+];
+---
+<Layout section={true} active="" cta={false} title="See it live | CrewTeams">
+  <section class="section sl-hero">
+    <div class="wrap">
+      <span class="eyebrow">See CrewTeams live</span>
+      <h1 class="sl-h1">The real system, running with demo data.</h1>
+      {live.showLive ? (
+        <>
+          <p class="lede">Each one opens in a new window. Sign in there with the demo account.</p>
+          <div class="sl-doors">
+            {doors.map(d => d.href ? (
+              <a class="sl-door" href={d.href} target="_blank" rel="noopener"><span class="sl-k">{d.k === 'console' ? 'Office' : 'Phone'}</span><h2>{d.t} <span aria-hidden="true">↗</span></h2><p>{d.d}</p></a>
+            ) : (
+              <div class="sl-door sl-pending"><span class="sl-k">{d.k === 'console' ? 'Office' : 'Phone'}</span><h2>{d.t}</h2><p>{d.d}</p><em>Link being connected</em></div>
+            ))}
+          </div>
+          <p class="sl-alt">No connection? <a href="/demo/">Walk through the worker app offline →</a></p>
+        </>
+      ) : (
+        <p class="lede">A 30-minute demo shaped around your sites, systems and labor rules.</p>
+      )}
+    </div>
+  </section>
+  <section class="section soft" id="request">
+    <div class="wrap sl-req">
+      <div>
+        <span class="eyebrow">Request a demo</span>
+        <h2>See CrewTeams on your own crews.</h2>
+        <p class="lede">Tell us a little about your operation and we’ll set up a walkthrough around your sites, the systems you run and the labor rules you work under.</p>
+      </div>
+      <form class="sl-form" name="demo" method="POST" action="/demo-thanks/" data-netlify="true" netlify-honeypot="bot-field">
+        <input type="hidden" name="form-name" value="demo">
+        <p class="sl-hp"><label>Leave this empty <input name="bot-field"></label></p>
+        <label>Name<input name="name" autocomplete="name" required></label>
+        <label>Work email<input type="email" name="email" autocomplete="email" required></label>
+        <label>Company<input name="company" autocomplete="organization" required></label>
+        <label>Number of field workers
+          <select name="workers" required>
+            <option value="">Choose</option><option>Under 100</option><option>100–499</option><option>500–1,999</option><option>2,000 or more</option>
+          </select>
+        </label>
+        <button class="a-btn a-btn-blue" type="submit"><span class="a-arrow">→</span>Request a walkthrough</button>
+      </form>
+    </div>
+  </section>
+</Layout>
+<style>
+  .sl-hero { padding-bottom: 56px; }
+  .sl-h1 { font-size: clamp(2.2rem, 4.5vw, 3.4rem); font-weight: 500; line-height: 1.08; margin: 10px 0 12px; max-width: 18ch; }
+  .sl-doors { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 24px; }
+  @media (max-width: 760px) { .sl-doors { grid-template-columns: 1fr; } }
+  .sl-door { display: flex; flex-direction: column; gap: 8px; background: #1E63A5; color: #fff; border-radius: 12px; padding: 26px; text-decoration: none; min-height: 190px; transition: transform .15s, box-shadow .15s; }
+  a.sl-door:hover { transform: translateY(-2px); box-shadow: 0 14px 30px rgba(0,0,193,.25); }
+  a.sl-door:focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; }
+  .sl-door h2 { color: #fff; margin: 0; font-size: 1.6rem; }
+  .sl-door p { margin: 0; color: #D9DDFF; }
+  .sl-k { font-size: .75rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--cyan); }
+  .sl-pending { background: #EEF0F6; color: #0B1F33; }
+  .sl-pending h2 { color: #0B1F33; }
+  .sl-pending p { color: var(--muted); }
+  .sl-pending em { margin-top: auto; font-style: normal; font-size: .8rem; font-weight: 700; color: #9A4A00; }
+  .sl-alt { margin-top: 18px; color: var(--muted); }
+  .sl-req { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+  @media (max-width: 860px) { .sl-req { grid-template-columns: 1fr; gap: 20px; } }
+  .sl-form { background: #fff; border-radius: 12px; padding: 22px; display: flex; flex-direction: column; gap: 14px; border: 1px solid var(--line); }
+  .sl-form label { display: flex; flex-direction: column; gap: 6px; font-weight: 600; font-size: .92rem; color: #222; }
+  .sl-form input, .sl-form select { height: 50px; border: 1px solid #C9CDD6; border-radius: 6px; padding: 0 14px; font: inherit; font-weight: 400; font-size: 16px; background: #fff; }
+  .sl-form button { border: none; cursor: pointer; justify-content: flex-start; min-height: 56px; width: 100%; }
+  .sl-hp { position: absolute; left: -9999px; }
+</style>

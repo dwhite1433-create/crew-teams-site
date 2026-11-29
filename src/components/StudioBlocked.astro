@@ -1,0 +1,114 @@
+---
+// Illustrative board: Luis is dragged to Cleared to work, the move is refused and snaps back, then the reason
+// and the fix appear. Loops; still frame (dialog shown) for reduced motion. Demo data.
+const cols = [
+  { s: 'Credentials', n: 3, cards: [{ n: 'Luis R.', t: 'OSHA-10 expired', bad: true, drag: true }, { n: 'K. Patel', t: 'Trade set' }] },
+  { s: 'Safety and site', n: 2, cards: [{ n: 'T. Brooks', t: 'Briefing signed' }] },
+  { s: 'Cleared to work', n: 1, target: true, cards: [{ n: 'L. Vu', t: 'Starts Mon' }] },
+];
+---
+<figure class="sb" aria-label="Illustrative onboarding board: a manager drags Luis R. to Cleared to work, the move is refused because his OSHA-10 expired, and the board offers to text him for a new card photo. Demo data.">
+  <div class="sb-top"><span class="sb-brand">Onboarding · Field Laborer</span><span class="sb-scope">Keystone Builders · v2</span></div>
+  <div class="sb-board">
+    {cols.map(c => (
+      <div class={`sb-col${c.target ? ' sb-target' : ''}`}><div class="sb-ch"><b>{c.s}</b><span>{c.n}</span></div>
+        {c.target && <div class="sb-drop" aria-hidden="true">Can’t move yet</div>}
+        {c.cards.map(k => k.drag ? (
+          <div class="sb-slot"><div class="sb-card sb-bad sb-drag"><b>{k.n}</b><span>{k.t}</span>
+            <svg class="sb-cursor" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 3l14 8-6 1.6L10 19z" fill="#0B1F33" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg>
+          </div></div>
+        ) : <div class={`sb-card${k.bad ? ' sb-bad' : ''}`}><b>{k.n}</b><span>{k.t}</span></div>)}
+      </div>
+    ))}
+  </div>
+  <div class="sb-msg">
+  <div class="sb-hint" aria-hidden="true"><b>Drag someone to the next stage.</b><span>The board checks every required step and rule before the move counts.</span></div>
+  <div class="sb-dialog" role="presentation">
+    <b>Luis R. can’t move to Cleared to work yet</b>
+    <p>OSHA-10 expired Oct 30. A new card photo is needed first.</p>
+    <div class="sb-acts"><span class="sb-b1">Text Luis for a new photo</span><span class="sb-b2">Override with a reason</span></div>
+    <span class="sb-log">Overrides need a manager role and are logged with who, when and why.</span>
+  </div>
+  </div>
+  <figcaption>Illustrative · demo data</figcaption>
+</figure>
+<style>
+  .sb { margin: 0; position: relative; background: #fff; border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 14px 40px rgba(17,35,55,.14); overflow: hidden; font-size: .84rem; }
+  .sb-top { display: flex; align-items: center; gap: 10px; padding: 10px 14px; background: #0B1F33; color: #fff; }
+  .sb-brand { font-weight: 700; }
+  .sb-scope { margin-left: auto; font-size: .78rem; opacity: .75; }
+  .sb-board { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding: 12px; background: #F4F6FA; }
+  .sb-col { display: grid; gap: 6px; align-content: start; border-radius: 8px; position: relative; }
+  .sb-ch { display: flex; justify-content: space-between; font-size: .76rem; padding: 0 2px; }
+  .sb-ch span { color: var(--muted); }
+  .sb-card { background: #fff; border: 1px solid var(--line); border-radius: 7px; padding: 7px 8px; display: grid; gap: 2px; }
+  .sb-card span { color: var(--muted); font-size: .74rem; }
+  .sb-bad { box-shadow: inset 3px 0 0 #C02B0A; }
+  .sb-bad span { color: #C02B0A; font-weight: 600; }
+  .sb-slot { position: relative; border-radius: 7px; }
+  .sb-drag { position: relative; z-index: 3; }
+  .sb-cursor { position: absolute; right: 18px; top: 14px; opacity: 0; pointer-events: none; filter: drop-shadow(0 1px 2px rgba(0,0,0,.3)); }
+  .sb-drop { position: absolute; top: -3px; right: 0; z-index: 2; font-size: .7rem; font-weight: 700; color: #C02B0A; background: #FDE8E4; border-radius: 999px; padding: 3px 8px; opacity: 0; }
+  .sb-msg { display: grid; margin: 0 12px 12px; }
+  .sb-msg > * { grid-area: 1 / 1; }
+  .sb-hint { display: none; align-content: center; gap: 4px; border: 1px dashed #C9CDD6; border-radius: 9px; padding: 12px; color: var(--muted); opacity: 0; }
+  .sb-hint b { color: #0B1F33; }
+  .sb-dialog { border: 1px solid #F2C9C0; background: #FFF8F6; border-radius: 9px; padding: 12px; display: grid; gap: 6px; }
+  .sb-dialog p { margin: 0; color: #3D4555; }
+  .sb-acts { display: flex; flex-wrap: wrap; gap: 6px; }
+  .sb-acts span { font-weight: 700; font-size: .76rem; border-radius: 6px; padding: 7px 10px; }
+  .sb-b1 { background: #1E63A5; color: #fff; }
+  .sb-b2 { background: #fff; color: #1E63A5; border: 1px solid #C9CDD6; }
+  .sb-log { color: var(--muted); font-size: .72rem; }
+  .sb figcaption { font-size: .72rem; color: var(--muted); padding: 6px 14px 8px; border-top: 1px solid var(--line); }
+
+  /* 8 s loop: the cursor arrives and grabs Luis, carries him to Cleared to work, the column refuses,
+     he snaps back, and the reason and fix appear. Reduced motion: the still end state (dialog shown). */
+  @media (prefers-reduced-motion: no-preference) {
+    .sb-drop { animation: sb-drop 8s infinite; }
+    .sb-slot { animation: sb-slot 8s infinite; }
+    .sb-drag { animation: sb-drag 8s infinite; }
+    .sb-cursor { animation: sb-cursor 8s infinite; }
+    .sb-target { animation: sb-target 8s infinite; }
+    .sb-dialog { animation: sb-dialog 8s infinite; }
+    .sb-hint { display: grid; animation: sb-hint 8s infinite; }
+  }
+  @keyframes sb-cursor {
+    0% { opacity: 0; transform: translate(40px, 34px); }
+    8% { opacity: 1; transform: translate(0, 0); }
+    12%, 50% { opacity: 1; transform: scale(.85); }
+    52% { opacity: 1; transform: scale(1); }
+    57%, 100% { opacity: 0; transform: scale(1); }
+  }
+  @keyframes sb-drag {
+    0%, 10% { transform: none; box-shadow: inset 3px 0 0 #C02B0A; }
+    14% { transform: translate(4px, -4px) rotate(-2deg) scale(1.03); box-shadow: inset 3px 0 0 #C02B0A, 0 12px 24px rgba(17,35,55,.22); }
+    38%, 48% { transform: translate(calc(200% + 16px), calc(100% + 2px)) rotate(-2deg) scale(1.03); box-shadow: inset 3px 0 0 #C02B0A, 0 12px 24px rgba(17,35,55,.22); }
+    55%, 100% { transform: none; box-shadow: inset 3px 0 0 #C02B0A; }
+  }
+  @keyframes sb-slot {
+    0%, 12% { outline: 0 dashed transparent; }
+    14%, 54% { outline: 2px dashed #C9CDD6; outline-offset: -2px; }
+    55%, 100% { outline: 0 dashed transparent; }
+  }
+  @keyframes sb-target {
+    0%, 36% { box-shadow: none; background: transparent; }
+    40%, 48% { box-shadow: 0 0 0 2px #C02B0A; background: #FFF8F6; }
+    51%, 100% { box-shadow: none; background: transparent; }
+  }
+  @keyframes sb-drop {
+    0%, 38% { opacity: 0; }
+    41%, 48% { opacity: 1; }
+    51%, 100% { opacity: 0; }
+  }
+  @keyframes sb-hint {
+    0%, 54% { opacity: 1; }
+    58%, 97% { opacity: 0; }
+    100% { opacity: 1; }
+  }
+  @keyframes sb-dialog {
+    0%, 55% { opacity: 0; transform: translateY(6px); }
+    62%, 96% { opacity: 1; transform: none; }
+    100% { opacity: 0; transform: translateY(6px); }
+  }
+</style>

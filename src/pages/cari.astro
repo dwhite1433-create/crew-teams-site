@@ -1,0 +1,33 @@
+---
+import Layout from '../layouts/Site.astro';
+import PageHero from '../components/PageHero.astro';
+import CariConvo from '../components/CariConvo.astro';
+import CariConsole from '../components/CariConsole.astro';
+import Faq from '../components/Faq.astro';
+const inputs = ['Verified identity', 'Credentials & training', 'Apprentice status & ratios', 'Schedules', 'Attendance', 'Wage determinations', 'Pay & recognition'];
+const does = [
+  { t: 'Answers questions', d: 'Pay, shifts, credentials and site details, in plain language, any time of day. Supervisors stop being the help desk.' },
+  { t: 'Flags issues early', d: 'An expiring card, a missing punch, a crew off ratio or an underpaid wage line gets flagged before it becomes a fine or a pay error.' },
+  { t: 'Follows up on its own', d: 'CARI sends the reminder, asks for the renewed card, drafts the crew swap and tells the superintendent when something needs a person.' },
+  { t: 'Speaks every worker’s language', d: 'A mixed crew gets the same message in the languages they actually speak.' },
+];
+const agentic = [
+  { t: 'You set the rules', d: 'CARI works inside the credential requirements, labor rules and permissions defined for each site and role.' },
+  { t: 'It acts, then reports', d: 'Routine follow-ups happen automatically. Anything that needs a decision goes to the right person.' },
+  { t: 'Everything is logged', d: 'Every message and action is recorded, so your team can see what happened and why.' },
+];
+const faqs = [
+  { q: 'Is CARI™ just a chatbot?', a: 'No. A chatbot waits for questions. CARI™ also acts: it sends reminders, follows up on missing punches and expiring credentials, and alerts supervisors, using everything known about each worker.' },
+  { q: 'How do workers reach CARI™?', a: 'By text message or inside the Mobilize™ app. Nothing to download to get started, and 95% of texts are read within three minutes.' },
+  { q: 'Does CARI™ make decisions on its own?', a: 'Only within the rules you set. Routine follow-ups are automatic; anything that needs judgment goes to a supervisor or your team.' },
+];
+---
+<Layout section={true} active="cari" title="CARI™ Agentic AI | CrewTeams">
+  <PageHero eyebrow="CARI™ · Agentic AI" title="CARI sees the problem before payroll does." lede="CARI™ sits under every capability. It uses everything in the crew record, plus schedules and data from the systems you already run, to decide what each worker, superintendent and office lead needs to know next, and acts on it." primary={{ label: 'Get started', href: '/get-started/' }}>
+    <div slot="aside"><CariConsole /><div class="pill-row" style="justify-content:flex-start">{inputs.map(i => <span>{i}</span>)}</div></div>
+  </PageHero>
+  <section class="section soft"><div class="wrap"><span class="eyebrow">What CARI does</span><h2>It answers, flags and follows up.</h2><div class="pains">{does.map(p => <div class="pain" style="border-left-color:var(--blue)"><h3>{p.t}</h3><p>{p.d}</p></div>)}</div></div></section>
+  <CariConvo />
+  <section class="section soft"><div class="wrap"><span class="eyebrow">Agentic, within limits</span><h2>Autonomous where it should be. Accountable everywhere.</h2><div class="feat">{agentic.map(f => <div><h3>{f.t}</h3><p>{f.d}</p></div>)}</div></div></section>
+  <Faq items={faqs} title="What operators ask about CARI™." />
+</Layout>

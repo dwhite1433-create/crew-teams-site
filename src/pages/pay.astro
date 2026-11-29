@@ -1,0 +1,49 @@
+---
+import Layout from '../layouts/Site.astro';
+import PageHero from '../components/PageHero.astro';
+import Faq from '../components/Faq.astro';
+const pains = [
+  { t: 'Timesheets re-keyed by hand', d: 'Paper and spreadsheet hours are typed into payroll every week, and every keystroke is a chance for an error.' },
+  { t: 'Wrong rates, found later', d: 'A worker paid as a laborer for electrical work, or a missed meal-break premium, turns into back pay months later.' },
+  { t: 'Subcontractor hours nobody can check', d: 'Hours billed by subs can’t be matched to who was actually on site.' },
+  { t: 'Workers chasing their pay', d: 'Questions about hours and paystubs land on the superintendent’s phone.' },
+];
+const steps = [
+  { t: 'Verified hours', d: 'Every hour comes from a face-checked, geofenced punch, by worker, crew, job and site.' },
+  { t: 'Checked against the rules', d: 'Rates, differentials, overtime, breaks and prevailing wage are checked on every shift, not at period end.' },
+  { t: 'Exceptions fixed before close', d: 'Missing punches and rate problems go to the right supervisor to approve or correct, with a reason on file.' },
+  { t: 'Clean file to payroll', d: 'Approved hours go to your payroll system in its own format. Payroll keeps running payroll.' },
+];
+const feats = [
+  { t: 'Works with your payroll', d: 'Exports for ADP, Paylocity and other processors, plus job cost for Sage and your ERP.', href: '/integrations/' },
+  { t: 'Pay and hours on the phone', d: 'Workers see their verified hours, paystubs and pay questions answered by CARI™, in their language.', href: '/mobilize/' },
+  { t: 'Labor cost by job', d: 'Hours and cost by job, site and subcontractor as the work happens, not after the month closes.', href: '/integrations/' },
+];
+const faqs = [
+  { q: 'Does CrewTeams replace our payroll system?', a: 'No. Payroll stays where it is. CrewTeams sends it verified, approved hours in the format it already imports.' },
+  { q: 'Can supervisors correct a punch?', a: 'Yes, if their role allows it. Every correction needs a reason and is recorded with who, when and why, and the original stays on file.' },
+  { q: 'How are subcontractor hours handled?', a: 'Subcontractor crews clock in the same way, so their hours are verified by company and site and can be matched to what is billed.' },
+];
+---
+<Layout active="pay" title="Pay | CrewTeams">
+  <PageHero eyebrow="Pay" title="Payroll gets the hours actually worked. Nothing else." lede="Verified hours, checked against your pay rules on every shift, with exceptions fixed before payroll closes and a clean file sent to the payroll system you already run." primary={{ label: 'Request a demo', href: '/see-it-live/' }}>
+    <div slot="aside">
+      <div class="screen">
+        <div class="screen-top"><div class="t">Payroll close</div><div class="s">Week ending Friday · 142 workers · 6 sites</div></div>
+        <div class="srow"><div><b>Verified hours</b><small>5,612 h · every punch face-checked on site</small></div><span class="pill ok">Ready</span></div>
+        <div class="srow"><div><b>Dana R. · Electrician</b><small>Required $38.40 · paid $34.00 · corrected</small></div><span class="pill ok">Fixed</span></div>
+        <div class="srow"><div><b>Missing punch · L. Vu</b><small>Clock-out missing Tuesday · supervisor to approve</small></div><span class="pill warn">Open</span></div>
+        <div class="srow"><div><b>Payroll export</b><small>File for ADP · generated when the last exception clears</small></div><span class="pill info">Waiting</span></div>
+        <div class="screen-cap"><b>1 exception left</b> before week 47 can close.</div>
+      </div>
+      <p class="py-cap">Illustrative · demo data</p>
+    </div>
+  </PageHero>
+  <section class="section soft"><div class="wrap"><span class="eyebrow">The problem</span><h2>Most pay errors start with the timesheet.</h2><div class="pains">{pains.map(p => <div class="pain"><h3>{p.t}</h3><p>{p.d}</p></div>)}</div></div></section>
+  <section class="section"><div class="wrap"><span class="eyebrow">How it works</span><h2>From the punch to the paycheck, checked all the way.</h2><div class="numbered">{steps.map(s => <div><h3>{s.t}</h3><p>{s.d}</p></div>)}</div></div></section>
+  <section class="section soft"><div class="wrap"><span class="eyebrow">Built in</span><h2>Accurate pay, without changing payroll.</h2><div class="feat">{feats.map(f => <div><h3>{f.t}</h3><p>{f.d}</p><a href={f.href}>Learn more →</a></div>)}</div></div></section>
+  <Faq items={faqs} title="What operators ask about pay." />
+</Layout>
+<style>
+  .py-cap { font-size: .8rem; color: var(--muted); margin: 10px 0 0; }
+</style>

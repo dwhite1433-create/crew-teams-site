@@ -1,0 +1,83 @@
+---
+import Layout from '../layouts/Site.astro';
+import PageHero from '../components/PageHero.astro';
+import Faq from '../components/Faq.astro';
+const pains = [
+  { t: 'Paper that lives in a truck', d: 'Offer letters, tax forms, OSHA cards and training sign-offs get lost, expire or never come back.' },
+  { t: 'No one owns the next step', d: 'A new hire waits on a document, a check or a supervisor, and nobody notices until the first day.' },
+  { t: 'Every client does it differently', d: 'Each site and trade has its own steps, and changing them means a project, not a setting.' },
+];
+const board = [
+  { stage: 'Offer accepted', cards: [{ n: 'J. Ramos', s: 'Forms sent' }, { n: 'A. Chen', s: 'Forms sent' }] },
+  { stage: 'Paperwork', cards: [{ n: 'M. Ortiz', s: 'OSHA-10 photo due', w: true }, { n: 'T. Brooks', s: 'Signed' }] },
+  { stage: 'Training', cards: [{ n: 'K. Patel', s: 'Site safety video' }] },
+  { stage: 'Cleared to work', cards: [{ n: 'L. Vu', s: 'Starts Mon' }] },
+];
+const how = [
+  { t: 'Start from a template', d: 'Ready-made hiring, onboarding and renewal workflows for construction, healthcare and manufacturing. Use one as a starting point and make it yours.' },
+  { t: 'Configure, not code', d: 'Stages, steps, owners, deadlines and the rules for moving on are settings. Each client gets its own version without custom software.' },
+  { t: 'Workflows that hand off', d: 'When hiring is done, the new hire lands on the onboarding board by themselves. Renewals start before a credential runs out.' },
+  { t: 'On the worker’s phone', d: 'Workers see their own next step, upload card photos and sign off training in English or Spanish, with or without the app.' },
+  { t: 'Credentials that stay current', d: 'Each card is captured with its expiry, reviewed by a person, and checked again at every clock-in.' },
+  { t: 'Nothing stalls quietly', d: 'Deadlines send reminders, then raise the card to whoever must act.' },
+];
+const templates = [
+  { ind: 'Construction', a: 'Hiring', b: 'Onboarding' },
+  { ind: 'Healthcare', a: 'Onboarding', b: 'Credentialing and renewals' },
+  { ind: 'Manufacturing', a: 'Onboarding', b: 'Safety training renewals' },
+];
+const faqs = [
+  { q: 'Can we use our own steps?', a: 'Yes. Templates are a starting point. Your admins change stages, steps, owners and deadlines as settings, and each change is versioned.' },
+  { q: 'What happens to workers who left and come back?', a: 'They can be started again if they’re eligible for rehire. Anyone marked not eligible can’t be started on a hiring workflow, and the office sees why.' },
+  { q: 'Does it replace our applicant tracking system?', a: 'It can. CrewTeams runs hiring from apply to offer, or picks up from your current system at the offer if you prefer to keep it.' },
+  { q: 'Who checks background, drug tests and I-9?', a: 'Specialist partners do, connected as steps in the workflow, so results land on the new hire’s card.' },
+];
+---
+<Layout section={true} active="hire" title="Hire & Onboard | CrewTeams">
+  <PageHero eyebrow="Hire & Onboard" title="From offer to cleared to work, without chasing paper." lede="Hiring and onboarding run as workflows you configure, not code: every new hire on one board, every step owned, every document on the worker’s own phone. When hiring is done, onboarding starts by itself." primary={{ label: 'Request a demo', href: '/see-it-live/' }} secondary={{ label: 'See the templates', href: '#templates' }}>
+    <div slot="aside" class="ho-board" aria-label="Illustrative onboarding board with demo data">
+      {board.map(col => <div class="ho-col"><b>{col.stage}</b>{col.cards.map(c => <div class={c.w ? 'ho-card ho-warn' : 'ho-card'}><span>{c.n}</span><small>{c.s}</small></div>)}</div>)}
+      <p class="ho-note">Illustrative · demo data</p>
+    </div>
+  </PageHero>
+  <section class="section soft"><div class="wrap"><span class="eyebrow">The problem</span><h2>Every new hire is a scramble.</h2><div class="pains">{pains.map(p => <div class="pain"><h3>{p.t}</h3><p>{p.d}</p></div>)}</div></div></section>
+  <section class="section"><div class="wrap"><span class="eyebrow">How it works</span><h2>One board for every new hire, built from your own steps.</h2><div class="feat">{how.map(f => <div><h3>{f.t}</h3><p>{f.d}</p></div>)}</div></div></section>
+  <section class="section soft" id="templates"><div class="wrap"><span class="eyebrow">Template library</span><h2>Start from a workflow that already works.</h2>
+    <p class="lede">Ready-made workflows, in linked pairs, by industry. Each one lists why each step is there, so your team can make it their own with confidence.</p>
+    <p><a href="/workflow-studio/">See how Workflow Studio works →</a></p>
+    <div class="ho-tpl">{templates.map(t => <div><span>{t.ind}</span><p><b>{t.a}</b> <i aria-hidden="true">→</i> <b>{t.b}</b></p></div>)}</div>
+  </div></section>
+  <section class="section"><div class="wrap ho-two">
+    <div><span class="eyebrow">Hire</span><h2>Applicant tracking</h2><ul class="ho-list"><li>Job openings by client, site and trade</li><li>Apply by text or QR code, in English and Spanish</li><li>Screening questions</li><li>Offer letters and e-signature</li><li>Background checks, drug tests, I-9 and E-Verify through specialist partners</li><li>Hiring reports: time to hire, sources and drop-off</li></ul></div>
+    <div><span class="eyebrow">Onboard</span><h2>Onboarding</h2><ul class="ho-list"><li>Onboarding boards and the template library</li><li>Workflows that hand off from one to the next</li><li>Worker steps, card photos and sign-offs on the phone, in English and Spanish</li><li>Credentials with expiry, review and clock-in checks</li><li>Deadlines, reminders and a single list of what needs a person</li><li>Rehire, based on each person’s eligibility</li></ul></div>
+  </div></section>
+  <section class="section dark"><div class="wrap"><span class="eyebrow">Fair hiring by design</span><h2>Automate the paperwork and the chasing. Never the judgment about people.</h2>
+    <div class="ho-fair"><div><b>Insight for your decisions</b><span>CARI™ gives you the information you need to rank or score candidates or workers.</span></div><div><b>A person decides</b><span>Every “not hired” is a person’s decision, with the reason recorded.</span></div><div><b>Only what’s needed</b><span>Nothing about protected characteristics is asked before an offer.</span></div><div><b>Consent first</b><span>No text before consent, and face checks only after the worker agrees.</span></div></div>
+  </div></section>
+  <Faq items={faqs} title="What operators ask about hiring and onboarding." />
+</Layout>
+
+<style>
+  .ho-board { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 12px; box-shadow: 0 14px 40px rgba(17,35,55,.12); }
+  .ho-col { background: var(--bg-soft); border-radius: 6px; padding: 8px; display: grid; gap: 6px; align-content: start; min-height: 170px; }
+  .ho-col > b { font-size: .78rem; color: #0B1F33; }
+  .ho-card { background: #fff; border: 1px solid var(--line); border-radius: 6px; padding: 7px 8px; display: grid; gap: 2px; font-size: .8rem; }
+  .ho-card small { color: var(--muted); font-size: .72rem; }
+  .ho-warn { border-left: 3px solid #E08A00; }
+  .ho-note { grid-column: 1 / -1; margin: 4px 0 0; font-size: .75rem; color: var(--muted); }
+  @media (max-width: 560px) { .ho-board { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .ho-tpl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 22px; }
+  @media (max-width: 800px) { .ho-tpl { grid-template-columns: 1fr; } }
+  .ho-tpl > div { background: #fff; border: 1px solid var(--line); border-top: 4px solid var(--blue); border-radius: 8px; padding: 16px; }
+  .ho-tpl span { font-size: .8rem; color: var(--muted); }
+  .ho-tpl p { margin: 6px 0 0; }
+  .ho-tpl i { font-style: normal; color: var(--blue); margin: 0 4px; }
+  .ho-fine { margin-top: 14px; font-size: .85rem; color: var(--muted); }
+  .ho-two { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+  @media (max-width: 800px) { .ho-two { grid-template-columns: 1fr; } }
+  .ho-list { margin: 14px 0 0; padding-left: 20px; display: grid; gap: 8px; color: var(--muted); }
+  .ho-fair { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 24px; }
+  @media (max-width: 900px) { .ho-fair { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .ho-fair > div { display: grid; gap: 6px; border-top: 2px solid #7CF33D; padding-top: 12px; }
+  .ho-fair span { opacity: .85; font-size: .95rem; }
+</style>

@@ -1,0 +1,51 @@
+---
+const queue = [
+  { c: 'Harbor Point site', what: '2 new hires waiting on an OSHA-10 card photo', tag: 'Onboarding', due: 'Today' },
+  { c: 'Cedar Ridge yard', what: 'Clock-in held: outside the site fence, 6:52 AM', tag: 'Decide', due: 'Now' },
+  { c: 'Summit Line crew', what: 'Saturday 6:00 AM open shift: 1 of 3 filled', tag: 'Fill', due: 'Fri' },
+  { c: 'All sites', what: 'Payroll file ready to release for week 47', tag: 'Payroll', due: 'Mon' },
+  { c: 'Cedar Ridge yard', what: 'Forklift certification expires in 14 days (L. Vu)', tag: 'Credential', due: 'Dec 10' },
+];
+---
+<section class="section" id="office">
+  <div class="wrap mb-grid">
+    <div>
+      <span class="eyebrow">Your office’s day</span>
+      <h2>One list of what needs a person, across every site.</h2>
+      <p class="lede">CrewTeams handles the routine follow-up on its own. Each morning your office opens one list of what still needs a person: a new hire stuck on a document, a clock-in to decide, a shift to fill, a payroll file to release.</p>
+      <ul class="mb-points">
+        <li><b>One list, every site.</b> Nothing waits in someone’s inbox.</li>
+        <li><b>Your rules, your say.</b> You decide who sees what, by role and by site.</li>
+        <li><b>Every action recorded.</b> Who did what, when and why, ready for an audit.</li>
+      </ul>
+    </div>
+    <figure class="mb-console" aria-label="Illustrative console view with demo data">
+      <div class="mb-bar"><span class="mb-dot"></span><b>Needs you</b><span class="mb-scope">All sites · 5 open</span></div>
+      <ul>
+        {queue.map(q => <li><span class={`mb-tag mb-${q.tag.toLowerCase()}`}>{q.tag}</span><div><b>{q.c}</b><span>{q.what}</span></div><em>{q.due}</em></li>)}
+      </ul>
+      <figcaption>Illustrative · demo data</figcaption>
+    </figure>
+  </div>
+</section>
+<style>
+  .mb-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 44px; align-items: center; }
+  @media (max-width: 900px) { .mb-grid { grid-template-columns: 1fr; gap: 24px; } }
+  .mb-points { list-style: none; padding: 0; margin: 18px 0 0; display: grid; gap: 10px; }
+  .mb-points li { color: var(--muted); }
+  .mb-points b { color: var(--ink, #0B1F33); }
+  .mb-console { margin: 0; background: #fff; border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 14px 40px rgba(17,35,55,.12); overflow: hidden; }
+  .mb-bar { display: flex; align-items: center; gap: 10px; padding: 12px 16px; background: #0B1F33; color: #fff; font-size: .95rem; }
+  .mb-dot { width: 8px; height: 8px; border-radius: 50%; background: #7CF33D; }
+  .mb-scope { margin-left: auto; font-size: .82rem; opacity: .8; }
+  .mb-console ul { list-style: none; margin: 0; padding: 6px 0; }
+  .mb-console li { display: grid; grid-template-columns: 92px 1fr auto; gap: 12px; align-items: center; padding: 10px 16px; border-top: 1px solid var(--line); }
+  .mb-console li:first-child { border-top: 0; }
+  .mb-console li div { display: grid; gap: 2px; font-size: .9rem; }
+  .mb-console li span:not(.mb-tag) { color: var(--muted); }
+  .mb-console em { font-style: normal; font-size: .8rem; color: var(--muted); white-space: nowrap; }
+  .mb-tag { font-size: .72rem; font-weight: 700; text-align: center; border-radius: 4px; padding: 4px 6px; background: #EEF1FF; color: #1E63A5; }
+  .mb-decide { background: #FFF1E6; color: #9A4A00; }
+  .mb-fill { background: #E9FBF0; color: #1E6B2E; }
+  .mb-figcap, .mb-console figcaption { font-size: .75rem; color: var(--muted); padding: 8px 16px 12px; border-top: 1px solid var(--line); }
+</style>
