@@ -6,6 +6,7 @@ import OfficeList from '../components/OfficeList.astro';
 import { site } from '../data/site.js';
 import Stat from '../components/Stat.astro';
 import Sources from '../components/Sources.astro';
+import Partners from '../components/Partners.astro';
 import { sources } from '../data/sources.js';
 const S = sources(['apa', 'osha_pen', 'abc', 'nahb', 'deloitte']);
 
@@ -30,7 +31,7 @@ const outcomes = [
   { t: 'Crews that stay longer', d: 'A faster start, pay on time and recognition on the phone give good people fewer reasons to leave.' },
 ];
 const caps = [
-  { t: 'Hire and onboard by workflow', d: 'Start from a ready-made template, adjust it without code, and let finished hiring hand off to onboarding on its own.', p: 'Workflow Studio', href: '/workflow-studio/' },
+  { t: 'Find, hire and onboard', d: 'Post every opening where crews are, let them apply by QR, text or referral in under a minute, keep a talent pool that gets job alerts, and hand finished hiring to onboarding on its own.', p: 'Hire & Onboard', href: '/hire-onboard/' },
   { t: 'Know who’s really on site', d: 'Face, liveness and geofence check on a phone or tablet, including offline.', p: 'Verify™', href: '/verify/' },
   { t: 'Stay compliant on every shift', d: 'Credentials, breaks, overtime, union and apprenticeship rules checked automatically.', p: 'Compliance Shield™', href: '/compliance-shield/' },
   { t: 'Reach every worker', d: 'Shifts, pay and credentials in each worker’s language, on their own phone.', p: 'Mobilize™', href: '/mobilize/' },
@@ -52,16 +53,16 @@ const trust = [
 ];
 const faqs = [
   { q: 'How do we get started?', a: 'Start with one or two sites. We connect your payroll and HR systems, load your sites, crews and rules from ready-made templates, and your crews join by text. Then you scale on what you measured.' },
-  { q: 'Do we have to replace our payroll or HR system?', a: 'No. CrewTeams works alongside them: HR stays the source of truth for workers, and payroll receives verified hours.' },
-  { q: 'Does CrewTeams replace our applicant tracking system?', a: 'It can. CrewTeams runs hiring from apply to offer (apply by text, screening, offers and e-signature), or picks up from your current ATS at the offer if you prefer to keep it.' },
+  { q: 'Do we have to replace our payroll or HR system?', a: 'No. WorkCrews works alongside them: HR stays the source of truth for workers, and payroll receives verified hours.' },
+  { q: 'Does WorkCrews replace our applicant tracking system?', a: 'It can. WorkCrews runs hiring from apply to offer (apply by text, screening, offers and e-signature), or picks up from your current ATS at the offer if you prefer to keep it.' },
   { q: 'What do workers need?', a: 'Their own phone, or a shared tablet on site. It works in English and Spanish, and offline.' },
 ];
 ---
-<Layout section={true} active="overview" cta={false} title="CrewTeams | Hire, onboard, verify and pay your frontline crews">
+<Layout section={true} active="overview" cta={false} title="WorkCrews | Hire, onboard, verify and pay your frontline crews">
   <PageHero
     eyebrow="Frontline workforce platform"
     title="Hire, onboard, verify and pay your field workforce. One platform."
-    lede="From first day to every payday: CrewTeams manages your hiring and onboarding by workflow, verifies every hour with a face check on site, applies your labor rules and sends clean hours to payroll, across every crew, site and subcontractor."
+    lede="From first day to every payday: WorkCrews manages your hiring and onboarding by workflow, verifies every hour with a face check on site, applies your labor rules and sends clean hours to payroll, across every crew, site and subcontractor."
     img="/img/hero-biometrics.jpg"
     primary={{ label: 'Request a demo', href: '/see-it-live/' }}
     secondary={{ label: 'See how it works', href: '#how' }}
@@ -88,7 +89,7 @@ const faqs = [
     <div class="wrap">
       <span class="eyebrow">The solution</span>
       <h2>One record for every worker, from first day to payday.</h2>
-      <p class="lede">CrewTeams puts recruiting, onboarding, verified time, compliance checks and pay rules on the phones your crews already carry, and sends clean hours to payroll. CARI™ follows up on the routine work every day, so your people only handle what needs a person.</p>
+      <p class="lede">WorkCrews puts recruiting, onboarding, verified time, compliance checks and pay rules on the phones your crews already carry, and sends clean hours to payroll. CARI™ follows up on the routine work every day, so your people only handle what needs a person.</p>
       <ol class="fw-steps">
         {steps.map(s => <li><span class="fw-n">{s.n}</span><div><h3>{s.t}</h3><p>{s.d}</p></div></li>)}
       </ol>
@@ -96,7 +97,7 @@ const faqs = [
         <h3>What changes from day one</h3>
         <div class="model">
           <div class="m1"><h3>Your team gets</h3><ul><li>Your sites, crews, rules and workflows, configured not coded</li><li>One list each morning of what needs attention: recruiting, onboarding, credentials, engagement and exceptions</li><li>Exceptions surfaced before payroll closes</li><li>Answers from CARI™, in plain language, on any site or crew</li></ul></div>
-          <div class="m2"><h3>CrewTeams captures</h3><ul><li>Every new hire, from apply and offer to cleared for work</li><li>Face-verified hours by worker, crew, subcontractor and site</li><li>Credentials and apprentice ratios checked at every clock-in</li><li>Breaks, overtime and pay rates checked on every shift</li><li>Where and when crews worked, with geofences and breadcrumbs</li></ul></div>
+          <div class="m2"><h3>WorkCrews captures</h3><ul><li>Every new hire, from apply and offer to cleared for work</li><li>Face-verified hours by worker, crew, subcontractor and site</li><li>Credentials and apprentice ratios checked at every clock-in</li><li>Breaks, overtime and pay rates checked on every shift</li><li>Where and when crews worked, with geofences and breadcrumbs</li></ul></div>
         </div>
       </div>
     </div>
@@ -142,7 +143,7 @@ const faqs = [
 
   <section class="section soft" id="why">
     <div class="wrap">
-      <span class="eyebrow">Why CrewTeams</span>
+      <span class="eyebrow">Why WorkCrews</span>
       <h2>More than a time clock</h2>
       <div class="fw-grid fw-2x2">
         {why.map(w => <div class="fw-tile fw-why"><h3>{w.t}</h3><p>{w.d}</p></div>)}
@@ -154,11 +155,13 @@ const faqs = [
     </div>
   </section>
 
+  <Partners />
+
   <section class="section fw-demo" id="demo">
     <div class="wrap fw-demo-grid">
       <div>
         <span class="eyebrow">Talk to us</span>
-        <h2>See CrewTeams on your own crews.</h2>
+        <h2>See WorkCrews on your own crews.</h2>
         <p class="lede">A 30-minute demo shaped around your sites, systems and labor rules.</p>
         <p class="fw-alt">Want a look first? <a href="/demo/">Try the worker app demo</a> or <a href={site.diagnosticUrl}>run the 5-minute diagnostic</a>.</p>
       </div>
@@ -174,7 +177,7 @@ const faqs = [
           </select>
         </label>
         <button class="a-btn a-btn-blue" type="submit"><span class="a-arrow">→</span>Request a walkthrough</button>
-        <p class="fw-fine">Requests go to the CrewTeams team.</p>
+        <p class="fw-fine">Requests go to the WorkCrews team.</p>
       </form>
     </div>
     <div class="wrap">

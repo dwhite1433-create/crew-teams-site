@@ -4,6 +4,7 @@ import PageHero from '../components/PageHero.astro';
 import Faq from '../components/Faq.astro';
 import StudioEditor from '../components/StudioEditor.astro';
 import StudioBlocked from '../components/StudioBlocked.astro';
+import Shot from '../components/Shot.astro';
 const processes = [
   { t: 'Hiring', d: 'Openings, applications by text, screening and offers, handed straight to onboarding.' },
   { t: 'Onboarding', d: 'Forms, credentials, safety and site steps until each new hire is cleared to work.' },
@@ -31,12 +32,12 @@ const faqs = [
   { q: 'Can a manager push someone through anyway?', a: 'Yes, if their role allows it. An override needs a reason and is recorded with who, when and why, so the file still holds up in an audit.' },
 ];
 ---
-<Layout section={true} active="studio" title="Workflow Studio | CrewTeams">
+<Layout section={true} active="studio" title="Workflow Studio | WorkCrews">
   <PageHero eyebrow="Workflow Studio" title="Every process, your way. Configured, not coded." lede="Workflow Studio is where hiring, onboarding, renewals and every other people process are built: stages, steps, rules, deadlines and automatic texts. Your team changes them in minutes, without a software project.">
     <div slot="aside"><StudioEditor /></div>
   </PageHero>
   <section class="section soft"><div class="wrap"><span class="eyebrow">One engine, any process</span><h2>Every people process on its own board.</h2><div class="feat">{processes.map(p => <div><h3>{p.t}</h3><p>{p.d}</p></div>)}</div></div></section>
-  <section class="section"><div class="wrap"><span class="eyebrow">How it works</span><h2>Built from the way your team already works.</h2><div class="feat">{how.map(f => <div><h3>{f.t}</h3><p>{f.d}</p></div>)}</div></div></section>
+  <section class="section"><div class="wrap"><span class="eyebrow">How it works</span><h2>Built from the way your team already works.</h2><div class="feat">{how.map(f => <div><h3>{f.t}</h3><p>{f.d}</p></div>)}</div><div class="ws-real"><Shot src="/img/product/wc-workflow-board.webp" alt="Workflow Studio design view of a construction hiring workflow: sourcing, vetting, prevailing wage and apprentice classification, and clearance stages, each with its steps, owners and deadlines" caption="The real thing: a construction hiring workflow in Workflow Studio, from the WorkCrews console. Demo data." /></div></div></section>
   <section class="section soft"><div class="wrap ws-two">
     <div><span class="eyebrow">Guardrails</span><h2>Nobody skips a step by accident.</h2><p class="lede">When a move breaks a rule, the board says why in plain words and offers the fix. A manager can still decide, with a reason that’s kept on file.</p>
       <ul class="ws-points"><li><b>Plain reasons.</b> “OSHA-10 expired Oct 30”, not an error code.</li><li><b>The fix, one tap away.</b> Ask the worker for what’s missing, in their language.</li><li><b>Every change recorded.</b> Moves, overrides and edits, with who, when and why.</li></ul>
@@ -54,4 +55,5 @@ const faqs = [
   .ws-points b { color: var(--ink, #0B1F33); }
   .ws-tpl { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
   .ws-tpl .lede { margin-bottom: 0; }
+  .ws-real { margin-top: 36px; }
 </style>

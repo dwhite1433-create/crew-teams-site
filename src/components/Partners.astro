@@ -1,0 +1,64 @@
+---
+// Partners (Dan, Dec 12): WorkCrews is the self-service platform; alliant delivers it as a managed service
+// ("Talent Managed Services", on the gated alliant concept at alliant.workcrews.io); ADP, Sage, Workday and AWS
+// are technology partners with the designations Dan held (Dec 8). Workday and AWS are typeset wordmarks until
+// official files arrive. Gated, unlisted concept site.
+interface Props { soft?: boolean }
+const { soft = false } = Astro.props;
+const ALLIANT = 'https://alliant.workcrews.io/services/managed-services/';
+const tech = [
+  { id: 'adp', logo: '/img/partners/adp.svg', badge: 'ADP Marketplace Partner', d: 'Certified connector: new hires land in ADP ready for first payroll, and verified hours flow back each pay period.' },
+  { id: 'sage', logo: '/img/partners/sage.svg', badge: 'Sage Alliance Partner', d: 'Jobs, cost codes and certified payroll tie to the contractor’s own books.' },
+  { id: 'workday', word: 'workday', badge: 'Workday Innovation Partner', d: 'Hire records and onboarding hand-offs for large employers, without re-keying.' },
+  { id: 'aws', word: 'aws', badge: 'AWS Marketplace Partner', d: 'Runs on AWS, US-hosted and secure, and available to buy through AWS Marketplace.' },
+];
+---
+<section class={`section ${soft ? 'soft' : ''}`} id="partners">
+  <div class="wrap">
+    <p class="eyebrow">Partners</p>
+    <h2>Run it yourself, or have it run for you.</h2>
+    <p class="lede">WorkCrews is built for your own office to run. If you would rather hand recruiting, onboarding and labor compliance to a team that runs them every day, our services partner delivers WorkCrews as a managed service.</p>
+
+    <div class="pt-svc">
+      <div class="pt-svc-logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 117 24" fill="currentColor" role="img" aria-label="alliant"><path d="M109.856 23.993h-2.645V8.827H91.286V6.308h18.57v17.686zm-6.623 0h-2.645v-8.859h-9.302v-2.519h11.947v11.378zm-6.63-5.064h-5.317v5.064h5.317v-5.064zm19.817 5.065h-2.652V2.519H91.286V0h25.134v23.994zM88.694 21.21v2.784c-3.626 0-6.159-1.099-7.525-3.264-1.1-1.755-1.1-3.75-1.1-4.83V1.276h2.924v5.032h5.642v2.526h-5.642v7.072c0 .922 0 2.305.683 3.397.802 1.269 2.486 1.913 5.019 1.913v-.006zM16.17 6.265v2.399c-1.717-1.648-4.091-2.671-6.716-2.671h-.033C4.223 6.012 0 10.041 0 14.997s4.223 8.985 9.421 9.004h.033c2.625 0 4.999-1.023 6.716-2.671v2.349h2.745V6.265H16.17zM9.461 21.387h-.033c-3.686-.019-6.683-2.879-6.683-6.396s2.99-6.377 6.683-6.39h.033c3.706 0 6.716 2.867 6.716 6.39s-3.01 6.396-6.716 6.396zM54.179 6.258v2.406c-1.717-1.648-4.091-2.671-6.716-2.671h-.033c-5.198.019-9.421 4.047-9.421 9.004s4.223 8.985 9.421 9.004h.033c2.625 0 4.999-1.023 6.716-2.671v2.349h2.745V6.258h-2.745zM47.47 21.387h-.033c-3.686-.019-6.683-2.879-6.683-6.396s2.99-6.377 6.683-6.39h.033c3.706 0 6.716 2.867 6.716 6.39s-3.01 6.396-6.716 6.396zM30.046 1.276h-2.877v22.402h2.877V1.276zm-5.536 0h-2.877v22.402h2.877V1.276zm11.072 4.982h-2.877v17.414h2.877V6.258zm41.828 8.373v9.042H74.5V14c0-3.94-1.75-5.62-5.841-5.62-2.407 0-4.236.783-5.277 2.254-.875 1.25-.875 2.665-.875 4.628v8.41H59.63V6.259h2.877v1.888l.139-.12c1.638-1.345 3.699-1.995 6.325-1.995 3.142 0 5.635.972 7.041 2.747 1.299 1.585 1.399 3.593 1.399 5.847v.006zM35.681 3.846c0 .802-.69 1.459-1.545 1.459s-1.532-.657-1.532-1.459.689-1.465 1.532-1.465 1.545.657 1.545 1.465z"></path></svg></div>
+      <div class="pt-svc-body">
+        <span class="pt-svc-k">Managed services partner</span>
+        <h3>Talent Managed Services and Labor Compliance Managed Services, by alliant</h3>
+        <p>alliant’s team runs sourcing, recruiting, onboarding and engagement for your crews, and keeps the prevailing wage, apprenticeship and tax-credit record behind your projects, on WorkCrews. You own the outcomes; they own the delivery.</p>
+        <a class="a-btn a-btn-cyan" href={ALLIANT}><span class="a-arrow">→</span>See alliant’s managed services</a>
+      </div>
+    </div>
+
+    <h3 class="pt-tech-h">Trusted by the technology brands you already own.</h3>
+    <div class="pt-grid">
+      {tech.map((p) => (
+        <div class="pt-card">
+          <div class="pt-logo">{p.logo ? <img src={p.logo} alt={p.id.toUpperCase()} /> : <span class={`pt-word pt-${p.id}`}>{p.word}</span>}</div>
+          <p>{p.d}</p>
+          <em>{p.badge}</em>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .pt-svc { display: grid; grid-template-columns: 220px 1fr; gap: 32px; align-items: center; background: var(--navy); color: #D5DEE8; border-radius: 12px; padding: 32px 36px; margin: 32px 0 48px; }
+  .pt-svc-logo { color: #fff; display: flex; align-items: center; justify-content: center; border-right: 1px solid rgba(255,255,255,.15); padding-right: 28px; height: 100%; }
+  .pt-svc-logo :global(svg) { width: 170px; height: auto; }
+  .pt-svc-k { font-size: .75rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--lime); }
+  .pt-svc h3 { color: #fff; font-size: 1.35rem; margin: 8px 0 10px; }
+  .pt-svc p { color: #C9D6E3; margin: 0 0 20px; max-width: 760px; }
+  .pt-tech-h { font-size: 1.35rem; margin: 0 0 18px; }
+  .pt-grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 16px; }
+  .pt-card { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 20px; display: flex; flex-direction: column; gap: 10px; }
+  .pt-logo { height: 52px; display: flex; align-items: center; }
+  .pt-logo img { height: 60px; width: auto; margin-left: -6px; }
+  .pt-word { font-family: Arial, Helvetica, sans-serif; font-weight: 700; font-size: 1.8rem; letter-spacing: -.02em; line-height: 1; }
+  .pt-workday { color: #005CB9; }
+  .pt-aws { color: #232F3E; text-decoration: underline; text-decoration-color: #FF9900; text-decoration-thickness: 4px; text-underline-offset: 6px; }
+  .pt-card p { margin: 0; font-size: .95rem; line-height: 1.5; flex: 1; color: var(--text); }
+  .pt-card em { font-style: normal; font-weight: 800; font-size: .85rem; color: var(--navy); border-top: 1px solid var(--line); padding-top: 10px; }
+  @media (max-width: 900px) { .pt-grid { grid-template-columns: 1fr 1fr; } .pt-svc { grid-template-columns: 1fr; } .pt-svc-logo { border-right: 0; padding: 0; justify-content: flex-start; } }
+  @media (max-width: 560px) { .pt-grid { grid-template-columns: 1fr; } .pt-svc { padding: 24px; } }
+</style>

@@ -1,13 +1,13 @@
-@font-face { font-family: 'Roboto'; font-style: normal; font-weight: 400; font-display: swap; src: url('/fonts/roboto-latin-400-normal.woff2') format('woff2'); }
-@font-face { font-family: 'Roboto'; font-style: normal; font-weight: 500; font-display: swap; src: url('/fonts/roboto-latin-500-normal.woff2') format('woff2'); }
-@font-face { font-family: 'Roboto'; font-style: normal; font-weight: 700; font-display: swap; src: url('/fonts/roboto-latin-700-normal.woff2') format('woff2'); }
-@font-face { font-family: 'Roboto'; font-style: normal; font-weight: 900; font-display: swap; src: url('/fonts/roboto-latin-900-normal.woff2') format('woff2'); }
-/* CrewTeams brand system (forked from the WorkCrews concept site, Nov 2026). Layout: one long page that follows a crew from hire to credit file; light theme by design. */
+@font-face { font-family: 'Manrope'; font-style: normal; font-weight: 400; font-display: swap; src: url('/fonts/manrope-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Manrope'; font-style: normal; font-weight: 500 600; font-display: swap; src: url('/fonts/manrope-latin-600-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Manrope'; font-style: normal; font-weight: 700; font-display: swap; src: url('/fonts/manrope-latin-700-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Manrope'; font-style: normal; font-weight: 800 900; font-display: swap; src: url('/fonts/manrope-latin-800-normal.woff2') format('woff2'); }
+/* WorkCrews brand system (Dec 2026; was WorkCrews). Colors from the WorkCrews app icon: navy #112337, white, lime #7CF33D. Layout: one long page that follows a crew from hire to credit file; light theme by design. */
 :root {
-  --blue: #1E63A5; --blue-deep: #0F4C97; --teal: #0E7A96; --green: #1A8A50; --gold: #F0A81E; --red: #C02B0A;
-  --ink: #0B1F33; --text: #1D2733; --muted: #5B6875; --line: #E1E7EE; --bg: #FFFFFF; --bg-soft: #F4F7FA; --navy: #0B1F33; --cyan: #BFE9E4; --lime: #9BE2B4; --aub: #13304D; --mag: #2A9156; --serif: 'Roboto', system-ui, sans-serif;
-  --grad: linear-gradient(90deg, #0F4C97 0%, #0E7A96 50%, #2A9156 100%);
-  --font: 'Roboto', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --blue: #1D4570; --blue-deep: #112337; --teal: #3A7A12; --green: #3A7A12; --gold: #F0A81E; --red: #C02B0A;
+  --ink: #112337; --text: #1D2733; --muted: #5B6875; --line: #E1E7EE; --bg: #FFFFFF; --bg-soft: #F4F7F2; --navy: #112337; --cyan: #DDF8CC; --lime: #7CF33D; --aub: #1A3049; --mag: #3A7A12; --serif: 'Manrope', system-ui, sans-serif;
+  --grad: linear-gradient(90deg, #112337 0%, #1D4570 100%);
+  --font: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --radius: 8px; --max: 1280px; --shadow: 0 10px 30px rgba(11,31,51,.08);
   color-scheme: light;
 }
@@ -233,7 +233,7 @@ h1, h2, h3 { font-weight: 600; letter-spacing: -.02em; }
 .dark .eyebrow { color: var(--cyan); }
 .calc-head { background: var(--blue); }
 .calc-head span { color: #C9CCFF; }
-.phase.p1 { background: var(--blue); } .phase.p2 { background: var(--navy); } .phase.p3 { background: #0E7A96; }
+.phase.p1 { background: var(--blue); } .phase.p2 { background: var(--navy); } .phase.p3 { background: #3A7A12; }
 .msg.a { background: var(--navy); } .msg.a b { color: var(--cyan); }
 .cari-bar { background: var(--blue); }
 .stat { border-left-color: var(--cyan); }
@@ -488,9 +488,9 @@ h1, h2, h3 { font-weight: 600; letter-spacing: -.02em; }
 }
 
 /* ---------- sourced statistics ---------- */
-.stat-line { margin: 10px 0 0; font-size: .86rem; color: var(--ink, #0B1F33); line-height: 1.45; }
-.stat-line b { color: var(--blue, #1E63A5); font-size: 1.05rem; font-weight: 800; }
-.stat-line.dark { color: #DCE3EC; } .stat-line.dark b { color: var(--cyan, #7FD3C9); }
+.stat-line { margin: 10px 0 0; font-size: .86rem; color: var(--ink); line-height: 1.45; }
+.stat-line b { color: var(--blue); font-size: 1.05rem; font-weight: 800; }
+.stat-line.dark { color: #DCE3EC; } .stat-line.dark b { color: var(--lime); }
 .stat-line sup, .src-sup { font-size: .68em; margin-left: 2px; }
 .stat-line sup a, .src-sup a { color: inherit; text-decoration: none; font-weight: 700; opacity: .75; }
 .src-sec { padding-top: 24px !important; padding-bottom: 32px !important; }
@@ -499,8 +499,8 @@ h1, h2, h3 { font-weight: 600; letter-spacing: -.02em; }
 .src-list a { color: var(--muted); }
 .src-asof { font-size: .78rem; color: var(--muted); margin: 10px 0 0; }
 .why-now { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 24px; }
-.why-now .wn { background: #fff; border: 1px solid var(--line); border-top: 4px solid var(--blue, #1E63A5); border-radius: 8px; padding: 18px; }
-.why-now .wn b { display: block; font-size: 2rem; line-height: 1.1; color: var(--blue, #1E63A5); font-weight: 800; }
+.why-now .wn { background: #fff; border: 1px solid var(--line); border-top: 4px solid var(--blue); border-radius: 8px; padding: 18px; }
+.why-now .wn b { display: block; font-size: 2rem; line-height: 1.1; color: var(--blue); font-weight: 800; }
 .why-now .wn p { margin: 6px 0 0; font-size: .92rem; color: var(--muted); }
 @media (max-width: 760px) { .why-now { grid-template-columns: 1fr; } }
 
@@ -508,26 +508,38 @@ h1, h2, h3 { font-weight: 600; letter-spacing: -.02em; }
 .calc-src a { color: inherit; }
 .dg .wrate select { margin-left: 6px; font: inherit; padding: 4px 6px; border-radius: 6px; border: 1px solid var(--line); }
 
-/* ---- CrewTeams header and brand overrides (Nov 2026) ---- */
+/* ---- WorkCrews header and brand overrides (Dec 2026) ---- */
 .a-subnav { background: #fff; color: var(--ink); border-bottom: 1px solid var(--line); box-shadow: 0 2px 10px rgba(11,31,51,.05); }
 .a-subnav-inner { min-height: 72px; }
-.ct-brand img { height: 46px; width: auto; display: block; }
+.ct-brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--navy); }
+.ct-brand img { height: 40px; width: 40px; display: block; border-radius: 9px; }
+.ct-word { font-weight: 800; font-size: 1.45rem; letter-spacing: -.02em; color: var(--navy); }
+.ct-word sup { font-size: .5em; font-weight: 700; margin-left: 1px; }
 .a-subnav-links > a, .a-sub-item > a { color: var(--ink); font-weight: 500; }
 .a-subnav-links > a:hover, .a-sub-item > a:hover { color: var(--blue); background: var(--bg-soft); }
-.a-subnav-links a.is-active { color: var(--blue); background: #E6F0FA; }
-.a-subnav-links > a:last-child { background: var(--grad); color: #fff; font-weight: 700; border-radius: 999px; padding: 9px 18px; }
-.a-subnav-links > a:last-child:hover { color: #fff; background: var(--grad); filter: brightness(1.05); }
+.a-subnav-links a.is-active { color: var(--navy); background: #EAF7E1; }
+.a-subnav-links > a:last-child { background: var(--lime); color: var(--navy); font-weight: 800; border-radius: 999px; padding: 9px 18px; }
+.a-subnav-links > a:last-child:hover { color: var(--navy); background: var(--lime); filter: brightness(1.05); }
 .a-sub-burger { border-color: var(--line); color: var(--ink); }
 .a-sub-burger .bars span { background: var(--ink); }
 .a-sub-mobile { background: #fff; border-top: 1px solid var(--line); }
 .a-sub-mobile a { color: var(--ink); border-bottom-color: var(--line); }
 .a-sub-mobile a.is-active { color: var(--blue); }
-.a-sub-mobile a:last-child { background: var(--grad); color: #fff; font-weight: 700; }
+.a-sub-mobile a:last-child { background: var(--lime); color: var(--navy); font-weight: 800; }
 .a-btn { font-weight: 700; border-radius: 999px; }
 .a-btn .a-arrow { border-radius: 999px; }
-.a-btn-blue { background: var(--grad); }
+.a-btn-blue { background: var(--navy); color: #fff; } .a-btn-blue .a-arrow { background: var(--lime); color: var(--navy); }
+.a-btn-cyan { background: var(--lime); color: var(--navy); } .a-btn-cyan .a-arrow { background: var(--navy); color: var(--lime); }
+.btn-primary { background: var(--navy); color: #fff; box-shadow: 0 8px 20px rgba(17,35,55,.22); }
+.eyebrow { color: var(--green); }
+.dark .eyebrow { color: var(--lime); }
+.grad-text { background: none; -webkit-background-clip: border-box; background-clip: border-box; color: var(--navy); box-shadow: inset 0 -.32em 0 rgba(124,243,61,.55); }
 .a-cta h2 { font-weight: 700; }
 .a-footer { background: var(--navy); }
-.ct-foot-logo img { height: 64px; width: auto; }
+.ct-foot-logo { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; }
+.ct-foot-logo img { height: 48px; width: 48px; border-radius: 11px; border: 1px solid rgba(255,255,255,.18); }
+.ct-foot-logo .ct-word { color: #fff; font-size: 1.6rem; }
 .ct-foot-tag { color: #AFC0D2; margin-top: 14px; max-width: 320px; }
-@media (max-width: 760px) { .ct-brand img { height: 38px; } .a-subnav-inner { min-height: 58px; } }
+@media (max-width: 760px) { .ct-brand img { height: 34px; width: 34px; } .ct-word { font-size: 1.25rem; } .a-subnav-inner { min-height: 58px; } }
+.a-subnav-title.ct-brand .ct-word { color: var(--navy); font-weight: 800; font-size: 1.45rem; margin-left: 0; display: inline; }
+@media (max-width: 900px) { .a-subnav-title.ct-brand .ct-word { display: inline; margin: 0; font-size: 1.25rem; } }

@@ -14,7 +14,7 @@ const cases = [
   { sector: 'Manufacturing', title: 'A Wisconsin food manufacturer', body: 'Wanted proof of who was on site: contractor and vendor visits checked in and out, so billed hours can be matched to hours on site.', stat: 'Vendor visits', label: 'the first problem they want solved' },
 ];
 ---
-<Layout section={true} active="industries" title="Industries | CrewTeams">
+<Layout section={true} active="industries" title="Industries | WorkCrews">
   <PageHero eyebrow="Industries" title="Built for the crews who keep the physical economy running." lede="Wherever field labor decides a penalty, a margin or a client’s trust, the same record does the work: who was there, qualified, paid right and counted." img="/img/crew-site.jpg" primary={{ label: 'Get started', href: '/get-started/' }} />
   <section class="section soft"><div class="wrap"><span class="eyebrow">Where it fits</span><h2>Six industries, one crew record.</h2><div class="ind">{industries.map(i => <div><h3>{i.name}</h3><p>{i.reality}</p><ul>{i.matters.map(m => <li>{m}</li>)}</ul></div>)}</div></div></section>
   <section class="section"><div class="wrap"><span class="eyebrow">Early client conversations</span><h2>What early conversations asked for first.</h2><div class="case-cards">{cases.map(c => <div><span class="sector">{c.sector}</span><h3 style="margin:8px 0 6px;font-size:1.05rem">{c.title}</h3><p style="color:var(--muted);margin:0;font-size:.93rem">{c.body}</p><b class="stat">{c.stat}</b><small>{c.label}</small></div>)}</div></div></section>

@@ -1,5 +1,5 @@
 ---
-// Illustrative console: per-capability choice of CrewTeams or the customer's own system (demo data).
+// Illustrative console: per-capability choice of WorkCrews or the customer's own system (demo data).
 const rows = [
   { a: 'Workers & HR record', who: 'yours', sys: 'ADP', flow: 'Workers in · hourly' },
   { a: 'Hiring', who: 'wc', flow: 'Apply by text, offers' },
@@ -10,15 +10,15 @@ const rows = [
   { a: 'Job cost', who: 'yours', sys: 'Sage 300 CRE', flow: 'Cost codes in · nightly' },
 ];
 ---
-<figure class="cf" aria-label="Illustrative CrewTeams console configuration screen, using demo data">
-  <div class="cf-top"><span class="cf-brand">CrewTeams console</span><span class="cf-scope">Settings · Keystone Builders</span></div>
+<figure class="cf" aria-label="Illustrative WorkCrews console configuration screen, using demo data">
+  <div class="cf-top"><span class="cf-brand">WorkCrews console</span><span class="cf-scope">Settings · Keystone Builders</span></div>
   <div class="cf-body">
-    <div class="cf-h"><b>Who runs what</b><span>Pick CrewTeams or keep your system, per capability</span></div>
+    <div class="cf-h"><b>Who runs what</b><span>Pick WorkCrews or keep your system, per capability</span></div>
     <ul class="cf-rows">
       {rows.map(r => (
         <li>
           <span class="cf-a">{r.a}</span>
-          <span class="cf-seg"><span class={r.who === 'wc' ? 'on' : ''}>CrewTeams</span><span class={r.who === 'yours' ? 'on' : ''}>{r.sys ?? 'Your system'}</span></span>
+          <span class="cf-seg"><span class={r.who === 'wc' ? 'on' : ''}>WorkCrews</span><span class={r.who === 'yours' ? 'on' : ''}>{r.sys ?? 'Your system'}</span></span>
           <span class="cf-flow">{r.flow}</span>
         </li>
       ))}

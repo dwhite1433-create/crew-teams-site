@@ -2,6 +2,6 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
-  site: 'https://crewteams.ai',
+  site: 'https://workcrews.io',
   integrations: [sitemap({ filter: (page) => !page.includes('/thanks') })],
 });

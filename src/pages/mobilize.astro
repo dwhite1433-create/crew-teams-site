@@ -33,12 +33,12 @@ const shots = [
   { src: '/img/app/cari.webp', t: 'Ask CARI™', d: 'Plain answers about shifts, pay, breaks and credentials, in English or Spanish.', alt: 'Ask CARI chat answering whether there are shifts this weekend, with suggested questions about pay, credentials and meal breaks' },
 ];
 ---
-<Layout section={true} active="mobilize" title="Mobilize™ Crew App | CrewTeams">
+<Layout section={true} active="mobilize" title="Mobilize™ Crew App | WorkCrews">
   <PageHero eyebrow="Mobilize™ · The Crew App" title="Everything a worker needs about their job, on the phone already in their pocket." lede="Shifts, pay, credentials, apprenticeship progress and recognition in one place, in each worker’s own language. Workers without the app can still be reached by text." primary={{ label: 'Request a demo', href: '/see-it-live/' }} secondary={{ label: 'Get started', href: '/get-started/' }}>
     <div slot="aside" class="mz-hero">
-      <figure class="mz-phone mz-back"><img src="/img/app/onshift_es.webp" width="370" height="824" alt="The CrewTeams app on shift, in Spanish: timer, meal break due time, and buttons to start a meal break, switch task or clock out" loading="eager" /></figure>
-      <figure class="mz-phone mz-front"><img src="/img/app/punch_home.webp" width="370" height="824" alt="The CrewTeams app home screen: today’s shift at Site 14, credentials cleared to work, and a Clock in button" loading="eager" /></figure>
-      <p class="mz-note">Screens from the CrewTeams worker-app prototype · <a href="/demo/">Try it</a></p>
+      <figure class="mz-phone mz-back"><img src="/img/app/onshift_es.webp" width="370" height="824" alt="The WorkCrews app on shift, in Spanish: timer, meal break due time, and buttons to start a meal break, switch task or clock out" loading="eager" /></figure>
+      <figure class="mz-phone mz-front"><img src="/img/app/punch_home.webp" width="370" height="824" alt="The WorkCrews app home screen: today’s shift at Site 14, credentials cleared to work, and a Clock in button" loading="eager" /></figure>
+      <p class="mz-note">Screens from the WorkCrews worker-app prototype · <a href="/demo/">Try it</a></p>
     </div>
   </PageHero>
   <section class="section soft"><div class="wrap"><span class="eyebrow">The problem</span><h2>Supervisors chasing people, and workers who never got the message.</h2><div class="pains">{pains.map(p => <div class="pain"><h3>{p.t}</h3><p>{p.d}</p>{p.s && <Stat big={p.s.big} text={p.s.text} n={S.n(p.s.src)} />}</div>)}</div></div></section>

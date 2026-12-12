@@ -5,19 +5,19 @@ import { sources } from '../data/sources.js';
 const S = sources(['apa', 'nucleus', 'irs_7220', 'wotc_kpmg', 'wotc_elig', 'wotc_cleared', 'wotc_bill', 'osha_pen', 'dol_whd', 'abc']);
 const sup = (id) => S.n(id);
 ---
-<Layout section={true} active="start" cta={false} title="Field labor savings diagnostic | CrewTeams">
+<Layout section={true} active="start" cta={false} title="Field labor savings diagnostic | WorkCrews">
 <div class="dg">
   <section class="dg-hero">
     <div class="a-wrap">
-      <p class="a-kicker">Field labor savings diagnostic · CrewTeams</p>
-      <h1>What is your field labor savings opportunity with CrewTeams?</h1>
+      <p class="a-kicker">Field labor savings diagnostic · WorkCrews</p>
+      <h1>What is your field labor savings opportunity with WorkCrews?</h1>
       <p class="dg-answer" id="headline">Recoverable value: <span class="n">—</span> a year</p>
-      <p class="dg-lede">Follows a field worker from hire to exit, sized against your own payroll and scored on how your sites run today. Cash savings come first, tax credits count only if you enter them, and the cost of CrewTeams is netted out, so the number a CFO sees is the number that survives a challenge.</p>
+      <p class="dg-lede">Follows a field worker from hire to exit, sized against your own payroll and scored on how your sites run today. Cash savings come first, tax credits count only if you enter them, and the cost of WorkCrews is netted out, so the number a CFO sees is the number that survives a challenge.</p>
 
       <div class="kpis" aria-live="polite">
         <div class="kpi hero"><span>Net value, year 1</span><b id="k-net">—</b><em id="k-net-sub">—</em></div>
         <div class="kpi"><span>Cash savings alone</span><b id="k-cash">—</b><em id="k-cash-sub">—</em></div>
-        <div class="kpi"><span>Return on CrewTeams</span><b id="k-roi">—</b><em>gross value ÷ year-1 cost</em></div>
+        <div class="kpi"><span>Return on WorkCrews</span><b id="k-roi">—</b><em>gross value ÷ year-1 cost</em></div>
         <div class="kpi"><span>Payback</span><b id="k-pay">—</b><em>on cash savings only</em></div>
       </div>
 
@@ -88,10 +88,10 @@ const sup = (id) => S.n(id);
       <h2>Prove it in 90 days</h2>
       <div class="plan">
         <div class="step"><p class="stage">Days 0–30 · Baseline</p><h3>Measure before we move</h3>
-          <ul><li>Pick two sites: one tightly run, one loose</li><li>Run CrewTeams capture alongside the current clock</li><li>Pull 90 days of payroll and apprentice hours for the same crews</li></ul>
+          <ul><li>Pick two sites: one tightly run, one loose</li><li>Run WorkCrews capture alongside the current clock</li><li>Pull 90 days of payroll and apprentice hours for the same crews</li></ul>
           <p class="exit">Exit: a measured gap per site, signed off by your payroll lead</p></div>
         <div class="step"><p class="stage">Days 31–60 · Capture</p><h3>Switch over and bank the cash</h3>
-          <ul><li>CrewTeams becomes the system of record on both sites</li><li>Daily ratio alerts live on any crew of four or more</li><li>Screening and training records attached to every new hire</li></ul>
+          <ul><li>WorkCrews becomes the system of record on both sites</li><li>Daily ratio alerts live on any crew of four or more</li><li>Screening and training records attached to every new hire</li></ul>
           <p class="exit">Exit: paid hours reconciled to on-site presence, week over week</p></div>
         <div class="step"><p class="stage">Days 61–90 · Decide</p><h3>Scale on the measured number</h3>
           <ul><li>Replace this page’s rates with the pilot’s own</li><li>Re-run the case for every site in the portfolio</li><li>Roll out in order of measured gap, largest first</li></ul>
@@ -316,7 +316,7 @@ function buildDims(){
 function buildAssume(){
   $('assume').innerHTML=`
   <div class="arith" style="border-top:0"><h4>How a score becomes money</h4>
-    <p>Each lever has a <b>gap</b>: 0% at the best state, 100% at the worst, evenly spaced. Value = full exposure × gap × <b>capture rate</b>, where capture is the share of the gap CrewTeams is assumed to close (60 / 80 / 100% by scenario). Credit lines are sized on the credits themselves, not on payroll, so the same dollar is never counted twice.</p></div>
+    <p>Each lever has a <b>gap</b>: 0% at the best state, 100% at the worst, evenly spaced. Value = full exposure × gap × <b>capture rate</b>, where capture is the share of the gap WorkCrews is assumed to close (60 / 80 / 100% by scenario). Credit lines are sized on the credits themselves, not on payroll, so the same dollar is never counted twice.</p></div>
   <div class="arith"><h4>01 · Hire: WOTC screening · contingent</h4>
     <p>Hires × eligible share × credit per hire × gap × capture. The credit is 40% of first-year wages up to $6,000, so <b>$2,400 is the maximum</b> for the main target groups ($9,600 for certain veterans)<sup class="src-sup"><a href="#src-4">4</a></sup>. Published eligibility runs 20–30% of hourly hires<sup class="src-sup"><a href="#src-5">5</a></sup>; the 15% default is deliberately conservative. Authorization lapsed for hires after December 31, 2025, but 2025 hires still earn the credit on first-year wages<sup class="src-sup"><a href="#src-6">6</a></sup>. A bipartisan bill would renew it retroactively from January 1, 2026 at a 50% rate<sup class="src-sup"><a href="#src-7">7</a></sup>. It is shown hatched and kept out of the headline until renewal; screening now preserves the 28-day certification window. <b>Not in the annual totals:</b> 2025 hires still earn the credit through their first year, a one-time value. Ask your tax advisor to confirm those certifications.</p>
     <div class="rates"><label>Eligible hires % <input type="number" id="a-elig" min="0" max="100" step="1"></label><label>Credit / hire $ (max $2,400; typical realized $1,000–$2,150) <input type="number" id="a-cred" min="0" max="9600" step="100"></label></div></div>
@@ -426,7 +426,7 @@ document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',(
 
 function summary(){
   const L=last, co=$('co').value.trim()||'Company';
-  return `${co}: CrewTeams field labor savings case (${L.S.label} scenario)
+  return `${co}: WorkCrews field labor savings case (${L.S.label} scenario)
 Annual field payroll: ${full(L.payroll)}
 
 Gross value, year 1: ${full(L.gross)}
