@@ -40,7 +40,7 @@ const faqs = [
     </div>
   </PageHero>
   <section class="section soft"><div class="wrap"><span class="eyebrow">The problem</span><h2>Most pay errors start with the timesheet.</h2><div class="pains">{pains.map(p => <div class="pain"><h3>{p.t}</h3><p>{p.d}</p></div>)}</div></div></section>
-  <section class="section"><div class="wrap"><span class="eyebrow">How it works</span><h2>From the punch to the paycheck, checked all the way.</h2><div class="numbered">{steps.map(s => <div><h3>{s.t}</h3><p>{s.d}</p></div>)}</div></div></section>
+  <section class="section"><div class="wrap"><span class="eyebrow">How WorkCrews solves it · How it works</span><h2>From the punch to the paycheck, checked all the way.</h2><div class="numbered">{steps.map(s => <div><h3>{s.t}</h3><p>{s.d}</p></div>)}</div></div></section>
   <section class="section soft"><div class="wrap"><span class="eyebrow">Built in</span><h2>Accurate pay, without changing payroll.</h2><div class="feat">{feats.map(f => <div><h3>{f.t}</h3><p>{f.d}</p><a href={f.href}>Learn more →</a></div>)}</div></div></section>
   <Faq items={faqs} title="What operators ask about pay." />
 </Layout>

@@ -7,6 +7,7 @@ import { site } from '../data/site.js';
 import Stat from '../components/Stat.astro';
 import Sources from '../components/Sources.astro';
 import Partners from '../components/Partners.astro';
+import ProblemStats from '../components/ProblemStats.astro';
 import { sources } from '../data/sources.js';
 const S = sources(['apa', 'osha_pen', 'abc', 'nahb', 'deloitte']);
 
@@ -31,14 +32,14 @@ const outcomes = [
   { t: 'Crews that stay longer', d: 'A faster start, pay on time and recognition on the phone give good people fewer reasons to leave.' },
 ];
 const caps = [
-  { t: 'Find, hire and onboard', d: 'Post every opening where crews are, let them apply by QR, text or referral in under a minute, keep a talent pool that gets job alerts, and hand finished hiring to onboarding on its own.', p: 'Hire & Onboard', href: '/hire-onboard/' },
-  { t: 'Know who’s really on site', d: 'Face, liveness and geofence check on a phone or tablet, including offline.', p: 'Verify™', href: '/verify/' },
-  { t: 'Stay compliant on every shift', d: 'Credentials, breaks, overtime, union and apprenticeship rules checked automatically.', p: 'Compliance Shield™', href: '/compliance-shield/' },
-  { t: 'Reach every worker', d: 'Shifts, pay and credentials in each worker’s language, on their own phone.', p: 'Mobilize™', href: '/mobilize/' },
-  { t: 'Catch problems early', d: 'AI flags shortfalls and exceptions before they reach payroll.', p: 'CARI™', href: '/cari/' },
-  { t: 'Keep your systems', d: 'Verified hours flow to payroll, workers from HR, cost codes from your ERP.', p: 'Integrations', href: '/integrations/' },
-  { t: 'Fill every shift', d: 'Open shifts offered to the right qualified people in the right order, with call-outs and time off handled by text.', p: 'Schedule & Fill', href: '/schedule/' },
-  { t: 'Records your advisors can use', d: 'Optional: the hiring, wage and apprenticeship records your tax advisor needs if your projects qualify for credits.', p: 'Compliance Shield™', href: '/compliance-shield/' },
+  { pr: 'The crews you need never see your opening, and the ones who apply go cold.', t: 'Find, hire and onboard', d: 'Every opening posted where crews are, apply by QR, text or referral in under a minute, a talent pool that gets job alerts, and onboarding that starts by itself.', p: 'Hire & Onboard', href: '/hire-onboard/' },
+  { pr: 'You pay for hours nobody can prove, on sites you can’t see.', t: 'Know who’s really on site', d: 'Every clock-in confirmed by face, liveness and location, on a phone or tablet, even offline.', p: 'Verify™', href: '/verify/' },
+  { pr: 'An expired card or a missed break turns into a fine months later.', t: 'Stay compliant on every shift', d: 'Credentials, breaks, overtime, union and apprenticeship rules checked at the clock-in, not at audit.', p: 'Compliance Shield™', href: '/compliance-shield/' },
+  { pr: 'Nearly a third of construction workers are Hispanic, and instructions in English only get missed.', t: 'Reach every worker', d: 'Shifts, pay and credentials in each worker’s language, on their own phone.', p: 'Mobilize™', href: '/mobilize/' },
+  { pr: 'Supervisors find problems after payroll, when fixing them costs the most.', t: 'Catch problems early', d: 'CARI™ flags shortfalls and exceptions while there is still time to fix them, and does the routine follow-up.', p: 'CARI™', href: '/cari/' },
+  { pr: 'Every new tool means re-keying hours into payroll.', t: 'Keep your systems', d: 'Verified hours flow to payroll, workers from HR, cost codes from your ERP.', p: 'Integrations', href: '/integrations/' },
+  { pr: 'A call-out at 5 AM leaves a crew short and a supervisor on the phone.', t: 'Fill every shift', d: 'Open shifts offered to the right qualified people, in your order, with call-outs and time off handled by text.', p: 'Schedule & Fill', href: '/schedule/' },
+  { pr: 'When a project qualifies for credits, nobody kept the records that prove it.', t: 'Records your advisors can use', d: 'Optional: the hiring, wage and apprenticeship records your tax advisor needs, kept as the work happens.', p: 'Compliance Shield™', href: '/compliance-shield/' },
 ];
 const why = [
   { t: 'One platform, first day to payday', d: 'Hiring, onboarding, time, compliance and pay share one record, instead of five tools that don’t talk to each other.' },
@@ -69,9 +70,31 @@ const faqs = [
     note="Works with your payroll and HR systems · Runs offline on remote sites · English and Spanish"
   />
 
+  <section class="section dark" id="ai-build-out">
+    <div class="wrap">
+      <span class="eyebrow">The problem</span>
+      <h2>The AI build-out is pulling every skilled worker toward a data center site.</h2>
+      <p class="lede">Data centers, the power to run them and the plants that supply them need crews faster than the trades can train them. Every frontline employer now competes for the same electricians, welders, technicians and laborers. The winners are the employers who can find a worker, clear them to work and keep them, fastest.</p>
+      <ProblemStats dark items={[
+        { big: '85%', text: 'of construction’s hiring need now comes from data centers alone.', src: 'bisnow_dc' },
+        { big: '456,000', text: 'net new construction workers the industry must attract in 2027.', src: 'abc' },
+        { big: '1,500', text: 'skilled tradespeople to build a single 250,000 sq ft data center.', src: 'pwc_ai' },
+        { big: '58%', text: 'of construction firms say data center projects are increasing competition for workers.', src: 'agc_dc' },
+      ]} />
+      <div class="ai-solve">
+        <span class="eyebrow">How WorkCrews solves it</span>
+        <div class="ai-solve-grid">
+          <a href="/hire-onboard/"><b>Find them first</b><span>Apply by QR, text or referral in under a minute, and a talent pool that hears about your next opening before anyone else’s.</span></a>
+          <a href="/hire-onboard/#onboarding"><b>Clear them faster</b><span>Paperwork, credentials and training on the worker’s own phone, so day one is a working day.</span></a>
+          <a href="/pay/"><b>Keep them longer</b><span>Verified hours paid right and on time, in their language, with recognition on the phone.</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="section soft" id="challenges">
     <div class="wrap">
-      <span class="eyebrow">The challenge</span>
+      <span class="eyebrow">The problem, on every site</span>
       <h2>Field labor is your biggest cost, and the hardest to see.</h2>
       <div class="fw-grid fw-2x2">
         {challenges.map(c => <div class="pain"><h3>{c.t}</h3><p>{c.d}</p>{c.s && <Stat big={c.s.big} text={c.s.text} n={S.n(c.s.src)} />}</div>)}
@@ -87,7 +110,7 @@ const faqs = [
 
   <section class="section" id="how">
     <div class="wrap">
-      <span class="eyebrow">The solution</span>
+      <span class="eyebrow">How WorkCrews solves it</span>
       <h2>One record for every worker, from first day to payday.</h2>
       <p class="lede">WorkCrews puts recruiting, onboarding, verified time, compliance checks and pay rules on the phones your crews already carry, and sends clean hours to payroll. CARI™ follows up on the routine work every day, so your people only handle what needs a person.</p>
       <ol class="fw-steps">
@@ -131,10 +154,10 @@ const faqs = [
 
   <section class="section" id="capabilities">
     <div class="wrap">
-      <span class="eyebrow">Core capabilities</span>
-      <h2>Everything your field operation needs, in one place</h2>
+      <span class="eyebrow">Problems we solve</span>
+      <h2>Eight problems every field operation has. One platform that solves them.</h2>
       <div class="fw-caps">
-        {caps.map(c => <a class="fw-cap" href={c.href}><div><h3>{c.t}</h3><p>{c.d}</p></div><span class="fw-prod">{c.p} →</span></a>)}
+        {caps.map(c => <a class="fw-cap" href={c.href}><div><span class="fw-pr-k">The problem</span><p class="fw-pr">{c.pr}</p><span class="fw-pr-k fw-sol-k">How WorkCrews solves it</span><h3>{c.t}</h3><p>{c.d}</p></div><span class="fw-prod">{c.p} →</span></a>)}
       </div>
     </div>
   </section>
@@ -267,6 +290,15 @@ const faqs = [
     :global(.screens) { display: flex !important; overflow-x: auto; scroll-snap-type: x mandatory; gap: 14px; padding-bottom: 12px; margin-right: -20px; padding-right: 20px; }
     :global(.screens .screen) { flex: 0 0 86%; scroll-snap-align: start; }
   }
+  .fw-pr-k { display: block; font-size: .7rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--red); margin-bottom: 4px; }
+  .fw-sol-k { color: var(--green); margin-top: 12px; }
+  .fw-pr { margin: 0; color: var(--muted); font-style: italic; }
+  .ai-solve { margin-top: 36px; }
+  .ai-solve-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 16px; }
+  .ai-solve-grid a { text-decoration: none; border-left: 3px solid var(--lime); padding: 4px 0 4px 16px; display: grid; gap: 6px; }
+  .ai-solve-grid b { color: #fff; font-size: 1.1rem; }
+  .ai-solve-grid span { color: #C9D6E3; }
+  @media (max-width: 800px) { .ai-solve-grid { grid-template-columns: 1fr; } }
 </style>
 
 <script>

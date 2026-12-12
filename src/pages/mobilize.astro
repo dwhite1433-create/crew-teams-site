@@ -42,7 +42,7 @@ const shots = [
     </div>
   </PageHero>
   <section class="section soft"><div class="wrap"><span class="eyebrow">The problem</span><h2>Supervisors chasing people, and workers who never got the message.</h2><div class="pains">{pains.map(p => <div class="pain"><h3>{p.t}</h3><p>{p.d}</p>{p.s && <Stat big={p.s.big} text={p.s.text} n={S.n(p.s.src)} />}</div>)}</div></div></section>
-  <section class="section"><div class="wrap"><span class="eyebrow">In the app</span><h2>One app per worker.</h2><div class="feat">{inApp.map(f => <div><h3>{f.t}</h3><p>{f.d}</p></div>)}</div>
+  <section class="section"><div class="wrap"><span class="eyebrow">How WorkCrews solves it · In the app</span><h2>One app per worker.</h2><div class="feat">{inApp.map(f => <div><h3>{f.t}</h3><p>{f.d}</p></div>)}</div>
     <div class="mz-strip" role="list">
       {shots.map(x => <figure class="mz-shot" role="listitem"><div class="mz-phone"><img src={x.src} width="370" height="824" alt={x.alt} loading="lazy" /></div><figcaption><b>{x.t}</b>{x.d}</figcaption></figure>)}
     </div>
