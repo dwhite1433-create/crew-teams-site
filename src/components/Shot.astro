@@ -1,0 +1,15 @@
+---
+// Real WorkCrews console screenshot (demo data), click to open full size.
+interface Props { src: string; alt: string; caption: string }
+const { src, alt, caption } = Astro.props;
+---
+<figure class="shot">
+  <a href={src} target="_blank" rel="noopener"><img src={src} alt={alt} loading="lazy" /></a>
+  <figcaption>{caption}</figcaption>
+</figure>
+<style>
+  .shot { margin: 0; }
+  .shot a { display: block; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 14px 40px rgba(17,35,55,.14); background: #fff; }
+  .shot img { display: block; width: 100%; height: auto; }
+  .shot figcaption { font-size: .85rem; color: var(--muted); margin-top: 10px; }
+</style>

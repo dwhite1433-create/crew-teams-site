@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-label="WorkCrews">
+  <!-- The WorkCrews app icon, as vectors. Source: workcrews-app scripts/make-icons.py (commit fa65766):
+       navy square; white stroke (222,330)-(362,694)-(512,430), lime stroke (512,430)-(662,694)-(812,300);
+       width 104 (R=52) with round ends and joins; mark centred by moving (517,497) to (512,512). -->
+  <rect width="1024" height="1024" fill="#112337"/>
+  <g transform="translate(-5 15)" fill="none" stroke-width="104" stroke-linecap="round" stroke-linejoin="round">
+    <polyline points="222,330 362,694 512,430" stroke="#FFFFFF"/>
+    <polyline points="512,430 662,694 812,300" stroke="#7CF33D"/>
+  </g>
+</svg>

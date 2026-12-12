@@ -21,17 +21,18 @@ const named = [
 ];
 const steps = [
   { t: 'Tell us what you run', d: 'Your HR, payroll, ERP and project systems, and what needs to move between them.' },
-  { t: 'We map the data', d: 'Workers, sites, jobs, trades and pay codes are matched between your systems and CrewTeams.' },
+  { t: 'We map the data', d: 'Workers, sites, jobs, trades and pay codes are matched between your systems and WorkCrews.' },
   { t: 'Test with your data', d: 'Real workers and a real pay period run through the connection before anything goes live.' },
   { t: 'Go live and monitor', d: 'Data flows on the schedule you choose, and the first pay runs are watched with you.' },
 ];
 const faqs = [
   { q: 'Do you connect to the payroll or HR system we use?', a: 'Tell us what you run and we’ll confirm how we connect. Open APIs mean most modern HR, payroll and ERP systems can be connected.' },
-  { q: 'Do we have to replace our HR or payroll system?', a: 'No. CrewTeams works alongside the systems you already have. HR stays the source of truth for workers, and payroll keeps running payroll.' },
+  { q: 'Do we have to replace our HR or payroll system?', a: 'No. WorkCrews works alongside the systems you already have. HR stays the source of truth for workers, and payroll keeps running payroll.' },
 ];
+import Partners from '../components/Partners.astro';
 ---
-<Layout section={true} active="integrations" title="Integrations | CrewTeams">
-  <PageHero eyebrow="Integrations" title="Works with the systems you already run." lede="CrewTeams isn’t “one size fits all” like most workforce platforms. It’s highly configurable: it fills the gaps you have and improves the ones that need it."><div slot="aside"><ConfigConsole /></div></PageHero>
+<Layout section={true} active="integrations" title="Integrations | WorkCrews">
+  <PageHero eyebrow="Integrations" title="Works with the systems you already run." lede="WorkCrews isn’t “one size fits all” like most workforce platforms. It’s highly configurable: it fills the gaps you have and improves the ones that need it."><div slot="aside"><ConfigConsole /></div></PageHero>
   <section class="section soft"><div class="wrap"><span class="eyebrow">The problem</span><h2>Double entry, and systems that don’t talk to each other.</h2><div class="pains three">{pains.map(p => <div class="pain"><h3>{p.t}</h3><p>{p.d}</p></div>)}</div></div></section>
   <section class="section"><div class="wrap"><span class="eyebrow">What moves, and which way</span><h2>Three connections cover most operators.</h2><div class="flowrow">{systems.map(s => <div><span class="dir">{s.dir}</span><h3>{s.name}</h3><p style="color:var(--muted);margin:6px 0 0">{s.lead}</p><ul>{s.flows.map(f => <li>{f}</li>)}</ul></div>)}</div></div></section>
   <section class="section soft"><div class="wrap"><span class="eyebrow">How we connect</span><h2>Mapped, tested, then live.</h2><div class="numbered">{steps.map(s => <div><h3>{s.t}</h3><p>{s.d}</p></div>)}</div></div></section>
@@ -40,6 +41,7 @@ const faqs = [
     <p class="in-fine">Each connection is tested with a real pay period before go-live.</p>
   </div></section>
   <Faq items={faqs} title="What operators ask about integrations." />
+  <Partners soft />
 </Layout>
 
 <style>
