@@ -9,7 +9,7 @@ import Sources from '../components/Sources.astro';
 import Partners from '../components/Partners.astro';
 import ProblemStats from '../components/ProblemStats.astro';
 import { sources } from '../data/sources.js';
-const S = sources(['apa', 'osha_pen', 'abc', 'nahb', 'deloitte']);
+const S = sources(['apa', 'osha_pen', 'pwc_ai', 'nahb', 'deloitte']);
 
 const challenges = [
   { t: 'Paying for hours no one can verify', d: 'Paper timesheets, buddy punching and end-of-week estimates inflate payroll.', s: { big: 'Up to 5%', text: 'of gross payroll is lost to time theft, by industry estimate.', src: 'apa' } },
@@ -101,7 +101,7 @@ const faqs = [
       </div>
       <h3 class="fw-sub">Why now</h3>
       <div class="why-now">
-        <div class="wn"><b>456,000</b><p>net new construction workers the industry must attract in 2027. Every trained crew member is harder to replace.<sup class="src-sup"><a href={`#src-${S.n('abc')}`}>{S.n('abc')}</a></sup></p></div>
+        <div class="wn"><b>6 months</b><p>just to get a qualified crew on site, in some regions. Every trained crew member is harder to replace.<sup class="src-sup"><a href={`#src-${S.n('pwc_ai')}`}>{S.n('pwc_ai')}</a></sup></p></div>
         <div class="wn"><b>32.8%</b><p>of the construction labor force is Hispanic, and about 60% in Texas and California. Tools have to work in Spanish.<sup class="src-sup"><a href={`#src-${S.n('nahb')}`}>{S.n('nahb')}</a></sup></p></div>
         <div class="wn"><b>23%</b><p>of frontline workers believe they have the technology they need to be productive.<sup class="src-sup"><a href={`#src-${S.n('deloitte')}`}>{S.n('deloitte')}</a></sup></p></div>
       </div>
