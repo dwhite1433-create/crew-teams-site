@@ -1,0 +1,27 @@
+---
+// Sourced problem figures, each with its own source link (Dan, Dec 12: "features are good, solutions are better").
+import { SOURCES } from '../data/sources.js';
+interface Item { big: string; text: string; src: string }
+interface Props { items: Item[]; dark?: boolean }
+const { items, dark = false } = Astro.props;
+---
+<div class={`ps-stats ${dark ? 'ps-dark' : ''}`}>
+  {items.map((i) => (
+    <div class="ps-stat">
+      <b>{i.big}</b>
+      <p>{i.text}</p>
+      <a href={SOURCES[i.src].u} target="_blank" rel="noopener">{SOURCES[i.src].t.split(',')[0].split('“')[0].trim()}</a>
+    </div>
+  ))}
+</div>
+<style>
+  .ps-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin: 28px 0 0; }
+  .ps-stat { background: #fff; border: 1px solid var(--line); border-top: 4px solid var(--lime); border-radius: 10px; padding: 18px 20px; display: flex; flex-direction: column; gap: 6px; }
+  .ps-stat b { font-size: 2.1rem; line-height: 1.05; font-weight: 800; color: var(--navy); letter-spacing: -.02em; }
+  .ps-stat p { margin: 0; color: var(--text); font-size: .98rem; line-height: 1.45; flex: 1; }
+  .ps-stat a { font-size: .78rem; color: var(--muted); }
+  .ps-dark .ps-stat { background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.14); border-top-color: var(--lime); }
+  .ps-dark .ps-stat b { color: #fff; }
+  .ps-dark .ps-stat p { color: #C9D6E3; }
+  .ps-dark .ps-stat a { color: #9FB2C6; }
+</style>

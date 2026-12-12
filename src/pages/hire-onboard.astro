@@ -46,13 +46,14 @@ const faqs = [
   { q: 'Does it replace our applicant tracking system?', a: 'It can. WorkCrews runs hiring from the opening to the offer, or picks up from your current system at the offer if you prefer to keep it.' },
   { q: 'Who checks background, drug tests and I-9?', a: 'Specialist partners do, connected as steps in the workflow, so results land on the new hire’s card.' },
 ];
+import ProblemStats from '../components/ProblemStats.astro';
 ---
 <Layout section={true} active="hire" title="Hire & Onboard | WorkCrews">
   <PageHero eyebrow="Hire & Onboard" title="Find them, hire them, get them on site." lede="Post every opening where your crews actually are, let them apply from their phone in under a minute, keep the good ones in a talent pool that alerts them when the right job opens, and run onboarding as a workflow you configure. When hiring is done, onboarding starts by itself." primary={{ label: 'Request a demo', href: '/see-it-live/' }} secondary={{ label: 'See the apply flow', href: '#apply' }}>
     <div slot="aside"><Shot src="/img/product/wc-onboarding-board.webp" alt="WorkCrews onboarding board: every candidate by stage, with deadline warnings and time in stage" caption="The live onboarding board, from the WorkCrews console. Demo data." /></div>
   </PageHero>
 
-  <section class="section soft"><div class="wrap"><span class="eyebrow">The problem</span><h2>Every new hire is a scramble.</h2><div class="pains ho-pains4">{pains.map(p => <div class="pain"><h3>{p.t}</h3><p>{p.d}</p></div>)}</div></div></section>
+  <section class="section soft"><div class="wrap"><span class="eyebrow">The problem</span><h2>Every new hire is a scramble.</h2><div class="pains ho-pains4">{pains.map(p => <div class="pain"><h3>{p.t}</h3><p>{p.d}</p></div>)}<ProblemStats items={[{ big: '85%', text: 'of construction’s hiring need now comes from data centers alone, so every other employer is competing for what’s left.', src: 'bisnow_dc' }, { big: '6 months', text: 'just to get a qualified crew on site, in some regions.', src: 'pwc_ai' }, { big: '58%', text: 'of construction firms say data center projects are increasing competition for workers.', src: 'agc_dc' }]} /></div></div></section>
 
   <section class="section" id="openings"><div class="wrap ho-split">
     <div>
