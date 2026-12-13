@@ -33,8 +33,8 @@ const faqs = [
 ];
 import Partners from '../components/Partners.astro';
 ---
-<Layout section={true} active="integrations" title="Integrations | WorkCrews">
-  <PageHero eyebrow="Integrations" title="Works with the systems you already run." lede="WorkCrews isn’t “one size fits all” like most workforce platforms. It’s highly configurable: it fills the gaps you have and improves the ones that need it."><div slot="aside"><ConfigConsole /></div></PageHero>
+<Layout section={true} active="integrations" title="Integration Studio | WorkCrews">
+  <PageHero eyebrow="Integration Studio" title="Works with the systems you already run." lede="WorkCrews isn’t “one size fits all” like most workforce platforms. It’s highly configurable: it fills the gaps you have and improves the ones that need it."><div slot="aside"><ConfigConsole /></div></PageHero>
   <section class="section soft"><div class="wrap"><span class="eyebrow">The problem</span><h2>Double entry, and systems that don’t talk to each other.</h2><div class="pains three">{pains.map(p => <div class="pain"><h3>{p.t}</h3><p>{p.d}</p></div>)}</div></div></section>
   <section class="section"><div class="wrap"><span class="eyebrow">How WorkCrews solves it · What moves, and which way</span><h2>Three connections cover most operators.</h2><div class="flowrow">{systems.map(s => <div><span class="dir">{s.dir}</span><h3>{s.name}</h3><p style="color:var(--muted);margin:6px 0 0">{s.lead}</p><ul>{s.flows.map(f => <li>{f}</li>)}</ul></div>)}</div></div></section>
   <section class="section soft"><div class="wrap"><span class="eyebrow">How we connect</span><h2>Mapped, tested, then live.</h2><div class="numbered">{steps.map(s => <div><h3>{s.t}</h3><p>{s.d}</p></div>)}</div></div></section>
