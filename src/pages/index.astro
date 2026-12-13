@@ -15,13 +15,14 @@ const S = sources(['apa', 'pwc_ai', 'nahb']);
 const steps = [
   { n: '1', t: 'Find', d: 'Post every opening where crews look. Workers apply by QR code, text or referral in under a minute, in English or Spanish.', img: '/img/product/wc-candidates.webp', kind: 'laptop', alt: 'WorkCrews candidates list with an electrician apprentice opening' },
   { n: '2', t: 'Get them site-ready', d: 'Paperwork, certs and safety training on the worker’s own phone before day one, so day one is a working day.', img: '/img/product/wc-onboarding-board.webp', kind: 'laptop', alt: 'WorkCrews onboarding board with every new hire by stage' },
-  { n: '3', t: 'Know who’s on site', d: 'Every clock-in is verified: a face match on the phone or site clock, or confirmed by the foreman. Headcount by sub, live.', img: '/img/app/punch_home.webp', kind: 'phone', alt: 'The WorkCrews app home screen with today’s shift and a Clock in button' },
+  { n: '3', t: 'Know who’s on site', d: 'Every clock-in is verified: a face match on the phone or site clock, or confirmed by the foreman. No signal? It still clocks in, and syncs in order when the signal is back. Headcount by sub, live.', img: '/img/app/punch_home.webp', kind: 'phone', alt: 'The WorkCrews app home screen with today’s shift and a Clock in button' },
   { n: '4', t: 'Pay right, and prove it', d: 'Breaks, overtime, prevailing wage and apprentice ratios checked every shift. Clean hours to payroll, certified payroll ready.', img: '/img/app/wallet.webp', kind: 'phone', alt: 'The WorkCrews app wallet with weekly pay and credentials' },
 ];
 const faqs = [
   { q: 'How is it priced?', a: 'Per worker per month. Start with a 90-day pilot on two of your sites, with a measured baseline, before any rollout decision.' },
   { q: 'Do we have to replace payroll, HR or Procore?', a: 'No. WorkCrews works alongside them: verified hours go to payroll, hours and headcount to Procore, job costs to your accounting system.' },
-  { q: 'What do our crews need?', a: 'Their own phone, or a shared tablet or site clock. It works in English and Spanish, and offline on remote sites.' },
+  { q: 'What do our crews need?', a: 'Their own phone, or a shared tablet or site clock, in English or Spanish.' },
+  { q: 'What happens when a site has no signal?', a: 'Crews clock in as normal. Each clock-in is saved on the device with its time, location and geofence result, then verified and synced in the order it happened when the signal returns. Nothing is lost, nothing is counted twice, and a blocked attempt is kept with its reason.' },
   { q: 'How do you handle face data?', a: 'Only with the worker’s consent, only to confirm who clocked in, and a supervisor can confirm instead if a worker opts out. See Privacy & security.' },
 ];
 ---
@@ -33,7 +34,7 @@ const faqs = [
     img="/img/hero-biometrics.jpg"
     primary={{ label: 'Request a demo', href: '/see-it-live/' }}
     secondary={{ label: 'See how it works', href: '#how' }}
-    note="87% of contractors have open craft positions (AGC and NCCER, 2026) · Works with ADP, Sage, Workday and Procore · English and Spanish"
+    note="87% of contractors have open craft positions (AGC and NCCER, 2026) · Works with no signal · English and Spanish · Works with ADP, Sage, Workday and Procore"
   >
   </PageHero>
 
@@ -64,6 +65,19 @@ const faqs = [
         ))}
       </ol>
       <p class="hw-more">Up to 5% of gross payroll is lost to time theft, by industry estimate.<sup class="src-sup"><a href={`#src-${S.n('apa')}`}>{S.n('apa')}</a></sup> About a third of the construction workforce is Hispanic, and around 60% in Texas and California.<sup class="src-sup"><a href={`#src-${S.n('nahb')}`}>{S.n('nahb')}</a></sup> <a href="/platform/">See the whole platform →</a></p>
+    </div>
+  </section>
+
+  <section class="section dark" id="offline">
+    <div class="wrap">
+      <span class="eyebrow">Built for real jobsites</span>
+      <h2>No signal? It still works.</h2>
+      <p class="lede">Basements, steel decks, remote solar fields and plant floors drop signal every day. WorkCrews keeps working, and catches up on its own.</p>
+      <div class="fw-grid fw-3">
+        <div class="fw-tile fw-dk"><h3>Clock in anywhere</h3><p>Phone, wall clock or the foreman’s phone. Each clock-in is saved on the device with its time, location and geofence result.</p></div>
+        <div class="fw-tile fw-dk"><h3>Syncs in the order it happened</h3><p>When the signal is back, clock-ins are verified and sent in true order, with the original times kept. No lost punches, no duplicates.</p></div>
+        <div class="fw-tile fw-dk"><h3>Nothing slips through</h3><p>A clock-in outside the site or by the wrong person is still recorded, with the reason, for the foreman to see.</p></div>
+      </div>
     </div>
   </section>
 
@@ -115,6 +129,9 @@ const faqs = [
   .fw-tile h3 { font-size: 1.05rem; margin: 0 0 6px; }
   .fw-tile p { margin: 0; color: var(--muted); font-size: .95rem; }
   .fw-why { border-top: 4px solid var(--blue); }
+  .fw-dk { background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.18); }
+  .fw-dk h3 { color: #fff; }
+  .fw-dk p { color: rgba(255,255,255,.78); }
   .fw-steps { list-style: none; padding: 0; margin: 28px 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
   @media (max-width: 1000px) { .fw-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 760px) { .fw-steps { grid-template-columns: 1fr; } }
