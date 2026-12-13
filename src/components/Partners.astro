@@ -1,16 +1,17 @@
 ---
 // Partners (Dan, Dec 12): WorkCrews is the self-service platform; alliant delivers it as a managed service
 // ("Talent Managed Services", on the gated alliant concept at alliant.workcrews.io); ADP, Sage, Workday and AWS
-// are technology partners with the designations Dan held (Dec 8). Workday and AWS are typeset wordmarks until
+// are systems WorkCrews connects to. Partner-program names (ADP Marketplace, Sage Alliance, Workday Innovation,
+// AWS Marketplace) come back only once WorkCrews itself holds them (Eng lead draft, Dec 13; Dan to confirm). Workday and AWS are typeset wordmarks until
 // official files arrive. Gated, unlisted concept site.
 interface Props { soft?: boolean }
 const { soft = false } = Astro.props;
 const ALLIANT = 'https://alliant.workcrews.io/services/managed-services/';
 const tech = [
-  { id: 'adp', logo: '/img/partners/adp.svg', badge: 'ADP Marketplace Partner', d: 'Certified connector: new hires land in ADP ready for first payroll, and verified hours flow back each pay period.' },
-  { id: 'sage', logo: '/img/partners/sage.svg', badge: 'Sage Alliance Partner', d: 'Jobs, cost codes and certified payroll tie to the contractor’s own books.' },
-  { id: 'workday', word: 'workday', badge: 'Workday Innovation Partner', d: 'Hire records and onboarding hand-offs for large employers, without re-keying.' },
-  { id: 'aws', word: 'aws', badge: 'AWS Marketplace Partner', d: 'Runs on AWS, US-hosted and secure, and available to buy through AWS Marketplace.' },
+  { id: 'adp', logo: '/img/partners/adp.svg', badge: 'Payroll and HR', d: 'New hires go to ADP ready for their first payroll, and verified hours flow back each pay period.' },
+  { id: 'sage', logo: '/img/partners/sage.svg', badge: 'Construction accounting', d: 'Jobs, cost codes and certified payroll tie to the contractor’s own books.' },
+  { id: 'workday', word: 'workday', badge: 'HR for large employers', d: 'Hire records and onboarding hand-offs, without re-keying.' },
+  { id: 'aws', word: 'aws', badge: 'Hosting', d: 'Runs on AWS, US-hosted and secure.' },
 ];
 ---
 <section class={`section ${soft ? 'soft' : ''}`} id="partners">
@@ -29,7 +30,7 @@ const tech = [
       </div>
     </div>
 
-    <h3 class="pt-tech-h">Trusted by the technology brands you already own.</h3>
+    <h3 class="pt-tech-h">Works with the systems you already run.</h3>
     <div class="pt-grid">
       {tech.map((p) => (
         <div class="pt-card">
