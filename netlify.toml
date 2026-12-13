@@ -5,10 +5,16 @@
 [build.environment]
   NODE_VERSION = "22"
 
-# Redirect www to the apex domain
+# Dec 12 (Dan): WorkCrews is the brand; crewteams.ai and www now go to workcrews.io.
+[[redirects]]
+  from = "https://crewteams.ai/*"
+  to = "https://workcrews.io/:splat"
+  status = 301
+  force = true
+
 [[redirects]]
   from = "https://www.crewteams.ai/*"
-  to = "https://crewteams.ai/:splat"
+  to = "https://workcrews.io/:splat"
   status = 301
   force = true
 
