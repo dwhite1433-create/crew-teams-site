@@ -8,6 +8,8 @@ import Device from '../components/Device.astro';
 import { site } from '../data/site.js';
 import Sources from '../components/Sources.astro';
 import Partners from '../components/Partners.astro';
+import ClockInWays from '../components/ClockInWays.astro';
+import IndustryStrip from '../components/IndustryStrip.astro';
 import ProblemStats from '../components/ProblemStats.astro';
 import { sources } from '../data/sources.js';
 const S = sources(['apa', 'pwc_ai', 'nahb']);
@@ -68,6 +70,8 @@ const faqs = [
     </div>
   </section>
 
+  <ClockInWays />
+
   <section class="section dark" id="offline">
     <div class="wrap">
       <span class="eyebrow">Built for real jobsites</span>
@@ -80,6 +84,8 @@ const faqs = [
       </div>
     </div>
   </section>
+
+  <IndustryStrip />
 
   <Screens />
 

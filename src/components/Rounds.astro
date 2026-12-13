@@ -1,0 +1,31 @@
+---
+// Verify: rounds and checkpoints, one beacon check-in per setting.
+import ProofPhoto from './ProofPhoto.astro';
+const rounds = [
+  { img: '/img/photos/round-warehouse.jpg', alt: 'A security officer in a warehouse at night tapping his phone on a beacon on a column', where: 'Warehouse, overnight', card: 'Checkpoint 4 of 12 · 2:14 AM', sub: 'Beacon confirmed' },
+  { img: '/img/photos/round-plant.jpg', alt: 'A security officer in a hard hat checking in at a beacon inside a food plant', where: 'Food and manufacturing plant', card: 'Line 3 · checkpoint 7 of 15', sub: '1:40 AM · beacon confirmed' },
+  { img: '/img/photos/round-solar.jpg', alt: 'A security officer at a solar and battery site checking in at a beacon on a fence post', where: 'Solar and battery storage', card: 'Perimeter round · Gate B', sub: '11:52 PM · beacon confirmed' },
+  { img: '/img/photos/round-office.jpg', alt: 'A security officer on an office floor at night checking in at a beacon', where: 'Office tower, after hours', card: 'Floor 40 · checkpoint 3 of 9', sub: '10:15 PM · beacon confirmed' },
+];
+---
+<section class="section soft" id="rounds">
+  <div class="wrap">
+    <span class="eyebrow">Rounds and checkpoints</span>
+    <h2>Prove every round, not just the shift.</h2>
+    <p class="lede">Security officers, maintenance techs and plant operators tap their phone on a beacon at each checkpoint. Missed checkpoints show up for the supervisor, and clients get a record of every round. It works with no signal, and location is kept only while the worker is clocked in.</p>
+    <div class="rnd">
+      {rounds.map(r => (
+        <div>
+          <ProofPhoto src={r.img} alt={r.alt} card={r.card} sub={r.sub} />
+          <p>{r.where}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+<style>
+  .rnd { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 26px; }
+  @media (max-width: 1000px) { .rnd { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 560px) { .rnd { grid-template-columns: 1fr; } }
+  .rnd p { margin: 10px 0 0; font-weight: 600; color: var(--navy); }
+</style>
