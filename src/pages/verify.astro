@@ -19,7 +19,7 @@ const steps = [
   { t: 'Verified punch recorded', d: 'Who, where, when, trade and apprentice status are stored together. Payroll gets clean hours.' },
 ];
 const features = [
-  { t: 'Facial geometry matching', d: 'Matches each worker’s face to their enrolled profile at every clock-in and clock-out.' },
+  { t: 'Facial geometry matching', d: 'Matches each worker’s face to their enrolled profile at clock-in and clock-out. If a worker opts out or the check can’t run, the foreman confirms the punch instead, so no hour goes unverified.' },
   { t: 'Liveness detection', d: 'Tells a live person from a photo or video, so nobody can punch in for someone else.' },
   { t: 'Jobsite geofencing', d: 'Each site gets a boundary. A punch only counts when it’s made inside it, unless a supervisor approves an exception, which is logged with the reason.' },
   { t: 'Works offline', d: 'No signal on a remote site? The live-person check, geofence and credentials are checked on the phone, and the punch is saved with its time and location. The identity match is confirmed and everything syncs, in the order it happened, when the connection returns.' },
@@ -46,8 +46,8 @@ const faqs = [
   { q: 'How does verified time get to payroll?', a: 'Verified hours flow to your payroll system through integrations, so nobody re-keys timesheets.' },
 ];
 ---
-<Layout section={true} active="verify" title="Verify™ Biometric Time & Attendance | WorkCrews">
-  <PageHero eyebrow="Verify™ · Biometric Time & Attendance" title="Pay for the hours actually worked. On the actual jobsite." lede="Replace paper timesheets and spreadsheets with a verified punch. Every punch is confirmed with a face match, a liveness check and the jobsite location, even on sites with patchy signal. Bad punches stop reaching payroll, and every hour can be proven." img="/img/hero-biometrics.jpg" primary={{ label: 'Get started', href: '/get-started/' }} />
+<Layout section={true} active="verify" title="Verify Biometric Time & Attendance | WorkCrews">
+  <PageHero eyebrow="Verify · Biometric Time & Attendance" title="Pay for the hours actually worked. On the actual jobsite." lede="Replace paper timesheets and spreadsheets with a verified punch. Every punch is verified: a face match with a liveness check and the jobsite location, or confirmed by the foreman when a face check isn’t possible, even on sites with patchy signal. Bad punches stop reaching payroll, and every hour can be proven." img="/img/hero-biometrics.jpg" primary={{ label: 'Get started', href: '/get-started/' }} />
   <section class="section soft"><div class="wrap"><span class="eyebrow">The problem</span><h2>Every bad punch goes straight into payroll, and into every invoice.</h2><div class="pains">{pains.map(p => <div class="pain"><h3>{p.t}</h3><p>{p.d}</p>{p.s && <Stat big={p.s.big} text={p.s.text} n={S.n(p.s.src)} />}</div>)}</div></div></section>
   <section class="section"><div class="wrap"><span class="eyebrow">How WorkCrews solves it · How a verified punch works</span><h2>Four checks. A few seconds. No more paper timesheets or spreadsheets.</h2><div class="numbered">{steps.map(s => <div><h3>{s.t}</h3><p>{s.d}</p></div>)}</div></div></section>
   <section class="section soft"><div class="wrap"><span class="eyebrow">Three ways to clock in</span><h2>Runs on a phone or tablet. Pick the mode that fits the site.</h2><p class="lede">Every mode uses the same face match, liveness check and geofence. A site can run more than one mode at once.</p><div class="feat">{modes.map(f => <div><h3>{f.t}</h3><p>{f.d}</p></div>)}</div></div></section>

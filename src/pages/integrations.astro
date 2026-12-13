@@ -11,12 +11,14 @@ const pains = [
 const systems = [
   { name: 'HR / HRIS', dir: 'In', lead: 'Your HR system stays the source of truth for who works for you.', flows: ['New hires, terminations and job changes', 'Worker details, roles and sites', 'Schedules, where your HR system holds them'] },
   { name: 'Payroll', dir: 'Out', lead: 'Payroll gets verified hours only. Nobody re-keys a timesheet.', flows: ['Verified hours by worker, site, job and wage class', 'Overtime and break premiums under your rules', 'Exceptions flagged before the pay run'] },
-  { name: 'ERP, project & certified payroll', dir: 'Both', lead: 'Labor data where finance and operations already look.', flows: ['Job, site and cost codes in', 'Labor hours and cost by job out', 'Hours and wages by trade for certified payroll'] },
+  { name: 'ERP, Procore & certified payroll', dir: 'Both', lead: 'Labor data where finance and operations already look, including Procore.', flows: ['Job, site and cost codes in', 'Labor hours and cost by job out', 'Hours and wages by trade for certified payroll'] },
 ];
 const named = [
   { name: 'Paylocity', status: 'Designed', d: 'Verified hours sent as Paylocity’s punch-file import.' },
-  { name: 'ADP Workforce Now', status: 'Planned', d: 'Through the ADP Marketplace: workers in, verified hours out.' },
+  { name: 'ADP Workforce Now', status: 'Planned', d: 'Workers in, verified hours out.' },
   { name: 'Sage 100 / 300 CRE', status: 'Planned', d: 'Job and cost codes in, labor hours and cost by job out, for contractors on Sage.' },
+  { name: 'Procore', status: 'Planned', d: 'Daily manpower and verified hours by crew and cost code into the project, so foremen don’t enter time twice.' },
+  { name: 'Viewpoint Vista, Foundation, CMiC', status: 'Planned', d: 'Job and cost codes in; labor hours, cost and certified payroll data by job out.' },
   { name: 'Any payroll', status: 'Available', d: 'A clean export of verified hours by worker, job and wage class, in the layout your payroll imports.' },
 ];
 const steps = [

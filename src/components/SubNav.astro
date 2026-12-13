@@ -2,21 +2,26 @@
 const { active = '' } = Astro.props;
 const items = [
   { k: 'platform', label: 'Platform', href: '/platform/', children: [
+    { g: 'Hire' },
     { k: 'hire', label: 'Hire & Onboard', href: '/hire-onboard/' },
-    { k: 'verify', label: 'Verify™ · Time & Attendance', href: '/verify/' },
-    { k: 'comply', label: 'Compliance Shield™', href: '/compliance-shield/' },
+    { g: 'Time' },
+    { k: 'verify', label: 'Verify · Time & attendance', href: '/verify/' },
     { k: 'schedule', label: 'Schedule & Fill', href: '/schedule/' },
+    { g: 'Compliance & pay' },
+    { k: 'comply', label: 'Compliance Shield', href: '/compliance-shield/' },
     { k: 'pay', label: 'Pay', href: '/pay/' },
-    { k: 'mobilize', label: 'Mobilize™ · The Crew App', href: '/mobilize/' },
-    { k: 'cari', label: 'CARI™ · Agentic AI', href: '/cari/' },
+    { g: 'How it works' },
+    { k: 'mobilize', label: 'Mobilize · The crew app', href: '/mobilize/' },
+    { k: 'cari', label: 'CARI · AI assistant', href: '/cari/' },
     { k: 'studio', label: 'Workflow Studio', href: '/workflow-studio/' },
     { k: 'integrations', label: 'Integrations', href: '/integrations/' },
+    { k: 'privacy', label: 'Privacy & security', href: '/privacy-security/' },
   ] },
   { k: 'industries', label: 'Industries', href: '/industries/' },
   { k: 'start', label: 'Get Started', href: '/get-started/' },
   { k: 'demo', label: 'Request a demo', href: '/see-it-live/' },
 ];
-const platformKeys = ['platform','hire','verify','comply','schedule','pay','mobilize','cari','studio','integrations'];
+const platformKeys = ['platform','hire','verify','comply','schedule','pay','mobilize','cari','studio','integrations','privacy'];
 ---
 <div class="a-subnav">
   <div class="a-wrap a-subnav-inner">
@@ -28,7 +33,7 @@ const platformKeys = ['platform','hire','verify','comply','schedule','pay','mobi
           <a href={i.href} class={platformKeys.includes(active) ? 'is-active' : ''} aria-haspopup="true">{i.label} <span aria-hidden="true">▾</span></a>
           <div class="a-drop a-sub-drop">
             <a href={i.href}>Platform overview</a>
-            {i.children.map(c => <a href={c.href} class={active === c.k ? 'is-active' : ''}>{c.label}</a>)}
+            {i.children.map(c => c.g ? <span class="a-drop-g">{c.g}</span> : <a href={c.href} class={active === c.k ? 'is-active' : ''}>{c.label}</a>)}
           </div>
         </div>
       ) : (
@@ -41,12 +46,15 @@ const platformKeys = ['platform','hire','verify','comply','schedule','pay','mobi
       {items.map(i => (
         <>
           <a href={i.href} class={(active === i.k || (i.children && active === 'platform')) ? 'is-active' : ''}>{i.children ? 'Platform overview' : i.label}</a>
-          {i.children && i.children.map(c => <a href={c.href} class={'child' + (active === c.k ? ' is-active' : '')}>{c.label}</a>)}
+          {i.children && i.children.filter(c => !c.g).map(c => <a href={c.href} class={'child' + (active === c.k ? ' is-active' : '')}>{c.label}</a>)}
         </>
       ))}
     </div>
   </nav>
 </div>
+<style>
+  .a-drop-g { display: block; padding: 10px 16px 2px; font-size: .7rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--muted, #6b7a8c); }
+</style>
 <script>
   const sb = document.querySelector('.a-sub-burger');
   const sm = document.getElementById('a-sub-mobile');

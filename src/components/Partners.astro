@@ -12,6 +12,7 @@ const tech = [
   { id: 'sage', logo: '/img/partners/sage.svg', badge: 'Construction accounting', d: 'Jobs, cost codes and certified payroll tie to the contractor’s own books.' },
   { id: 'workday', word: 'workday', badge: 'HR for large employers', d: 'Hire records and onboarding hand-offs, without re-keying.' },
   { id: 'aws', word: 'aws', badge: 'Hosting', d: 'Runs on AWS, US-hosted and secure.' },
+  { id: 'procore', word: 'procore', badge: 'Project management', d: 'Daily manpower and verified hours by crew and cost code, into the project.' },
 ];
 ---
 <section class={`section ${soft ? 'soft' : ''}`} id="partners">
@@ -31,6 +32,7 @@ const tech = [
     </div>
 
     <h3 class="pt-tech-h">Works with the systems you already run.</h3>
+    <p class="pt-more">Also: Viewpoint Vista, Sage 300 CRE, Foundation, CMiC, QuickBooks, Paylocity and Paychex, by connector or file.</p>
     <div class="pt-grid">
       {tech.map((p) => (
         <div class="pt-card">
@@ -62,4 +64,6 @@ const tech = [
   .pt-card em { font-style: normal; font-weight: 800; font-size: .85rem; color: var(--navy); border-top: 1px solid var(--line); padding-top: 10px; }
   @media (max-width: 900px) { .pt-grid { grid-template-columns: 1fr 1fr; } .pt-svc { grid-template-columns: 1fr; } .pt-svc-logo { border-right: 0; padding: 0; justify-content: flex-start; } }
   @media (max-width: 560px) { .pt-grid { grid-template-columns: 1fr; } .pt-svc { padding: 24px; } }
+  .pt-more { color: var(--muted); font-size: .92rem; margin: -6px 0 16px; }
+  .pt-procore { color: #F47E42; font-weight: 800; letter-spacing: -.02em; }
 </style>
