@@ -53,7 +53,7 @@ import ProblemStats from '../components/ProblemStats.astro';
     <div slot="aside"><Shot src="/img/product/wc-onboarding-board.webp" alt="WorkCrews onboarding board: every candidate by stage, with deadline warnings and time in stage" caption="The live onboarding board, from the WorkCrews console. Demo data." /></div>
   </PageHero>
 
-  <section class="section soft"><div class="wrap"><span class="eyebrow">The problem</span><h2>Every new hire is a scramble.</h2><div class="pains ho-pains4">{pains.map(p => <div class="pain"><h3>{p.t}</h3><p>{p.d}</p></div>)}<ProblemStats items={[{ big: '85%', text: 'of construction’s hiring need now comes from data centers alone, so every other employer is competing for what’s left.', src: 'bisnow_dc' }, { big: '6 months', text: 'just to get a qualified crew on site, in some regions.', src: 'pwc_ai' }, { big: '58%', text: 'of construction firms say data center projects are increasing competition for workers.', src: 'agc_dc' }]} /></div></div></section>
+  <section class="section soft"><div class="wrap"><span class="eyebrow">The problem</span><h2>Every new hire is a scramble.</h2><div class="pains ho-pains4">{pains.map(p => <div class="pain"><h3>{p.t}</h3><p>{p.d}</p></div>)}</div><ProblemStats items={[{ big: '85%', text: 'of construction’s hiring need now comes from data centers alone, so every other employer is competing for what’s left.', src: 'bisnow_dc' }, { big: '6 months', text: 'just to get a qualified crew on site, in some regions.', src: 'pwc_ai' }, { big: '58%', text: 'of construction firms say data center projects are increasing competition for workers.', src: 'agc_dc' }]} /></div></section>
 
   <section class="section" id="openings"><div class="wrap ho-split">
     <div>
