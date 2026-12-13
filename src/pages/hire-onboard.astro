@@ -53,13 +53,13 @@ import ProblemStats from '../components/ProblemStats.astro';
     <div slot="aside"><Shot src="/img/product/wc-onboarding-board.webp" alt="WorkCrews onboarding board: every candidate by stage, with deadline warnings and time in stage" caption="The live onboarding board, from the WorkCrews console. Demo data." /></div>
   </PageHero>
 
-  <section class="section soft"><div class="wrap"><span class="eyebrow">The problem</span><h2>Every new hire is a scramble.</h2><div class="pains ho-pains4">{pains.map(p => <div class="pain"><h3>{p.t}</h3><p>{p.d}</p></div>)}</div><ProblemStats items={[{ big: '85%', text: 'of construction’s hiring need now comes from data centers alone, so every other employer is competing for what’s left.', src: 'bisnow_dc' }, { big: '6 months', text: 'just to get a qualified crew on site, in some regions.', src: 'pwc_ai' }, { big: '58%', text: 'of construction firms say data center projects are increasing competition for workers.', src: 'agc_dc' }]} /></div></section>
+  <section class="section soft"><div class="wrap"><span class="eyebrow">The problem</span><h2>Every new hire is a scramble.</h2><div class="pains ho-pains4">{pains.map(p => <div class="pain"><h3>{p.t}</h3><p>{p.d}</p></div>)}</div><ProblemStats items={[{ big: '456,000', text: 'net new construction workers the industry must attract in 2027.', src: 'abc' }, { big: '6 months', text: 'just to get a qualified crew on site, in some regions.', src: 'pwc_ai' }, { big: '58%', text: 'of construction firms say data center projects are increasing competition for workers.', src: 'agc_dc' }]} /></div></section>
 
   <section class="section" id="openings"><div class="wrap ho-split">
     <div>
       <span class="eyebrow">How WorkCrews solves it · Openings</span>
       <h2>Every opening, every site, priced to win.</h2>
-      <p class="lede">Open a requisition by site, trade and shift, with the pay range and the credentials it needs. Calibrate™ shows what the job pays in your market, so the offer is one people say yes to, and fair to the crew already there.</p>
+      <p class="lede">Open a requisition by site, trade and shift, with the pay range and the credentials it needs. Calibrate shows what the job pays in your market, so the offer is one people say yes to, and fair to the crew already there.</p>
       <ul class="ho-list">
         <li>Openings by site, trade, shift and start date, with pay ranges</li>
         <li>Credentials each opening requires, checked before anyone is cleared</li>
@@ -84,7 +84,7 @@ import ProblemStats from '../components/ProblemStats.astro';
           <div class="ho-job"><b>Electrician apprentice</b><span>Site 14 · Day shift · Starts Mon</span><em>$24–30/hr</em><a>Apply</a></div>
           <div class="ho-job"><b>Journeyman electrician</b><span>Site 14 · 4×10s · Starts Dec 21</span><em>$33–38/hr</em><a>Apply</a></div>
           <div class="ho-job"><b>Laborer</b><span>Pier 4 · Night shift · Starts now</span><em>$22–28/hr</em><a>Apply</a></div>
-          <p class="ho-ph-foot">Powered by WorkCrews™</p>
+          <p class="ho-ph-foot">Powered by WorkCrews</p>
         </div>
       </figure>
     </div>
@@ -118,7 +118,7 @@ import ProblemStats from '../components/ProblemStats.astro';
 
   <section class="section soft" id="onboarding"><div class="wrap">
     <span class="eyebrow">How WorkCrews solves it · Onboarding</span>
-    <h2>From offer to cleared to work, without chasing paper.</h2>
+    <h2>From offer to ready for site, without chasing paper.</h2>
     <div class="feat">{how.map(f => <div><h3>{f.t}</h3><p>{f.d}</p></div>)}</div>
     <div class="ho-shot"><Shot src="/img/product/wc-workflow-editor.webp" alt="Workflow Studio editing a construction hiring workflow: four stages of steps, with a step’s deadline, statuses and rule open on the right" caption="Workflow Studio: each step’s owner, deadline, statuses and rule are settings. Demo data." /></div>
   </div></section>
@@ -135,7 +135,7 @@ import ProblemStats from '../components/ProblemStats.astro';
   </div></section>
 
   <section class="section dark"><div class="wrap"><span class="eyebrow">Fair hiring by design</span><h2>Automate the paperwork and the chasing. Never the judgment about people.</h2>
-    <div class="ho-fair"><div><b>Insight for your decisions</b><span>CARI™ gives you the information you need to rank or score candidates or workers.</span></div><div><b>A person decides</b><span>Every “not hired” is a person’s decision, with the reason recorded.</span></div><div><b>Only what’s needed</b><span>Nothing about protected characteristics is asked before an offer.</span></div><div><b>Consent first</b><span>No text before consent, STOP works everywhere, and face checks only after the worker agrees.</span></div></div>
+    <div class="ho-fair"><div><b>Insight for your decisions</b><span>CARI gives you the information you need to rank or score candidates or workers.</span></div><div><b>A person decides</b><span>Every “not hired” is a person’s decision, with the reason recorded.</span></div><div><b>Only what’s needed</b><span>Nothing about protected characteristics is asked before an offer.</span></div><div><b>Consent first</b><span>No text before consent, STOP works everywhere, and face checks only after the worker agrees.</span></div></div>
   </div></section>
   <Faq items={faqs} title="What operators ask about hiring and onboarding." />
 </Layout>

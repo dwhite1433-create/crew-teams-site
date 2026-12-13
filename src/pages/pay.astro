@@ -9,14 +9,14 @@ const pains = [
   { t: 'Workers chasing their pay', d: 'Questions about hours and paystubs land on the superintendent’s phone.' },
 ];
 const steps = [
-  { t: 'Verified hours', d: 'Every hour comes from a face-checked, geofenced punch, by worker, crew, job and site.' },
+  { t: 'Verified hours', d: 'Every hour comes from a verified, geofenced punch (a face match, or confirmed by the foreman), by worker, crew, job and site.' },
   { t: 'Checked against the rules', d: 'Rates, differentials, overtime, breaks and prevailing wage are checked on every shift, not at period end.' },
   { t: 'Exceptions fixed before close', d: 'Missing punches and rate problems go to the right supervisor to approve or correct, with a reason on file.' },
   { t: 'Clean file to payroll', d: 'Approved hours go to your payroll system in its own format. Payroll keeps running payroll.' },
 ];
 const feats = [
   { t: 'Works with your payroll', d: 'Exports for ADP, Paylocity and other processors, plus job cost for Sage and your ERP.', href: '/integrations/' },
-  { t: 'Pay and hours on the phone', d: 'Workers see their verified hours, paystubs and pay questions answered by CARI™, in their language.', href: '/mobilize/' },
+  { t: 'Pay and hours on the phone', d: 'Workers see their verified hours, paystubs and pay questions answered by CARI, in their language.', href: '/mobilize/' },
   { t: 'Labor cost by job', d: 'Hours and cost by job, site and subcontractor as the work happens, not after the month closes.', href: '/integrations/' },
 ];
 const faqs = [
@@ -30,7 +30,7 @@ const faqs = [
     <div slot="aside">
       <div class="screen">
         <div class="screen-top"><div class="t">Payroll close</div><div class="s">Week ending Friday · 142 workers · 6 sites</div></div>
-        <div class="srow"><div><b>Verified hours</b><small>5,612 h · every punch face-checked on site</small></div><span class="pill ok">Ready</span></div>
+        <div class="srow"><div><b>Verified hours</b><small>5,612 h · every punch verified on site</small></div><span class="pill ok">Ready</span></div>
         <div class="srow"><div><b>Dana R. · Electrician</b><small>Required $38.40 · paid $34.00 · corrected</small></div><span class="pill ok">Fixed</span></div>
         <div class="srow"><div><b>Missing punch · L. Vu</b><small>Clock-out missing Tuesday · supervisor to approve</small></div><span class="pill warn">Open</span></div>
         <div class="srow"><div><b>Payroll export</b><small>File for ADP · generated when the last exception clears</small></div><span class="pill info">Waiting</span></div>

@@ -1,13 +1,13 @@
 ---
-// Illustrative board: Luis is dragged to Cleared to work, the move is refused and snaps back, then the reason
+// Illustrative board: Luis is dragged to Ready for site, the move is refused and snaps back, then the reason
 // and the fix appear. Loops; still frame (dialog shown) for reduced motion. Demo data.
 const cols = [
   { s: 'Credentials', n: 3, cards: [{ n: 'Luis R.', t: 'OSHA-10 expired', bad: true, drag: true }, { n: 'K. Patel', t: 'Trade set' }] },
   { s: 'Safety and site', n: 2, cards: [{ n: 'T. Brooks', t: 'Briefing signed' }] },
-  { s: 'Cleared to work', n: 1, target: true, cards: [{ n: 'L. Vu', t: 'Starts Mon' }] },
+  { s: 'Ready for site', n: 1, target: true, cards: [{ n: 'L. Vu', t: 'Starts Mon' }] },
 ];
 ---
-<figure class="sb" aria-label="Illustrative onboarding board: a manager drags Luis R. to Cleared to work, the move is refused because his OSHA-10 expired, and the board offers to text him for a new card photo. Demo data.">
+<figure class="sb" aria-label="Illustrative onboarding board: a manager drags Luis R. to Ready for site, the move is refused because his OSHA-10 expired, and the board offers to text him for a new card photo. Demo data.">
   <div class="sb-top"><span class="sb-brand">Onboarding · Field Laborer</span><span class="sb-scope">Keystone Builders · v2</span></div>
   <div class="sb-board">
     {cols.map(c => (
@@ -24,7 +24,7 @@ const cols = [
   <div class="sb-msg">
   <div class="sb-hint" aria-hidden="true"><b>Drag someone to the next stage.</b><span>The board checks every required step and rule before the move counts.</span></div>
   <div class="sb-dialog" role="presentation">
-    <b>Luis R. can’t move to Cleared to work yet</b>
+    <b>Luis R. can’t move to Ready for site yet</b>
     <p>OSHA-10 expired Oct 30. A new card photo is needed first.</p>
     <div class="sb-acts"><span class="sb-b1">Text Luis for a new photo</span><span class="sb-b2">Override with a reason</span></div>
     <span class="sb-log">Overrides need a manager role and are logged with who, when and why.</span>
@@ -62,7 +62,7 @@ const cols = [
   .sb-log { color: var(--muted); font-size: .72rem; }
   .sb figcaption { font-size: .72rem; color: var(--muted); padding: 6px 14px 8px; border-top: 1px solid var(--line); }
 
-  /* 8 s loop: the cursor arrives and grabs Luis, carries him to Cleared to work, the column refuses,
+  /* 8 s loop: the cursor arrives and grabs Luis, carries him to Ready for site, the column refuses,
      he snaps back, and the reason and fix appear. Reduced motion: the still end state (dialog shown). */
   @media (prefers-reduced-motion: no-preference) {
     .sb-drop { animation: sb-drop 8s infinite; }

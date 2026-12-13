@@ -1,0 +1,33 @@
+---
+// Privacy & security (Dec 13, Eng lead draft for Dan): states the product's own rules in plain words.
+// No legal promises: retention and consent wording come from counsel; this page describes how the product behaves.
+import Layout from '../layouts/Site.astro';
+import PageHero from '../components/PageHero.astro';
+const rules = [
+  { t: 'Consent before any face is enrolled', d: 'Workers agree before their face is used, and can withdraw from the app at any time. Withdrawing never stops anyone working: the foreman confirms their clock-ins instead.' },
+  { t: 'Face data used for one thing only', d: 'A face match confirms who clocked in. It isn’t shown to supervisors, used for anything else, or shared for marketing or training.' },
+  { t: 'Location only while clocked in', d: 'The app checks location at clock-in and while a worker is on the clock, never off shift.' },
+  { t: 'Hiring-credit answers stay private', d: 'Answers to tax-credit screening questions go to the people who file the credit, never to supervisors or hiring managers.' },
+  { t: 'Who sees what, by role and site', d: 'Each person sees only the sites, crews and records their role allows. A client sees its own people, never another client’s.' },
+  { t: 'Every action recorded', d: 'Who changed what, when and why, for every approval, override and edit, ready for an audit or a dispute.' },
+];
+const law = [
+  { t: 'Built for the strictest states', d: 'Designed for Illinois’s biometric privacy law, Texas’s biometric law and Washington’s rules, with retention set to each state’s requirements and your contract.' },
+  { t: 'US-hosted on AWS', d: 'Data is stored and processed in the United States on Amazon Web Services.' },
+  { t: 'A person makes every decision', d: 'AI suggests and follows up; hiring, pay and discipline decisions are always made by a person.' },
+];
+---
+<Layout section={true} active="privacy" title="Privacy & security | WorkCrews">
+  <PageHero eyebrow="Privacy & security" title="Your crews’ trust, kept." lede="WorkCrews verifies who worked and when, so your records hold up. It does that with the least personal data it can, and only with consent." />
+  <section class="section"><div class="wrap"><span class="eyebrow">How the product behaves</span><h2>Six rules built into WorkCrews.</h2><div class="pv-grid">{rules.map(r => <div class="pv"><h3>{r.t}</h3><p>{r.d}</p></div>)}</div></div></section>
+  <section class="section soft"><div class="wrap"><span class="eyebrow">Law and hosting</span><h2>Ready for your legal and union reviews.</h2><div class="pv-grid">{law.map(r => <div class="pv"><h3>{r.t}</h3><p>{r.d}</p></div>)}</div><p class="pv-note">Consent wording and retention periods are confirmed with each customer’s counsel before go-live. Ask us for the security and data summary.</p></div></section>
+</Layout>
+<style>
+  .pv-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 24px; }
+  @media (max-width: 900px) { .pv-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 560px) { .pv-grid { grid-template-columns: 1fr; } }
+  .pv { background: #fff; border: 1px solid var(--line); border-top: 4px solid var(--lime); border-radius: 10px; padding: 18px; }
+  .pv h3 { margin: 0 0 6px; font-size: 1.05rem; }
+  .pv p { margin: 0; color: var(--muted); font-size: .95rem; }
+  .pv-note { margin-top: 18px; color: var(--muted); font-size: .9rem; }
+</style>

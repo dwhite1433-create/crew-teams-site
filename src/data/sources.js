@@ -19,7 +19,7 @@ export const SOURCES = {
   bisnow_dc: { t: 'Bisnow, “Data Centers, Immigration Action Add To Construction Labor Shortage,” citing ABC (Jan 15, 2026)', u: 'https://www.bisnow.com/national/news/top-talent/without-100s-of-thousands-of-new-workers-construction-industry-faces-workforce-shortage-cliff-132728' },
   pwc_ai: { t: 'PwC, “The real risk to the AI economy: The engineering and construction labor crisis” (Jun 2026)', u: 'https://www.pwc.com/us/en/industries/industrial-products/library/ai-engineering-construction-labor-shortage.html' },
   agc_dc: { t: 'AGC and NCCER 2026 workforce survey, via Scripps News, “AI data center boom fueling a construction worker crunch” (Sep 2026)', u: 'https://www.abc15.com/politics/economy/ai-data-center-boom-fueling-a-construction-worker-crunch' },
-  deloitte: { t: 'Deloitte, “Closing the technology gap for frontline workers” (Aug 2023)', u: 'https://www.deloitte.com/us/en/services/consulting/blogs/human-capital/frontline-worker-technologies-for-productivity.html' },
+  deloitte: { t: 'Deloitte, “Closing the technology gap for field workers” (Aug 2023)', u: 'https://www.deloitte.com/us/en/services/consulting/blogs/human-capital/field-worker-technologies-for-productivity.html' },
 };
 // Number sources in the order a page uses them.
 export function sources(ids) {

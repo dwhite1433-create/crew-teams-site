@@ -1,0 +1,28 @@
+---
+// Device frames for real WorkCrews screens (Dan, Dec 13: "use phone and laptop screenshots throughout").
+// kind="phone" for the worker app (370×824 screens), kind="laptop" for console screenshots.
+interface Props { kind?: 'phone' | 'laptop'; src: string; alt: string; caption?: string; href?: string; w?: number; h?: number }
+const { kind = 'laptop', src, alt, caption, href, w, h } = Astro.props;
+const link = href ?? (kind === 'laptop' ? src : undefined);
+---
+<figure class={`dv dv-${kind}`}>
+  <div class="dv-body">
+    <div class="dv-screen">
+      {link ? <a href={link} target="_blank" rel="noopener"><img src={src} alt={alt} loading="lazy" width={w} height={h} /></a>
+            : <img src={src} alt={alt} loading="lazy" width={w} height={h} />}
+    </div>
+  </div>
+  {kind === 'laptop' && <div class="dv-base" aria-hidden="true"></div>}
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>
+<style>
+  .dv { margin: 0; }
+  .dv img { display: block; width: 100%; height: auto; }
+  .dv-phone { max-width: 280px; margin-inline: auto; }
+  .dv-phone .dv-body { background: #0b1520; border-radius: 38px; padding: 10px; box-shadow: 0 24px 50px rgba(17,35,55,.28), inset 0 0 0 2px #2a3a4c; }
+  .dv-phone .dv-screen { border-radius: 30px; overflow: hidden; background: #fff; }
+  .dv-laptop .dv-body { background: #0b1520; border-radius: 14px 14px 0 0; padding: 12px 12px 14px; box-shadow: 0 24px 50px rgba(17,35,55,.22); }
+  .dv-laptop .dv-screen { border-radius: 4px; overflow: hidden; background: #fff; }
+  .dv-laptop .dv-base { height: 14px; margin: 0 -4%; background: linear-gradient(#cfd6de, #9aa6b3); border-radius: 0 0 14px 14px; }
+  .dv figcaption { font-size: .85rem; color: var(--muted); margin-top: 12px; text-align: center; }
+</style>

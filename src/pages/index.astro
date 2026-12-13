@@ -1,182 +1,93 @@
 ---
+// Home (Dec 13 rework, Eng lead draft for Dan): one promise, the AI build-out as the "why now",
+// four steps with real screens, one example, run it yourself or with alliant, demo. Under 900 words.
 import Layout from '../layouts/Site.astro';
 import PageHero from '../components/PageHero.astro';
 import Screens from '../components/Screens.astro';
-import OfficeList from '../components/OfficeList.astro';
+import Device from '../components/Device.astro';
 import { site } from '../data/site.js';
-import Stat from '../components/Stat.astro';
 import Sources from '../components/Sources.astro';
 import Partners from '../components/Partners.astro';
+import ClockInWays from '../components/ClockInWays.astro';
+import IndustryStrip from '../components/IndustryStrip.astro';
 import ProblemStats from '../components/ProblemStats.astro';
 import { sources } from '../data/sources.js';
-const S = sources(['apa', 'osha_pen', 'pwc_ai', 'nahb', 'deloitte']);
+const S = sources(['apa', 'pwc_ai', 'nahb']);
 
-const challenges = [
-  { t: 'Paying for hours no one can verify', d: 'Paper timesheets, buddy punching and end-of-week estimates inflate payroll.', s: { big: 'Up to 5%', text: 'of gross payroll is lost to time theft, by industry estimate.', src: 'apa' } },
-  { t: 'Supervisors buried in admin', d: 'Chasing timesheets, re-keying hours and fixing pay errors instead of running crews.' },
-  { t: 'Compliance that slips between sites', d: 'Expired certifications, missed meal breaks and wrong pay rates surface later, as fines or back pay.', s: { big: '$16,550', text: 'maximum OSHA penalty per serious violation in 2026, and $165,514 if willful or repeated.', src: 'osha_pen' } },
-  { t: 'Hiring and onboarding that never stops', d: 'Crews turn over constantly. Every new hire means paperwork, credentials, safety training and a first-day scramble, usually chased by text and on paper.' },
-];
 const steps = [
-  { n: '1', t: 'Hire & onboard', d: 'Workflows move each new hire from offer to cleared to work: documents, credentials and training on their own phone.' },
-  { n: '2', t: 'Verify', d: 'Every clock-in confirmed by face and location, even with no signal.' },
-  { n: '3', t: 'Check', d: 'Credentials, breaks, wage rates and apprentice ratios checked on every shift.' },
-  { n: '4', t: 'Pay & prove', d: 'Payroll gets verified hours. Finance gets an audit-ready labor file.' },
-];
-const outcomes = [
-  { t: 'Lower labor costs', d: 'Pay for hours actually worked and see overtime coming before it happens.' },
-  { t: 'Less admin', d: 'No re-keyed timesheets. Exceptions surface before payroll closes.' },
-  { t: 'Faster to productive', d: 'New hires reach cleared to work sooner, with nothing lost in a truck or an inbox.' },
-  { t: 'Accurate time and pay', d: 'Face-verified punches, with breaks and wage rates checked automatically.' },
-  { t: 'Audit-ready compliance', d: 'Every credential, break and pay line recorded as the work happens.' },
-  { t: 'Crews that stay longer', d: 'A faster start, pay on time and recognition on the phone give good people fewer reasons to leave.' },
-];
-const caps = [
-  { pr: 'The crews you need never see your opening, and the ones who apply go cold.', t: 'Find, hire and onboard', d: 'Every opening posted where crews are, apply by QR, text or referral in under a minute, a talent pool that gets job alerts, and onboarding that starts by itself.', p: 'Hire & Onboard', href: '/hire-onboard/' },
-  { pr: 'You pay for hours nobody can prove, on sites you can’t see.', t: 'Know who’s really on site', d: 'Every clock-in confirmed by face, liveness and location, on a phone or tablet, even offline.', p: 'Verify™', href: '/verify/' },
-  { pr: 'An expired card or a missed break turns into a fine months later.', t: 'Stay compliant on every shift', d: 'Credentials, breaks, overtime, union and apprenticeship rules checked at the clock-in, not at audit.', p: 'Compliance Shield™', href: '/compliance-shield/' },
-  { pr: 'Nearly a third of construction workers are Hispanic, and instructions in English only get missed.', t: 'Reach every worker', d: 'Shifts, pay and credentials in each worker’s language, on their own phone.', p: 'Mobilize™', href: '/mobilize/' },
-  { pr: 'Supervisors find problems after payroll, when fixing them costs the most.', t: 'Catch problems early', d: 'CARI™ flags shortfalls and exceptions while there is still time to fix them, and does the routine follow-up.', p: 'CARI™', href: '/cari/' },
-  { pr: 'Every new tool means re-keying hours into payroll.', t: 'Keep your systems', d: 'Verified hours flow to payroll, workers from HR, cost codes from your ERP.', p: 'Integrations', href: '/integrations/' },
-  { pr: 'A call-out at 5 AM leaves a crew short and a supervisor on the phone.', t: 'Fill every shift', d: 'Open shifts offered to the right qualified people, in your order, with call-outs and time off handled by text.', p: 'Schedule & Fill', href: '/schedule/' },
-  { pr: 'When a project qualifies for credits, nobody kept the records that prove it.', t: 'Records your advisors can use', d: 'Optional: the hiring, wage and apprenticeship records your tax advisor needs, kept as the work happens.', p: 'Compliance Shield™', href: '/compliance-shield/' },
-];
-const why = [
-  { t: 'One platform, first day to payday', d: 'Hiring, onboarding, time, compliance and pay share one record, instead of five tools that don’t talk to each other.' },
-  { t: 'Built for the field', d: 'Works offline, in English and Spanish, on phones or shared tablets, with subcontractors included.' },
-  { t: 'Compliance at the moment of work', d: 'Rules are checked at clock-in, not discovered at audit.' },
-  { t: 'Proven before you scale', d: 'A 90-day pilot on two of your sites, with a measured baseline, before any rollout decision.' },
-];
-const trust = [
-  { t: 'Prove it in 90 days', d: 'Baseline, capture, decide, on two of your own sites.', href: '/get-started/' },
-  { t: 'Connected, tested, then live', d: 'Your HR, payroll and ERP mapped and tested with a real pay period before go-live.', href: '/integrations/' },
-  { t: 'Privacy and fairness by design', d: 'Consent before any face is enrolled, withdrawn from the phone in a tap. AI gives your people the insight; a person makes every decision.', href: '/verify/' },
+  { n: '1', t: 'Find', d: 'Post every opening where crews look. Workers apply by QR code, text or referral in under a minute, in English or Spanish.', img: '/img/product/wc-candidates.webp', kind: 'laptop', alt: 'WorkCrews candidates list with an electrician apprentice opening' },
+  { n: '2', t: 'Get them site-ready', d: 'Paperwork, certs and safety training on the worker’s own phone before day one, so day one is a working day.', img: '/img/product/wc-onboarding-board.webp', kind: 'laptop', alt: 'WorkCrews onboarding board with every new hire by stage' },
+  { n: '3', t: 'Know who’s on site', d: 'Every clock-in is verified: a face match on the phone or site clock, or confirmed by the foreman. No signal? It still clocks in, and syncs in order when the signal is back. Headcount by sub, live.', img: '/img/app/punch_home.webp', kind: 'phone', alt: 'The WorkCrews app home screen with today’s shift and a Clock in button' },
+  { n: '4', t: 'Pay right, and prove it', d: 'Breaks, overtime, prevailing wage and apprentice ratios checked every shift. Clean hours to payroll, certified payroll ready.', img: '/img/app/wallet.webp', kind: 'phone', alt: 'The WorkCrews app wallet with weekly pay and credentials' },
 ];
 const faqs = [
-  { q: 'How do we get started?', a: 'Start with one or two sites. We connect your payroll and HR systems, load your sites, crews and rules from ready-made templates, and your crews join by text. Then you scale on what you measured.' },
-  { q: 'Do we have to replace our payroll or HR system?', a: 'No. WorkCrews works alongside them: HR stays the source of truth for workers, and payroll receives verified hours.' },
-  { q: 'Does WorkCrews replace our applicant tracking system?', a: 'It can. WorkCrews runs hiring from apply to offer (apply by text, screening, offers and e-signature), or picks up from your current ATS at the offer if you prefer to keep it.' },
-  { q: 'What do workers need?', a: 'Their own phone, or a shared tablet on site. It works in English and Spanish, and offline.' },
+  { q: 'How is it priced?', a: 'Per worker per month. Start with a 90-day pilot on two of your sites, with a measured baseline, before any rollout decision.' },
+  { q: 'Do we have to replace payroll, HR or Procore?', a: 'No. WorkCrews works alongside them: verified hours go to payroll, hours and headcount to Procore, job costs to your accounting system.' },
+  { q: 'What do our crews need?', a: 'Their own phone, or a shared tablet or site clock, in English or Spanish.' },
+  { q: 'What happens when a site has no signal?', a: 'Crews clock in as normal. Each clock-in is saved on the device with its time, location and geofence result, then verified and synced in the order it happened when the signal returns. Nothing is lost, nothing is counted twice, and a blocked attempt is kept with its reason.' },
+  { q: 'How do you handle face data?', a: 'Only with the worker’s consent, only to confirm who clocked in, and a supervisor can confirm instead if a worker opts out. See Privacy & security.' },
 ];
 ---
-<Layout section={true} active="overview" cta={false} title="WorkCrews | Hire, onboard, verify and pay your frontline crews">
+<Layout section={true} active="overview" cta={false} title="WorkCrews | Win the race for crews">
   <PageHero
-    eyebrow="Frontline workforce platform"
-    title="Hire, onboard, verify and pay your field workforce. One platform."
-    lede="From first day to every payday: WorkCrews manages your hiring and onboarding by workflow, verifies every hour with a face check on site, applies your labor rules and sends clean hours to payroll, across every crew, site and subcontractor."
+    eyebrow="For contractors and their crews"
+    title="Win the race for crews. Then prove every hour."
+    lede="WorkCrews gets qualified workers hired, onboarded and on your site faster, in English and Spanish, then verifies every clock-in, so you pay right and stay compliant."
     img="/img/hero-biometrics.jpg"
     primary={{ label: 'Request a demo', href: '/see-it-live/' }}
     secondary={{ label: 'See how it works', href: '#how' }}
-    note="Works with your payroll and HR systems · Runs offline on remote sites · English and Spanish"
-  />
+    note="87% of contractors have open craft positions (AGC and NCCER, 2026) · Works with no signal · English and Spanish · Works with ADP, Sage, Workday and Procore"
+  >
+  </PageHero>
 
   <section class="section dark" id="ai-build-out">
     <div class="wrap">
-      <span class="eyebrow">The problem</span>
-      <h2>The AI build-out is pulling every skilled worker toward a data center site.</h2>
-      <p class="lede">Data centers, the power to run them and the plants that supply them need crews faster than the trades can train them. Every frontline employer now competes for the same electricians, welders, technicians and laborers. The winners are the employers who can find a worker, clear them to work and keep them, fastest.</p>
+      <span class="eyebrow">Why now</span>
+      <h2>The data center build-out is pulling crews from every jobsite.</h2>
+      <p class="lede">Data centers, the power to run them and the plants that supply them need electricians, ironworkers, welders and laborers faster than the trades can train them. Every contractor is now competing for the same people. The ones who find a worker, get them site-ready and keep them fastest win the work.</p>
       <ProblemStats dark items={[
         { big: '456,000', text: 'net new construction workers the industry must attract in 2027.', src: 'abc' },
-        { big: '85%', text: 'of construction’s hiring need now comes from data centers alone.', src: 'bisnow_dc' },
         { big: '1,500', text: 'skilled tradespeople to build a single 250,000 sq ft data center.', src: 'pwc_ai' },
         { big: '58%', text: 'of construction firms say data center projects are increasing competition for workers.', src: 'agc_dc' },
       ]} />
-      <div class="ai-solve">
-        <span class="eyebrow">How WorkCrews solves it</span>
-        <div class="ai-solve-grid">
-          <a href="/hire-onboard/"><b>Find them first</b><span>Apply by QR, text or referral in under a minute, and a talent pool that hears about your next opening before anyone else’s.</span></a>
-          <a href="/hire-onboard/#onboarding"><b>Clear them faster</b><span>Paperwork, credentials and training on the worker’s own phone, so day one is a working day.</span></a>
-          <a href="/pay/"><b>Keep them longer</b><span>Verified hours paid right and on time, in their language, with recognition on the phone.</span></a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section soft" id="challenges">
-    <div class="wrap">
-      <span class="eyebrow">The problem, on every site</span>
-      <h2>Field labor is your biggest cost, and the hardest to see.</h2>
-      <div class="fw-grid fw-2x2">
-        {challenges.map(c => <div class="pain"><h3>{c.t}</h3><p>{c.d}</p>{c.s && <Stat big={c.s.big} text={c.s.text} n={S.n(c.s.src)} />}</div>)}
-      </div>
-      <h3 class="fw-sub">Why now</h3>
-      <div class="why-now">
-        <div class="wn"><b>6 months</b><p>just to get a qualified crew on site, in some regions. Every trained crew member is harder to replace.<sup class="src-sup"><a href={`#src-${S.n('pwc_ai')}`}>{S.n('pwc_ai')}</a></sup></p></div>
-        <div class="wn"><b>32.8%</b><p>of the construction labor force is Hispanic, and about 60% in Texas and California. Tools have to work in Spanish.<sup class="src-sup"><a href={`#src-${S.n('nahb')}`}>{S.n('nahb')}</a></sup></p></div>
-        <div class="wn"><b>23%</b><p>of frontline workers believe they have the technology they need to be productive.<sup class="src-sup"><a href={`#src-${S.n('deloitte')}`}>{S.n('deloitte')}</a></sup></p></div>
-      </div>
     </div>
   </section>
 
   <section class="section" id="how">
     <div class="wrap">
       <span class="eyebrow">How WorkCrews solves it</span>
-      <h2>One record for every worker, from first day to payday.</h2>
-      <p class="lede">WorkCrews puts recruiting, onboarding, verified time, compliance checks and pay rules on the phones your crews already carry, and sends clean hours to payroll. CARI™ follows up on the routine work every day, so your people only handle what needs a person.</p>
-      <ol class="fw-steps">
-        {steps.map(s => <li><span class="fw-n">{s.n}</span><div><h3>{s.t}</h3><p>{s.d}</p></div></li>)}
+      <h2>From the job posting to the paycheck, in one app.</h2>
+      <p class="lede">Most crew apps start at the clock-in. WorkCrews starts at the job posting: it gets the crew to your site, qualified and in their language, then proves the hours and the pay. CARI, the built-in AI assistant, does the daily follow-up, so your office only handles what needs a person.</p>
+      <ol class="hw-steps">
+        {steps.map(s => (
+          <li class="hw-step">
+            <div class="hw-text"><span class="fw-n">{s.n}</span><h3>{s.t}</h3><p>{s.d}</p></div>
+            <div class={`hw-img hw-${s.kind}`}><Device kind={s.kind as 'phone' | 'laptop'} src={s.img} alt={s.alt} /></div>
+          </li>
+        ))}
       </ol>
-      <div class="fw-model">
-        <h3>What changes from day one</h3>
-        <div class="model">
-          <div class="m1"><h3>Your team gets</h3><ul><li>Your sites, crews, rules and workflows, configured not coded</li><li>One list each morning of what needs attention: recruiting, onboarding, credentials, engagement and exceptions</li><li>Exceptions surfaced before payroll closes</li><li>Answers from CARI™, in plain language, on any site or crew</li></ul></div>
-          <div class="m2"><h3>WorkCrews captures</h3><ul><li>Every new hire, from apply and offer to cleared for work</li><li>Face-verified hours by worker, crew, subcontractor and site</li><li>Credentials and apprentice ratios checked at every clock-in</li><li>Breaks, overtime and pay rates checked on every shift</li><li>Where and when crews worked, with geofences and breadcrumbs</li></ul></div>
-        </div>
-      </div>
+      <p class="hw-more">Up to 5% of gross payroll is lost to time theft, by industry estimate.<sup class="src-sup"><a href={`#src-${S.n('apa')}`}>{S.n('apa')}</a></sup> About a third of the construction workforce is Hispanic, and around 60% in Texas and California.<sup class="src-sup"><a href={`#src-${S.n('nahb')}`}>{S.n('nahb')}</a></sup> <a href="/platform/">See the whole platform →</a></p>
     </div>
   </section>
 
-  <OfficeList />
+  <ClockInWays />
 
-  <section class="section soft" id="outcomes">
+  <section class="section dark" id="offline">
     <div class="wrap">
-      <span class="eyebrow">Business outcomes</span>
-      <h2>What changes for your business</h2>
-      <div class="fw-grid fw-3 fw-outcomes">
-        {outcomes.map(o => <div class="fw-tile"><h3>{o.t}</h3><p>{o.d}</p></div>)}
-      </div>
-      <div class="fw-roi" aria-labelledby="roi-h">
-        <div class="fw-roi-head"><span class="fw-tag">Illustrative example, not a customer result</span><h3 id="roi-h">What the numbers can look like for 300 field workers</h3></div>
-        <dl class="fw-roi-rows">
-          <div><dt>Labor spend</dt><dd>300 workers × 2,000 h × $35 loaded ≈ <b>$21M a year</b></dd></div>
-          <div><dt>Unverified time</dt><dd>Every 1% of paid hours that can’t be verified ≈ <b>$210,000 a year</b>. Industry estimates put time theft at up to 5% of gross payroll.<sup class="src-sup"><a href={`#src-${S.n('apa')}`}>{S.n('apa')}</a></sup></dd></div>
-          <div><dt>Turnover</dt><dd>300 workers × 50% a year × $4,000 to hire and onboard each ≈ <b>$600,000 a year</b>; every 10 points less turnover ≈ $120,000</dd></div>
-          <div><dt>Supervisor admin</dt><dd>15 supervisors × 3 h a week on timesheets × $45 ≈ <b>$105,000 a year</b></dd></div>
-        </dl>
-        <p class="fw-foot">Illustrative arithmetic, not a forecast. Run the diagnostic on your own payroll.</p>
-        <div class="a-btn-row a-btn-row-left">
-          <a class="a-btn a-btn-blue" href="/see-it-live/"><span class="a-arrow">→</span>Request a demo</a>
-          <a class="a-btn a-btn-cyan" href={site.diagnosticUrl}><span class="a-arrow">→</span>Size it on your payroll</a>
-        </div>
+      <span class="eyebrow">Built for real jobsites</span>
+      <h2>No signal? No problem.</h2>
+      <p class="lede">Basements, steel decks, remote solar fields and plant floors drop signal every day. WorkCrews keeps working, and catches up on its own.</p>
+      <div class="fw-grid fw-3">
+        <div class="fw-tile fw-dk"><h3>Clock in anywhere</h3><p>Phone, wall clock or the foreman’s phone. Each clock-in is saved on the device with its time, location and geofence result.</p></div>
+        <div class="fw-tile fw-dk"><h3>Syncs in the order it happened</h3><p>When the signal is back, clock-ins are verified and sent in true order, with the original times kept. No lost punches, no duplicates.</p></div>
+        <div class="fw-tile fw-dk"><h3>Nothing slips through</h3><p>A clock-in outside the site or by the wrong person is still recorded, with the reason, for the foreman to see.</p></div>
       </div>
     </div>
   </section>
 
-  <section class="section" id="capabilities">
-    <div class="wrap">
-      <span class="eyebrow">Problems we solve</span>
-      <h2>Eight problems every field operation has. One platform that solves them.</h2>
-      <div class="fw-caps">
-        {caps.map(c => <a class="fw-cap" href={c.href}><div><span class="fw-pr-k">The problem</span><p class="fw-pr">{c.pr}</p><span class="fw-pr-k fw-sol-k">How WorkCrews solves it</span><h3>{c.t}</h3><p>{c.d}</p></div><span class="fw-prod">{c.p} →</span></a>)}
-      </div>
-    </div>
-  </section>
+  <IndustryStrip />
 
   <Screens />
-
-  <section class="section soft" id="why">
-    <div class="wrap">
-      <span class="eyebrow">Why WorkCrews</span>
-      <h2>More than a time clock</h2>
-      <div class="fw-grid fw-2x2">
-        {why.map(w => <div class="fw-tile fw-why"><h3>{w.t}</h3><p>{w.d}</p></div>)}
-      </div>
-      <h3 class="fw-sub">How we earn your trust</h3>
-      <div class="fw-grid fw-3">
-        {trust.map(x => <a class="fw-trust" href={x.href}><b>{x.t}</b><span>{x.d}</span></a>)}
-      </div>
-    </div>
-  </section>
 
   <Partners />
 
@@ -185,7 +96,7 @@ const faqs = [
       <div>
         <span class="eyebrow">Talk to us</span>
         <h2>See WorkCrews on your own crews.</h2>
-        <p class="lede">A 30-minute demo shaped around your sites, systems and labor rules.</p>
+        <p class="lede">A 30-minute demo shaped around your sites, systems and labor rules. Then prove it in 90 days on two of your own sites.</p>
         <p class="fw-alt">Want a look first? <a href="/demo/">Try the worker app demo</a> or <a href={site.diagnosticUrl}>run the 5-minute diagnostic</a>.</p>
       </div>
       <form class="fw-form" name="demo" method="POST" action="/demo-thanks/" data-netlify="true" netlify-honeypot="bot-field">
@@ -209,14 +120,11 @@ const faqs = [
       </div>
     </div>
   </section>
-
-  <Sources list={S.list} asOf="November 2026" />
-
+  <Sources list={S.list} asOf="December 2026" />
   <div class="fw-sticky" id="fw-sticky" hidden>
     <a class="a-btn a-btn-blue" href="/see-it-live/"><span class="a-arrow">→</span>Request a demo</a>
   </div>
 </Layout>
-
 <style>
   .fw-grid { display: grid; gap: 14px; margin-top: 24px; }
   .fw-2x2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -227,6 +135,9 @@ const faqs = [
   .fw-tile h3 { font-size: 1.05rem; margin: 0 0 6px; }
   .fw-tile p { margin: 0; color: var(--muted); font-size: .95rem; }
   .fw-why { border-top: 4px solid var(--blue); }
+  .fw-dk { background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.18); }
+  .fw-dk h3 { color: #fff; }
+  .fw-dk p { color: rgba(255,255,255,.78); }
   .fw-steps { list-style: none; padding: 0; margin: 28px 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
   @media (max-width: 1000px) { .fw-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 760px) { .fw-steps { grid-template-columns: 1fr; } }
@@ -312,3 +223,17 @@ const faqs = [
     new IntersectionObserver(([e]) => { atDemo = e.isIntersecting; update(); }, { threshold: 0.05 }).observe(demo);
   }
 </script>
+<style>
+  .hw-steps { list-style: none; padding: 0; margin: 32px 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+  @media (max-width: 1000px) { .hw-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 600px) { .hw-steps { grid-template-columns: 1fr; } }
+  .hw-step { display: flex; flex-direction: column; gap: 16px; background: var(--bg-soft); border-radius: 10px; padding: 20px; }
+  .hw-text h3 { margin: 10px 0 6px; font-size: 1.15rem; }
+  .hw-text p { margin: 0; color: var(--muted); font-size: .95rem; }
+  .hw-img { margin-top: auto; }
+  .hw-phone :global(.dv-phone) { max-width: 170px; }
+  .hw-more { margin-top: 22px; color: var(--muted); font-size: .92rem; }
+  .hero-phone { position: absolute; right: -14px; bottom: -36px; width: 150px; }
+  .hero-phone :global(img) { aspect-ratio: auto !important; object-fit: contain !important; border-radius: 0 !important; }
+  @media (max-width: 760px) { .hero-phone { width: 110px; right: 6px; bottom: -18px; } }
+</style>

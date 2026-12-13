@@ -1,16 +1,18 @@
 ---
 // Partners (Dan, Dec 12): WorkCrews is the self-service platform; alliant delivers it as a managed service
 // ("Talent Managed Services", on the gated alliant concept at alliant.workcrews.io); ADP, Sage, Workday and AWS
-// are technology partners with the designations Dan held (Dec 8). Workday and AWS are typeset wordmarks until
+// are systems WorkCrews connects to. Partner-program names (ADP Marketplace, Sage Alliance, Workday Innovation,
+// AWS Marketplace) come back only once WorkCrews itself holds them (Eng lead draft, Dec 13; Dan to confirm). Workday and AWS are typeset wordmarks until
 // official files arrive. Gated, unlisted concept site.
 interface Props { soft?: boolean }
 const { soft = false } = Astro.props;
 const ALLIANT = 'https://alliant.workcrews.io/services/managed-services/';
 const tech = [
-  { id: 'adp', logo: '/img/partners/adp.svg', badge: 'ADP Marketplace Partner', d: 'Certified connector: new hires land in ADP ready for first payroll, and verified hours flow back each pay period.' },
-  { id: 'sage', logo: '/img/partners/sage.svg', badge: 'Sage Alliance Partner', d: 'Jobs, cost codes and certified payroll tie to the contractor’s own books.' },
-  { id: 'workday', word: 'workday', badge: 'Workday Innovation Partner', d: 'Hire records and onboarding hand-offs for large employers, without re-keying.' },
-  { id: 'aws', word: 'aws', badge: 'AWS Marketplace Partner', d: 'Runs on AWS, US-hosted and secure, and available to buy through AWS Marketplace.' },
+  { id: 'adp', logo: '/img/partners/adp.svg', badge: 'Payroll and HR', d: 'New hires go to ADP ready for their first payroll, and verified hours flow back each pay period.' },
+  { id: 'sage', logo: '/img/partners/sage.svg', badge: 'Construction accounting', d: 'Jobs, cost codes and certified payroll tie to the contractor’s own books.' },
+  { id: 'workday', word: 'workday', badge: 'HR for large employers', d: 'Hire records and onboarding hand-offs, without re-keying.' },
+  { id: 'aws', word: 'aws', badge: 'Hosting', d: 'Runs on AWS, US-hosted and secure.' },
+  { id: 'procore', word: 'procore', badge: 'Project management', d: 'Daily manpower and verified hours by crew and cost code, into the project.' },
 ];
 ---
 <section class={`section ${soft ? 'soft' : ''}`} id="partners">
@@ -29,7 +31,8 @@ const tech = [
       </div>
     </div>
 
-    <h3 class="pt-tech-h">Trusted by the technology brands you already own.</h3>
+    <h3 class="pt-tech-h">Works with the systems you already run.</h3>
+    <p class="pt-more">Also: Viewpoint Vista, Sage 300 CRE, Foundation, CMiC, QuickBooks, Paylocity and Paychex, by connector or file.</p>
     <div class="pt-grid">
       {tech.map((p) => (
         <div class="pt-card">
@@ -61,4 +64,6 @@ const tech = [
   .pt-card em { font-style: normal; font-weight: 800; font-size: .85rem; color: var(--navy); border-top: 1px solid var(--line); padding-top: 10px; }
   @media (max-width: 900px) { .pt-grid { grid-template-columns: 1fr 1fr; } .pt-svc { grid-template-columns: 1fr; } .pt-svc-logo { border-right: 0; padding: 0; justify-content: flex-start; } }
   @media (max-width: 560px) { .pt-grid { grid-template-columns: 1fr; } .pt-svc { padding: 24px; } }
+  .pt-more { color: var(--muted); font-size: .92rem; margin: -6px 0 16px; }
+  .pt-procore { color: #F47E42; font-weight: 800; letter-spacing: -.02em; }
 </style>
