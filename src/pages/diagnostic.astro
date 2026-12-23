@@ -256,7 +256,7 @@ const SCEN={
   base:{label:'Base',cap:0.8,time:0.03,note:'80% of each gap closed; time leakage at 3%, inside the 2–5% industry estimate range.'},
   high:{label:'Stretch',cap:1.0,time:0.05,note:'Full gap closed; time leakage at 5%, the top of the industry estimate range.'}
 };
-const RATES={elig:15,credit:2400,pmax:35,disallow:10,mult:80,early:30,repl:4000,redux:15,invest:85000};
+const RATES={elig:15,credit:2400,pmax:35,disallow:10,mult:80,early:30,repl:4000,redux:15,invest:0};
 const DIMS=[
  {k:'wotc',name:'WOTC screening',stage:'01 · Hire',kind:'cont',ev:'cont',evl:'Contingent on renewal',def:2,
   q:'How many new hires get screened for eligibility?',
@@ -331,9 +331,9 @@ function buildAssume(){
   <div class="arith"><h4>05 · Exit: Early turnover · cost avoided</h4>
     <p>Hires × share who leave in their first 90 days × cost to replace each one × share of those exits that earlier warning could prevent × gap × capture. Only early exits are counted, because that is where attendance and hours data gives a usable warning. All three rates are assumptions to set with your team; replacement cost should include recruiting, onboarding, training and lost output. For context, construction must attract 349,000 net new workers in 2026<sup class="src-sup"><a href="#src-10">10</a></sup>, so a trained worker who stays is worth more each year.</p>
     <div class="rates"><label>Leave in 90 days % <input type="number" id="a-early" min="0" max="100" step="5"></label><label>Replacement cost $ <input type="number" id="a-repl" min="0" step="500"></label><label>Avoidable % <input type="number" id="a-redux" min="0" max="100" step="5"></label></div></div>
-  <div class="arith"><h4>Platform investment</h4>
-    <p>A single year-one figure covering licence and setup, used only to net the case down and to produce the return and payback above. It is an <b>example to replace before any pricing conversation</b>; commercial terms are set with you, not on this page.</p>
-    <div class="rates"><label>Year-1 investment $ <input type="number" id="a-inv" min="0" step="5000"></label></div></div>`;
+  <div class="arith"><h4>Platform cost</h4>
+    <p>A single year-one figure covering licence and setup, used only to net the case down and to produce the return and payback above. Enter the figure from your own quote; <b>no price is assumed here</b>, and commercial terms are set with you, not on this page.</p>
+    <div class="rates"><label>Your year-1 platform cost $ <input type="number" id="a-inv" min="0" step="5000"></label></div></div>`;
   const map={'a-pmax':'pmax','a-dis':'disallow','a-elig':'elig','a-cred':'credit','a-early':'early','a-repl':'repl','a-redux':'redux','a-inv':'invest'};
   Object.entries(map).forEach(([id,k])=>{const el=$(id);el.value=RATES[k];el.addEventListener('input',()=>{RATES[k]=Math.max(0,parseFloat(el.value)||0);calc()})});
 }
@@ -354,7 +354,7 @@ function calc(){
   const cost=RATES.invest;
   const risk=ratio+train+(wotcOn?wotc:0);
   const gross=time+risk+exitV, net=gross-cost;
-  const roi=cost>0?gross/cost:0, pay=time>0?cost/(time/12):Infinity;
+  const roi=cost>0?gross/cost:0, pay=(cost>0&&time>0)?cost/(time/12):Infinity;
   last={payroll,time,wotc,ratio,train,exitV,cost,gross,net,roi,pay,risk,S};
 
   $('payroll').textContent=full(payroll);
@@ -376,16 +376,16 @@ function calc(){
   const co=$('co').value.trim();
   $('headline').innerHTML=`${co?co.replace(/[&<>"]/g,'')+' can recover':'Recoverable value:'} <span class="n">${fmt(gross)}</span> a year`;
   $('k-net').textContent=fmt(net); $('k-net').style.color=net<0?'#FF8A73':'';
-  $('k-net-sub').textContent=`after ${fmt(cost)} platform investment`;
+  $('k-net-sub').textContent=`after ${fmt(cost)} platform cost`;
   $('k-cash').textContent=fmt(time);
-  $('k-cash-sub').textContent=cost>0?`covers the investment ${(time/cost).toFixed(1)}×`:'no investment entered';
+  $('k-cash-sub').textContent=cost>0?`covers the platform cost ${(time/cost).toFixed(1)}×`:'enter your platform cost';
   $('k-roi').textContent=roi?roi.toFixed(1)+'×':'—';
   $('k-pay').textContent=isFinite(pay)?(pay<1?'< 1 month':pay.toFixed(1)+' months'):'—';
   $('scen-note').textContent=S.note;
 
   const rows=[
     ['Hire · WOTC screening'+(wotcOn?'':' (if renewed)'),'cont',wotc],['Qualify · Training records','risk',train],
-    ['Deploy · Apprenticeship ratio','risk',ratio],['Work · Time capture','cash',time],['Exit · Early turnover avoided','risk',exitV],['Platform investment, year 1','cost',-cost]];
+    ['Deploy · Apprenticeship ratio','risk',ratio],['Work · Time capture','cash',time],['Exit · Early turnover avoided','risk',exitV],['Platform cost, year 1','cost',-cost]];
   const max=Math.max(gross+(wotcOn?0:wotc),cost,1);
   let run=0;
   $('bridge').innerHTML=rows.map(([l,k,v])=>{
@@ -408,7 +408,7 @@ function calc(){
   const riskShare=gross>0?Math.round((risk+exitV)/gross*100):0;
   $('sowhat').innerHTML=time>=cost
     ? `<b>Time capture alone covers the platform ${(time/cost).toFixed(1)}× over</b>, so every credit protected and every early exit avoided is upside. ${riskShare}% of the value rests on assumptions; a two-site pilot turns those into measured numbers before anyone signs a rollout.`
-    : `<b>Cash savings don’t yet cover the investment</b> at these settings, so the case rests on credit protection and avoided turnover (${riskShare}% of value). Lead with the apprenticeship exposure and price the pilot against it, or check whether time capture is scored too generously.`;
+    : `<b>Cash savings don’t yet cover the platform cost</b> at these settings, so the case rests on credit protection and avoided turnover (${riskShare}% of value). Lead with the apprenticeship exposure and price the pilot against it, or check whether time capture is scored too generously.`;
 }
 
 function syncTurn(src){
@@ -435,7 +435,7 @@ Gross value, year 1: ${full(L.gross)}
   03 Deploy - Apprenticeship credit protected: ${full(L.ratio)}
   04 Work - Time capture (cash): ${full(L.time)}
   05 Exit - Early turnover avoided: ${full(L.exitV)}
-Platform investment, year 1: ${full(L.cost)}
+Platform cost, year 1: ${full(L.cost)}
 Net value, year 1: ${full(L.net)}
 Return: ${L.roi.toFixed(1)}x  |  Payback on cash savings: ${isFinite(L.pay)?L.pay.toFixed(1)+' months':'n/a'}
 
@@ -450,7 +450,7 @@ function fallback(t,done){const ta=document.createElement('textarea');ta.value=t
 $('reset').addEventListener('click',()=>{
   Object.entries(DEF).forEach(([k,v])=>$(k).value=v);$('co').value='';$('nocred').checked=true;
   DIMS.forEach(d=>{sel[d.k]=d.def});
-  Object.assign(RATES,{elig:15,credit:2400,pmax:35,disallow:10,mult:80,early:30,repl:4000,redux:15,invest:85000});
+  Object.assign(RATES,{elig:15,credit:2400,pmax:35,disallow:10,mult:80,early:30,repl:4000,redux:15,invest:0});
   [['a-pmax','pmax'],['a-dis','disallow'],['a-elig','elig'],['a-cred','credit'],['a-early','early'],['a-repl','repl'],['a-redux','redux'],['a-inv','invest']].forEach(([id,k])=>$(id).value=RATES[k]);
   wotcOn=false;wotcRate=40;$('wotc-on').checked=false;$('wotc-rate').value='40';$('wotc-rate-wrap').hidden=true;scen='base';
   document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.s==='base'));calc();

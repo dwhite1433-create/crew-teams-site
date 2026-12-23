@@ -7,6 +7,7 @@ import Screens from '../components/Screens.astro';
 import Device from '../components/Device.astro';
 import { site } from '../data/site.js';
 import Sources from '../components/Sources.astro';
+import Tiers from '../components/Tiers.astro';
 import Partners from '../components/Partners.astro';
 import ClockInWays from '../components/ClockInWays.astro';
 import IndustryStrip from '../components/IndustryStrip.astro';
@@ -21,7 +22,7 @@ const steps = [
   { n: '4', t: 'Pay right, and prove it', d: 'Breaks, overtime, prevailing wage and apprentice ratios checked every shift. Clean hours to payroll, certified payroll ready.', img: '/img/app/wallet.webp', kind: 'phone', alt: 'The WorkCrews app wallet with weekly pay and credentials' },
 ];
 const faqs = [
-  { q: 'How is it priced?', a: 'Per worker per month. Start with a 90-day pilot on two of your sites, with a measured baseline, before any rollout decision.' },
+  { q: 'How is it packaged?', a: 'Three tiers: Core, Core Plus and Intelligence, each including the one below it, priced per worker per month. Workers never pay. Start with a 90-day pilot on two of your sites, with a measured baseline, before any rollout decision.' },
   { q: 'Do we have to replace payroll, HR or Procore?', a: 'No. WorkCrews works alongside them: verified hours go to payroll, hours and headcount to Procore, job costs to your accounting system.' },
   { q: 'What do our crews need?', a: 'Their own phone, or a shared tablet or site clock, in English or Spanish.' },
   { q: 'What happens when a site has no signal?', a: 'Crews clock in as normal. Each clock-in is saved on the device with its time, location and geofence result, then verified and synced in the order it happened when the signal returns. Nothing is lost, nothing is counted twice, and a blocked attempt is kept with its reason.' },
@@ -88,6 +89,8 @@ const faqs = [
   <IndustryStrip />
 
   <Screens />
+
+  <Tiers />
 
   <Partners />
 

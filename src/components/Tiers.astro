@@ -1,0 +1,76 @@
+---
+// Packaging (D-20261223-05, Dan, Dec 23): tier names, taglines and lead line word for word.
+// No prices, no investment offer. Each tier includes the one below it. Not-yet-built items say "built to".
+const leaders = [
+  { who: 'CEO or owner', what: 'Every site, crew and labor dollar in one view, so you can win and staff more work.', decides: true },
+  { who: 'CFO', what: 'Paid hours you can prove, labor cost on the schedule, and credits and wages defended in an audit.', decides: true },
+  { who: 'Operations and field leaders', what: 'Crews on site and ready, verified on any phone, even with no signal.', decides: true },
+  { who: 'HR', what: 'Faster hiring, cleaner onboarding, and crews who stay and grow.' },
+  { who: 'IT', what: 'One platform on AWS, role-based access, and it works with the payroll and HR you already run.' },
+];
+const tiers = [
+  { name: 'Core', tag: 'Every shift, fair and verified.', incl: '', items: ['Verified time on any phone, offline included', 'Verified pay and credentials', 'Scheduling', 'Pulse check-ins, ready out of the box', 'CARI™ for workers, in English and Spanish', 'Recognition for the crews who show up'] },
+  { name: 'Core Plus', tag: 'Grow your people.', incl: 'Everything in Core, plus', items: ['Set up to your own policies: workflows, Pulse, and CARI™ trained on your policies', 'Stretch shifts and labor cost on the schedule', 'Market pay from Calibrate™ at the point of decision', 'Growth paths, built to show each worker the next step'], featured: true },
+  { name: 'Intelligence', tag: 'See the whole system, your people and your cost.', incl: 'Everything in Core Plus, plus', items: ['Learning across the whole system, built to improve with every site and crew', 'CARI™ coaching for leaders', 'Pay compared across your sites and with peers, from Calibrate™'] },
+];
+---
+<section class="section soft" id="leaders">
+  <div class="wrap">
+    <span class="eyebrow">For each leader</span>
+    <h2>Something for every leader who runs the work.</h2>
+    <div class="ld-grid">
+      {leaders.map((l) => (
+        <div class={`ld${l.decides ? ' decides' : ''}`}>
+          <span class="ld-who">{l.who}</span>
+          <span class="ld-role">{l.decides ? 'Decides' : 'Influences'}</span>
+          <p>{l.what}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<section class="section" id="tiers">
+  <div class="wrap">
+    <span class="eyebrow">Three tiers</span>
+    <h2>Core works out of the box. Core Plus makes it yours. Intelligence learns across it.</h2>
+    <p class="lede">Each tier includes the one below it. Workers never pay, and the people side is never metered.</p>
+    <div class="tr-grid">
+      {tiers.map((t) => (
+        <article class={`tr${t.featured ? ' featured' : ''}`}>
+          <h3>{t.name}</h3>
+          <p class="tr-tag">{t.tag}</p>
+          {t.incl && <span class="tr-incl">{t.incl}</span>}
+          <ul>{t.items.map((i) => <li>{i}</li>)}</ul>
+        </article>
+      ))}
+    </div>
+    <div class="tr-foot">
+      <p>Run it yourself, or have alliant run it for you as a managed service.</p>
+      <a class="a-btn a-btn-blue" href="/get-started/">Talk to us about the tiers</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .ld-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; margin-top: 26px; }
+  .ld { background: #fff; border: 1px solid var(--line); border-top: 4px solid var(--line); border-radius: 12px; padding: 18px; }
+  .ld.decides { border-top-color: var(--lime); }
+  .ld-who { display: block; font-weight: 800; color: var(--navy); font-size: 1.05rem; line-height: 1.25; }
+  .ld-role { display: inline-block; margin-top: 8px; font-size: .68rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; border-radius: 999px; padding: 3px 8px; background: var(--bg-soft); color: var(--muted); border: 1px solid var(--line); }
+  .ld.decides .ld-role { background: var(--navy); color: var(--lime); border-color: var(--navy); }
+  .ld p { margin: 10px 0 0; color: var(--muted); font-size: .95rem; line-height: 1.45; }
+  .tr-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 30px; }
+  .tr { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 26px; box-shadow: var(--shadow); display: flex; flex-direction: column; }
+  .tr.featured { border: 2px solid var(--navy); }
+  .tr h3 { font-size: 1.5rem; margin: 0; color: var(--navy); }
+  .tr-tag { font-weight: 700; color: var(--blue); margin: 4px 0 12px; font-size: 1.05rem; }
+  .tr-incl { align-self: flex-start; font-size: .72rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; background: var(--navy); color: var(--lime); border-radius: 999px; padding: 4px 10px; margin-bottom: 12px; }
+  .tr ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+  .tr li { position: relative; padding-left: 24px; color: var(--text); font-size: .95rem; }
+  .tr li::before { content: '✓'; position: absolute; left: 0; color: var(--green); font-weight: 800; }
+  .tr-foot { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-top: 26px; }
+  .tr-foot p { margin: 0; color: var(--muted); }
+  @media (max-width: 1000px) { .ld-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } .tr-grid { grid-template-columns: 1fr; } }
+  @media (max-width: 600px) { .ld-grid { grid-template-columns: 1fr 1fr; } }
+</style>
