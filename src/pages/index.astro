@@ -13,13 +13,15 @@ import ClockInWays from '../components/ClockInWays.astro';
 import IndustryStrip from '../components/IndustryStrip.astro';
 import ProblemStats from '../components/ProblemStats.astro';
 import { sources } from '../data/sources.js';
-const S = sources(['apa', 'pwc_ai', 'nahb']);
+const S = sources(['apa', 'pwc_ai', 'nahb', 'agc_newhires', 'irs_7220']);
 
 const steps = [
   { n: '1', t: 'Find', d: 'Post every opening where crews look. Workers apply by QR code, text or referral in under a minute, in English or Spanish.', img: '/img/product/wc-candidates.webp', kind: 'laptop', alt: 'WorkCrews candidates list with an electrician apprentice opening' },
   { n: '2', t: 'Get them site-ready', d: 'Paperwork, certs and safety training on the worker’s own phone before day one, so day one is a working day.', img: '/img/product/wc-onboarding-board.webp', kind: 'laptop', alt: 'WorkCrews onboarding board with every new hire by stage' },
   { n: '3', t: 'Know who’s on site', d: 'Every clock-in is verified: a face match on the phone or site clock, or confirmed by the foreman. No signal? It still clocks in, and syncs in order when the signal is back. Headcount by sub, live.', img: '/img/app/punch_home.webp', kind: 'phone', alt: 'The WorkCrews app home screen with today’s shift and a Clock in button' },
   { n: '4', t: 'Pay right, and prove it', d: 'Breaks, overtime, prevailing wage and apprentice ratios checked every shift. Clean hours to payroll, certified payroll ready.', img: '/img/app/wallet.webp', kind: 'phone', alt: 'The WorkCrews app wallet with weekly pay and credentials' },
+  // Dec 26 (Dan): "keep them" joins the spine. Wording follows the deck: a reason for every offer, never a score of a person.
+  { n: '5', t: 'Keep them', d: 'Shifts posted early, pay shown clearly, and a thank-you from the foreman who saw the hard day. Crews who feel seen come back.', img: '/img/app/shifts.webp', kind: 'phone', alt: 'The WorkCrews app showing tomorrow’s shift, the pay for it, where to report and what to bring' },
 ];
 const faqs = [
   { q: 'How is it packaged?', a: 'Three tiers: Core, Core Plus and Intelligence, each including the one below it, priced per worker per month. Workers never pay. Start with a 90-day pilot on two of your sites, with a measured baseline, before any rollout decision.' },
@@ -33,7 +35,7 @@ const faqs = [
   <PageHero
     eyebrow="For contractors and their crews"
     title="Win the race for crews. Then prove every hour."
-    lede="WorkCrews gets qualified workers hired, onboarded and on your site faster, in English and Spanish, then verifies every clock-in, so you pay right and stay compliant."
+    lede="WorkCrews gets qualified workers hired, onboarded and on your site faster, in English and Spanish, verifies every clock-in so you pay right and stay compliant, and gives your crews reasons to stay."
     img="/img/hero-biometrics.jpg"
     primary={{ label: 'Request a demo', href: '/see-it-live/' }}
     secondary={{ label: 'See how it works', href: '#how' }}
@@ -54,6 +56,20 @@ const faqs = [
     </div>
   </section>
 
+  <!-- Dec 26 (Dan): keeping crews, the other half of the race (investor deck: problem and motivation slides). -->
+  <section class="section soft" id="keep-them">
+    <div class="wrap keep">
+      <div>
+        <span class="eyebrow">Keep them</span>
+        <h2>Finding them is half the race. Keeping them is the other half.</h2>
+        <p class="lede">A schedule they can plan around, pay they understand, and a thank-you from the foreman who saw the hard day. Small things, on their own phone, in their language. Crews who feel seen come back on Monday, and they bring their friends.</p>
+      </div>
+      <ProblemStats items={[
+        { big: '42%', text: 'of construction firms say new hires fail to show up or quit shortly after starting.', src: 'agc_newhires' },
+      ]} />
+    </div>
+  </section>
+
   <section class="section" id="how">
     <div class="wrap">
       <span class="eyebrow">How WorkCrews solves it</span>
@@ -67,7 +83,12 @@ const faqs = [
           </li>
         ))}
       </ol>
-      <p class="hw-more">Up to 5% of gross payroll is lost to time theft, by industry estimate.<sup class="src-sup"><a href={`#src-${S.n('apa')}`}>{S.n('apa')}</a></sup> About a third of the construction workforce is Hispanic, and around 60% in Texas and California.<sup class="src-sup"><a href={`#src-${S.n('nahb')}`}>{S.n('nahb')}</a></sup> <a href="/platform/">See the whole platform →</a></p>
+      <div class="hw-numbers">
+        <p><b>15 minutes</b> saved per worker a month covers WorkCrews, at $40 an hour.</p>
+        <p><b>30%, not 6%:</b> on qualifying energy projects, the wage and apprentice records behind every hour can lift the tax credit five-fold.<sup class="src-sup"><a href={`#src-${S.n('irs_7220')}`}>{S.n('irs_7220')}</a></sup></p>
+        <p><b>Up to 5%</b> of payroll is paid for hours nobody can confirm, by industry estimate.<sup class="src-sup"><a href={`#src-${S.n('apa')}`}>{S.n('apa')}</a></sup></p>
+      </div>
+      <p class="hw-more">About a third of the construction workforce is Hispanic, and around 60% in Texas and California.<sup class="src-sup"><a href={`#src-${S.n('nahb')}`}>{S.n('nahb')}</a></sup> <a href="/platform/">See the whole platform →</a></p>
     </div>
   </section>
 
@@ -227,8 +248,16 @@ const faqs = [
   }
 </script>
 <style>
-  .hw-steps { list-style: none; padding: 0; margin: 32px 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+  .hw-steps { list-style: none; padding: 0; margin: 32px 0 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; }
+  @media (max-width: 1200px) { .hw-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   @media (max-width: 1000px) { .hw-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .hw-numbers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 24px; }
+  .hw-numbers p { margin: 0; background: var(--bg-soft); border-left: 4px solid var(--lime); border-radius: 10px; padding: 16px 18px; color: var(--text); font-size: .98rem; line-height: 1.45; }
+  .hw-numbers b { display: block; font-size: 1.35rem; color: var(--navy); margin-bottom: 4px; }
+  @media (max-width: 860px) { .hw-numbers { grid-template-columns: 1fr; } }
+  .keep { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 40px; align-items: center; }
+  .keep :global(.ps-stats) { margin: 0; }
+  @media (max-width: 860px) { .keep { grid-template-columns: 1fr; gap: 20px; } }
   @media (max-width: 600px) { .hw-steps { grid-template-columns: 1fr; } }
   .hw-step { display: flex; flex-direction: column; gap: 16px; background: var(--bg-soft); border-radius: 10px; padding: 20px; }
   .hw-text h3 { margin: 10px 0 6px; font-size: 1.15rem; }
