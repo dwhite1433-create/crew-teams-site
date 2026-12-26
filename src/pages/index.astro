@@ -13,7 +13,7 @@ import ClockInWays from '../components/ClockInWays.astro';
 import IndustryStrip from '../components/IndustryStrip.astro';
 import ProblemStats from '../components/ProblemStats.astro';
 import { sources } from '../data/sources.js';
-const S = sources(['apa', 'pwc_ai', 'nahb', 'agc_newhires', 'irs_7220']);
+const S = sources(['apa', 'pwc_ai', 'nahb', 'agc_90day', 'irs_7220']);
 
 const steps = [
   { n: '1', t: 'Find', d: 'Post every opening where crews look. Workers apply by QR code, text or referral in under a minute, in English or Spanish.', img: '/img/product/wc-candidates.webp', kind: 'laptop', alt: 'WorkCrews candidates list with an electrician apprentice opening' },
@@ -65,7 +65,7 @@ const faqs = [
         <p class="lede">A schedule they can plan around, pay they understand, and a thank-you from the foreman who saw the hard day. Small things, on their own phone, in their language. Crews who feel seen come back on Monday, and they bring their friends.</p>
       </div>
       <ProblemStats items={[
-        { big: '42%', text: 'of construction firms say new hires fail to show up or quit shortly after starting.', src: 'agc_newhires' },
+        { big: '83%', text: 'of contractors lose some new field hires within their first 90 days. The top reason: the job wasn’t what they expected.', src: 'agc_90day' },
       ]} />
     </div>
   </section>
