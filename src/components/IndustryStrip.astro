@@ -1,6 +1,7 @@
 ---
 // Home: one photo per industry, each linking to its card on the Industries page.
 import ProofPhoto from './ProofPhoto.astro';
+import DrawnTile from './DrawnTile.astro';
 import { industryPhotos } from '../data/industry-photos.js';
 
 const { title = 'Built for construction first. Used wherever crews work.' } = Astro.props;
@@ -9,14 +10,14 @@ const { title = 'Built for construction first. Used wherever crews work.' } = As
   <div class="wrap">
     <span class="eyebrow">Industries</span>
     <h2>{title}</h2>
+    <p class="istrip-link"><a href="/industries/">See every industry, and what WorkCrews checks in each one →</a></p>
     <div class="istrip">
       {industryPhotos.map(i => (
         <a class="istrip-item" href={`/industries/#${i.id}`}>
-          <ProofPhoto src={i.img} alt={i.alt} card={i.card} sub={i.sub} ratio="3 / 2" />
-          <span>{i.name} →</span>
+          {i.img ? <ProofPhoto src={i.img} alt={i.alt} card={i.card} sub={i.sub} ratio="3 / 2" /> : <DrawnTile card={i.card} sub={i.sub} />}
+          <span>{i.name}&nbsp;→</span>
         </a>
       ))}
-      <a class="istrip-all" href="/industries/"><b>See every industry</b><span>What WorkCrews checks in each one →</span></a>
     </div>
   </div>
 </section>
@@ -27,6 +28,7 @@ const { title = 'Built for construction first. Used wherever crews work.' } = As
   .istrip-item { text-decoration: none; color: var(--navy); }
   .istrip-item span { display: block; font-weight: 700; margin-top: 10px; }
   .istrip-item:hover span { color: var(--blue); }
+  .istrip-link { margin: 6px 0 0; } .istrip-link a { font-weight: 700; color: var(--blue); }
   .istrip-all { display: flex; flex-direction: column; justify-content: center; gap: 6px; aspect-ratio: 3 / 2; border-radius: 10px; background: var(--navy); color: #fff; padding: 22px; text-decoration: none; }
   .istrip-all b { font-size: 1.15rem; }
   .istrip-all span { color: var(--lime); font-weight: 600; }

@@ -1,0 +1,47 @@
+---
+// Thesis / CFO band (Dec 30, Eng lead brief item 1, with items 3 and 6).
+// Demand, supply and cost, balanced against what keeps and grows people.
+// Not yet built, so worded "built to": Procore as the demand source; Calibrate market pay for construction.
+// Live: labor cost by job.
+---
+<section class="section dark" id="cfo">
+  <div class="wrap">
+    <span class="eyebrow">For the CFO</span>
+    <h2 class="cfo-h">On a fixed-price job, labor is the biggest variable: few controls, priced blind, and you see it last.</h2>
+    <p class="lede">WorkCrews matches the work, the workers and the cost. Then every decision weighs that cost against what keeps and grows your people, so the cheapest shift today isn’t the one that loses your best foreman next month.</p>
+    <div class="cfo-grid">
+      <div class="cfo-card">
+        <span class="cfo-k">The work</span>
+        <h3>Who’s needed, where and when</h3>
+        <p>Sites, trades and shifts in one plan. WorkCrews is built to take schedules and work from Procore, so the plan starts from the project.</p>
+      </div>
+      <div class="cfo-card">
+        <span class="cfo-k">The workers</span>
+        <h3>Who’s qualified and free</h3>
+        <p>Cards current, hours this week, and who already said yes, before anyone is offered the shift.</p>
+      </div>
+      <div class="cfo-card cfo-cost">
+        <span class="cfo-k">The cost</span>
+        <h3>Priced blind, until now</h3>
+        <p>Labor cost by job, site and sub as the work happens, with overtime seen mid-week, not on the invoice. Calibrate™ is built to put market pay for each trade beside it.</p>
+      </div>
+      <div class="cfo-card cfo-people">
+        <span class="cfo-k">The people</span>
+        <h3>What keeps them</h3>
+        <p>Fair shifts, pay they understand and a reason for every offer, so the decision that saves money today doesn’t cost you the crew.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+  .cfo-h { max-width: 980px; text-wrap: balance; }
+  .cfo-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 28px; }
+  @media (max-width: 1000px) { .cfo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 560px) { .cfo-grid { grid-template-columns: 1fr; } }
+  .cfo-card { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); border-top: 4px solid rgba(255,255,255,.35); border-radius: 12px; padding: 20px; }
+  .cfo-cost, .cfo-people { border-top-color: var(--lime); }
+  .cfo-people { background: rgba(124,243,61,.08); }
+  .cfo-k { display: block; font-size: .72rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--lime); }
+  .cfo-card h3 { margin: 8px 0 6px; font-size: 1.12rem; color: #fff; }
+  .cfo-card p { margin: 0; color: #C9D6E3; font-size: .95rem; line-height: 1.5; }
+</style>

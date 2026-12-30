@@ -1,0 +1,17 @@
+---
+// Drawn stand-in for an industry photo (building controls), until a licensed photo is chosen.
+interface Props { card: string; sub: string }
+const { card, sub } = Astro.props;
+---
+<div class="dt" aria-hidden="true">
+  <svg viewBox="0 0 120 80"><rect x="8" y="30" width="30" height="42" rx="2"/><rect x="44" y="14" width="34" height="58" rx="2"/><rect x="84" y="38" width="28" height="34" rx="2"/><circle class="pin" cx="61" cy="8" r="4"/><path class="wave" d="M52 8a9 9 0 0 1 18 0M47 8a14 14 0 0 1 28 0"/></svg>
+  <span class="dt-card"><b>{card}</b><small>{sub}</small></span>
+</div>
+<style>
+  .dt { position: relative; aspect-ratio: 3 / 2; border-radius: 10px; background: var(--navy); display: grid; place-items: center; overflow: hidden; }
+  .dt svg { width: 58%; margin-bottom: 14%; fill: rgba(255,255,255,.1); stroke: rgba(255,255,255,.45); stroke-width: 1.5; }
+  .dt .pin { fill: var(--lime); stroke: none; }
+  .dt .wave { fill: none; stroke: var(--lime); }
+  .dt-card { position: absolute; left: 10px; bottom: 10px; background: #fff; border-radius: 8px; padding: 6px 10px; display: flex; flex-direction: column; font-size: .78rem; line-height: 1.3; color: var(--navy); }
+  .dt-card small { color: var(--green); font-weight: 600; font-size: .7rem; }
+</style>
