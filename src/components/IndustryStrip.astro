@@ -1,7 +1,6 @@
 ---
 // Home: one photo per industry, each linking to its card on the Industries page.
 import ProofPhoto from './ProofPhoto.astro';
-import DrawnTile from './DrawnTile.astro';
 import { industryPhotos } from '../data/industry-photos.js';
 
 const { title = 'Built for construction first. Used wherever crews work.' } = Astro.props;
@@ -14,7 +13,7 @@ const { title = 'Built for construction first. Used wherever crews work.' } = As
     <div class="istrip">
       {industryPhotos.map(i => (
         <a class="istrip-item" href={`/industries/#${i.id}`}>
-          {i.img ? <ProofPhoto src={i.img} alt={i.alt} card={i.card} sub={i.sub} ratio="3 / 2" /> : <DrawnTile card={i.card} sub={i.sub} />}
+          <ProofPhoto src={i.img} alt={i.alt} card={i.card} sub={i.sub} ratio="3 / 2" />
           <span>{i.name}&nbsp;→</span>
         </a>
       ))}
