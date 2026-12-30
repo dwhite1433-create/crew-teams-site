@@ -1,7 +1,7 @@
 // Public sources behind every statistic on the Field Workforce pages.
 // Keep "as of" dates current. Review quarterly (WOTC status, OSHA penalties, ABC workforce figure).
 export const SOURCES = {
-  apa: { t: 'American Payroll Association estimates, as cited by Teambridge, “What Is Time Theft?” (2026)', u: 'https://www.teambridge.com/blog/what-is-time-theft-hidden-payroll-leak' },
+  // Dec 30: the APA estimate (via a vendor blog) was dropped; no primary source could be found.
   nucleus: { t: 'Nucleus Research, as cited by Synerion, “Buddy Punching and Employee Time Theft Statistics”', u: 'https://blog.synerion.com/buddy-punching-and-employee-time-theft-statistics' },
   bls_cfoi: { t: 'U.S. Bureau of Labor Statistics, National Census of Fatal Occupational Injuries in 2023 (Dec 2024)', u: 'https://www.bls.gov/news.release/archives/cfoi_12192024.htm' },
   osha_pen: { t: 'OSHA, 2026 Annual Adjustments to OSHA Civil Penalties (May 21, 2026)', u: 'https://www.osha.gov/memos/2026-05-21/2026-annual-adjustments-osha-civil-penalties' },
@@ -21,6 +21,8 @@ export const SOURCES = {
   agc_dc: { t: 'AGC and NCCER 2026 workforce survey, via Scripps News, “AI data center boom fueling a construction worker crunch” (Sep 2026)', u: 'https://www.abc15.com/politics/economy/ai-data-center-boom-fueling-a-construction-worker-crunch' },
   agc_90day: { t: 'Associated General Contractors of America and NCCER, 2026 Workforce Survey results, question 10 (813 responses; 17% reported no first-90-day turnover)', u: 'https://www.agc.org/sites/default/files/users/user21902/2026%20AGC%20WFS%20NCCER%20(3).pdf' },
   agc_newhires: { t: 'Associated General Contractors of America and NCCER, 2026 Workforce Survey (Sep 3, 2026)', u: 'https://www.agc.org/news/2026/09/03/construction-workforce-shortages-remain-acute-despite-soft-market-conditions-data-centers-strain' },
+  io_capex: { t: 'I/O Fund, “AI Capex to Hit $1 Trillion” (Aug 5, 2026): 2027 consensus capex from MarketScreener for Google, Amazon, Microsoft and Meta', u: 'https://io-fund.com/ai-stocks/ai-capex-1-trillion-estimates-too-low' },
+  va_capex: { t: 'Financial Times, citing Visible Alpha consensus, via StockAnalysis, “Analysts see five tech giants’ 2027 capital spending at $1.2T” (Dec 2026)', u: 'https://stockanalysis.com/news/big-tech-capex-2027-outspend-sp-500/' },
   deloitte: { t: 'Deloitte, “Closing the technology gap for field workers” (Aug 2023)', u: 'https://www.deloitte.com/us/en/services/consulting/blogs/human-capital/field-worker-technologies-for-productivity.html' },
 };
 // Number sources in the order a page uses them.

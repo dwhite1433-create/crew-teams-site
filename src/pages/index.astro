@@ -8,12 +8,14 @@ import Device from '../components/Device.astro';
 import { site } from '../data/site.js';
 import Sources from '../components/Sources.astro';
 import Tiers from '../components/Tiers.astro';
+import CfoBand from '../components/CfoBand.astro';
+import RecentWork from '../components/RecentWork.astro';
 import Partners from '../components/Partners.astro';
 import ClockInWays from '../components/ClockInWays.astro';
 import IndustryStrip from '../components/IndustryStrip.astro';
 import ProblemStats from '../components/ProblemStats.astro';
 import { sources } from '../data/sources.js';
-const S = sources(['apa', 'pwc_ai', 'nahb', 'agc_90day', 'irs_7220']);
+const S = sources(['io_capex', 'va_capex', 'pwc_ai', 'nahb', 'agc_90day', 'irs_7220']);
 
 const steps = [
   { n: '1', t: 'Find', d: 'Post every opening where crews look. Workers apply by QR code, text or referral in under a minute, in English or Spanish.', img: '/img/product/wc-candidates.webp', kind: 'laptop', alt: 'WorkCrews candidates list with an electrician apprentice opening' },
@@ -24,7 +26,7 @@ const steps = [
   { n: '5', t: 'Keep them', d: 'Shifts posted early, pay shown clearly, and a thank-you from the foreman who saw the hard day. Crews who feel seen come back.', img: '/img/app/shifts.webp', kind: 'phone', alt: 'The WorkCrews app showing tomorrow’s shift, the pay for it, where to report and what to bring' },
 ];
 const faqs = [
-  { q: 'How is it packaged?', a: 'Three tiers: Core, Core Plus and Intelligence, each including the one below it, priced per worker per month. Workers never pay. Start with a 90-day pilot on two of your sites, with a measured baseline, before any rollout decision.' },
+  { q: 'How is it packaged?', a: 'Three tiers: Core, Core Plus and Intelligence, each including the one below it. Workers never pay. There’s no price list: talk to us, and we’ll size it on your own crews. Start with a 90-day pilot on two of your sites, with a measured baseline, before any rollout decision.' },
   { q: 'Do we have to replace payroll, HR or Procore?', a: 'No. WorkCrews works alongside them: verified hours go to payroll, hours and headcount to Procore, job costs to your accounting system.' },
   { q: 'What do our crews need?', a: 'Their own phone, or a shared tablet or site clock, in English or Spanish.' },
   { q: 'What happens when a site has no signal?', a: 'Crews clock in as normal. Each clock-in is saved on the device with its time, location and geofence result, then verified and synced in the order it happened when the signal returns. Nothing is lost, nothing is counted twice, and a blocked attempt is kept with its reason.' },
@@ -49,10 +51,12 @@ const faqs = [
       <h2>The data center build-out is pulling crews from every jobsite.</h2>
       <p class="lede">Data centers, the power to run them and the plants that supply them need electricians, ironworkers, welders and laborers faster than the trades can train them. Every contractor is now competing for the same people. The ones who find a worker, get them site-ready and keep them fastest win the work.</p>
       <ProblemStats dark items={[
+        { big: '~$935B', text: 'in 2027 capital spending expected from the four biggest cloud companies: Google, Amazon, Microsoft and Meta. That’s the conservative consensus.', src: 'io_capex' },
         { big: '456,000', text: 'net new construction workers the industry must attract in 2027.', src: 'abc' },
         { big: '1,500', text: 'skilled tradespeople to build a single 250,000 sq ft data center.', src: 'pwc_ai' },
         { big: '58%', text: 'of construction firms say data center projects are increasing competition for workers.', src: 'agc_dc' },
       ]} />
+      <p class="capex-note">2027 consensus for the four: Google about $284.8B, Amazon $256.5B, Microsoft $207.6B and Meta $185.6B (MarketScreener, August 2026).<sup class="src-sup"><a href={`#src-${S.n('io_capex')}`}>{S.n('io_capex')}</a></sup> Later analyst tallies for the same four run above $1 trillion.<sup class="src-sup"><a href={`#src-${S.n('va_capex')}`}>{S.n('va_capex')}</a></sup></p>
     </div>
   </section>
 
@@ -70,6 +74,8 @@ const faqs = [
     </div>
   </section>
 
+  <CfoBand />
+
   <section class="section" id="how">
     <div class="wrap">
       <span class="eyebrow">How WorkCrews solves it</span>
@@ -84,13 +90,14 @@ const faqs = [
         ))}
       </ol>
       <div class="hw-numbers">
-        <p><b>15 minutes</b> saved per worker a month covers WorkCrews, at $40 an hour.</p>
         <p><b>30%, not 6%:</b> on qualifying energy projects, the wage and apprentice records behind every hour can lift the tax credit five-fold.<sup class="src-sup"><a href={`#src-${S.n('irs_7220')}`}>{S.n('irs_7220')}</a></sup></p>
-        <p><b>Up to 5%</b> of payroll is paid for hours nobody can confirm, by industry estimate.<sup class="src-sup"><a href={`#src-${S.n('apa')}`}>{S.n('apa')}</a></sup></p>
+        <p><b>What it costs</b>No price list. <a href="#demo">Talk to us</a>, and we’ll size it on your own crews and sites.</p>
       </div>
       <p class="hw-more">About a third of the construction workforce is Hispanic, and around 60% in Texas and California.<sup class="src-sup"><a href={`#src-${S.n('nahb')}`}>{S.n('nahb')}</a></sup> <a href="/platform/">See the whole platform →</a></p>
     </div>
   </section>
+
+  <RecentWork />
 
   <ClockInWays />
 
@@ -120,7 +127,7 @@ const faqs = [
       <div>
         <span class="eyebrow">Talk to us</span>
         <h2>See WorkCrews on your own crews.</h2>
-        <p class="lede">A 30-minute demo shaped around your sites, systems and labor rules. Then prove it in 90 days on two of your own sites.</p>
+        <p class="lede">A 30-minute demo shaped around your sites, systems and labor rules. Then prove it in 90 days in your setting.</p>
         <p class="fw-alt">Want a look first? <a href="/demo/">Try the worker app demo</a> or <a href={site.diagnosticUrl}>run the 5-minute diagnostic</a>.</p>
       </div>
       <form class="fw-form" name="demo" method="POST" action="/demo-thanks/" data-netlify="true" netlify-honeypot="bot-field">
@@ -251,7 +258,9 @@ const faqs = [
   .hw-steps { list-style: none; padding: 0; margin: 32px 0 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; }
   @media (max-width: 1200px) { .hw-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   @media (max-width: 1000px) { .hw-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  .hw-numbers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 24px; }
+  .capex-note { margin: 16px 0 0; font-size: .85rem; color: #9FB2C6; max-width: 900px; }
+  .capex-note a { color: #C9D6E3; }
+  .hw-numbers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 24px; }
   .hw-numbers p { margin: 0; background: var(--bg-soft); border-left: 4px solid var(--lime); border-radius: 10px; padding: 16px 18px; color: var(--text); font-size: .98rem; line-height: 1.45; }
   .hw-numbers b { display: block; font-size: 1.35rem; color: var(--navy); margin-bottom: 4px; }
   @media (max-width: 860px) { .hw-numbers { grid-template-columns: 1fr; } }

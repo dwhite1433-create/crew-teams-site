@@ -14,11 +14,11 @@ const systems = [
   { name: 'ERP, Procore & certified payroll', dir: 'Both', lead: 'Labor data where finance and operations already look, including Procore.', flows: ['Job, site and cost codes in', 'Labor hours and cost by job out', 'Hours and wages by trade for certified payroll'] },
 ];
 const named = [
-  { name: 'Paylocity', status: 'Designed', d: 'Verified hours sent as Paylocity’s punch-file import.' },
-  { name: 'ADP Workforce Now', status: 'Planned', d: 'Workers in, verified hours out.' },
-  { name: 'Sage 100 / 300 CRE', status: 'Planned', d: 'Job and cost codes in, labor hours and cost by job out, for contractors on Sage.' },
-  { name: 'Procore', status: 'Planned', d: 'Daily manpower and verified hours by crew and cost code into the project, so foremen don’t enter time twice.' },
-  { name: 'Viewpoint Vista, Foundation, CMiC', status: 'Planned', d: 'Job and cost codes in; labor hours, cost and certified payroll data by job out.' },
+  { name: 'Paylocity', status: 'Built to connect', d: 'Built to send verified hours as Paylocity’s punch-file import.' },
+  { name: 'ADP Workforce Now', status: 'Built to connect', d: 'Built to bring workers in and send verified hours out.' },
+  { name: 'Sage 100 / 300 CRE', status: 'Built to connect', d: 'Built to bring job and cost codes in and send labor hours and cost by job out, for contractors on Sage.' },
+  { name: 'Procore', status: 'Built to connect', d: 'Built to use schedules and work from Procore to set who’s needed, where and when, then send daily manpower and verified hours back by crew and cost code, so foremen don’t enter time twice.' },
+  { name: 'Viewpoint Vista, Foundation, CMiC', status: 'Built to connect', d: 'Built to bring job and cost codes in and send labor hours, cost and certified payroll data by job out.' },
   { name: 'Any payroll', status: 'Available', d: 'A clean export of verified hours by worker, job and wage class, in the layout your payroll imports.' },
 ];
 const steps = [
@@ -39,7 +39,7 @@ import Partners from '../components/Partners.astro';
   <section class="section"><div class="wrap"><span class="eyebrow">How WorkCrews solves it · What moves, and which way</span><h2>Three connections cover most operators.</h2><div class="flowrow">{systems.map(s => <div><span class="dir">{s.dir}</span><h3>{s.name}</h3><p style="color:var(--muted);margin:6px 0 0">{s.lead}</p><ul>{s.flows.map(f => <li>{f}</li>)}</ul></div>)}</div></div></section>
   <section class="section soft"><div class="wrap"><span class="eyebrow">How we connect</span><h2>Mapped, tested, then live.</h2><div class="numbered">{steps.map(s => <div><h3>{s.t}</h3><p>{s.d}</p></div>)}</div></div></section>
   <section class="section soft"><div class="wrap"><span class="eyebrow">Named connections</span><h2>The connections operators ask for most.</h2>
-    <div class="in-named">{named.map(n => <div><h3>{n.name}</h3><p>{n.d}</p></div>)}</div>
+    <div class="in-named">{named.map(n => <div><span class={`in-st${n.status === 'Available' ? ' in-live' : ''}`}>{n.status}</span><h3>{n.name}</h3><p>{n.d}</p></div>)}</div>
     <p class="in-fine">Each connection is tested with a real pay period before go-live.</p>
   </div></section>
   <Faq items={faqs} title="What operators ask about integrations." />
@@ -52,6 +52,8 @@ import Partners from '../components/Partners.astro';
   @media (max-width: 560px) { .in-named { grid-template-columns: 1fr; } }
   .in-named > div { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 16px; }
   .in-named h3 { margin: 8px 0 4px; font-size: 1.05rem; }
+  .in-st { display: inline-block; font-size: .68rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; border-radius: 999px; padding: 3px 9px; background: var(--bg-soft); color: var(--muted); border: 1px solid var(--line); }
+  .in-st.in-live { background: var(--navy); color: var(--lime); border-color: var(--navy); }
   .in-named p { margin: 0; color: var(--muted); font-size: .92rem; }
   .in-st { font-size: .72rem; font-weight: 700; border-radius: 4px; padding: 3px 7px; background: #EEF1FF; color: #1E63A5; }
   .in-available { background: #E9FBF0; color: #1E6B2E; }

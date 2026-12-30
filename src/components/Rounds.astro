@@ -13,6 +13,7 @@ const rounds = [
     <span class="eyebrow">Rounds and checkpoints</span>
     <h2>Prove every round, not just the shift.</h2>
     <p class="lede">Security officers, maintenance techs and plant operators tap their phone on a beacon at each checkpoint. Missed checkpoints show up for the supervisor, and clients get a record of every round. It works with no signal, and location is kept only while the worker is clocked in.</p>
+    <p class="rnd-next"><b>Next zone, next job.</b> WorkCrews is built so time follows the technician to the next zone or job: a tap at the next beacon is built to move the hours with them, with no new clock-in.</p>
     <div class="rnd">
       {rounds.map(r => (
         <div>
@@ -27,5 +28,6 @@ const rounds = [
   .rnd { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 26px; }
   @media (max-width: 1000px) { .rnd { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 560px) { .rnd { grid-template-columns: 1fr; } }
+  .rnd-next { margin: 14px 0 0; max-width: 760px; background: #fff; border-left: 4px solid var(--lime); border-radius: 8px; padding: 12px 16px; color: var(--text); }
   .rnd p { margin: 10px 0 0; font-weight: 600; color: var(--navy); }
 </style>

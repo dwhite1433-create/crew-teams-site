@@ -2,7 +2,7 @@
 import Layout from '../layouts/Site.astro';
 import Sources from '../components/Sources.astro';
 import { sources } from '../data/sources.js';
-const S = sources(['apa', 'nucleus', 'irs_7220', 'wotc_kpmg', 'wotc_elig', 'wotc_cleared', 'wotc_bill', 'osha_pen', 'dol_whd', 'abc']);
+const S = sources(['nucleus', 'irs_7220', 'wotc_kpmg', 'wotc_elig', 'wotc_cleared', 'wotc_bill', 'osha_pen', 'dol_whd', 'abc']);
 const sup = (id) => S.n(id);
 ---
 <Layout section={true} active="start" cta={false} title="Field labor savings diagnostic | WorkCrews">
@@ -252,9 +252,9 @@ const sup = (id) => S.n(id);
 (function(){
 const $=id=>document.getElementById(id);
 const SCEN={
-  low:{label:'Conservative',cap:0.6,time:0.02,note:'60% of each gap closed; time leakage at the 2% floor of the industry estimate range.'},
-  base:{label:'Base',cap:0.8,time:0.03,note:'80% of each gap closed; time leakage at 3%, inside the 2–5% industry estimate range.'},
-  high:{label:'Stretch',cap:1.0,time:0.05,note:'Full gap closed; time leakage at 5%, the top of the industry estimate range.'}
+  low:{label:'Conservative',cap:0.6,time:0.02,note:'60% of each gap closed; time leakage at 2%.'},
+  base:{label:'Base',cap:0.8,time:0.03,note:'80% of each gap closed; time leakage at 3%.'},
+  high:{label:'Stretch',cap:1.0,time:0.05,note:'Full gap closed; time leakage at 5%.'}
 };
 const RATES={elig:15,credit:2400,pmax:35,disallow:10,mult:80,early:30,repl:4000,redux:15,invest:0};
 const DIMS=[
@@ -318,7 +318,7 @@ function buildAssume(){
   <div class="arith" style="border-top:0"><h4>How a score becomes money</h4>
     <p>Each lever has a <b>gap</b>: 0% at the best state, 100% at the worst, evenly spaced. Value = full exposure × gap × <b>capture rate</b>, where capture is the share of the gap WorkCrews is assumed to close (60 / 80 / 100% by scenario). Credit lines are sized on the credits themselves, not on payroll, so the same dollar is never counted twice.</p></div>
   <div class="arith"><h4>01 · Hire: WOTC screening · contingent</h4>
-    <p>Hires × eligible share × credit per hire × gap × capture. The credit is 40% of first-year wages up to $6,000, so <b>$2,400 is the maximum</b> for the main target groups ($9,600 for certain veterans)<sup class="src-sup"><a href="#src-4">4</a></sup>. Published eligibility runs 20–30% of hourly hires<sup class="src-sup"><a href="#src-5">5</a></sup>; the 15% default is deliberately conservative. Authorization lapsed for hires after December 31, 2025, but 2025 hires still earn the credit on first-year wages<sup class="src-sup"><a href="#src-6">6</a></sup>. A bipartisan bill would renew it retroactively from January 1, 2026 at a 50% rate<sup class="src-sup"><a href="#src-7">7</a></sup>. It is shown hatched and kept out of the headline until renewal; screening now preserves the 28-day certification window. <b>Not in the annual totals:</b> 2025 hires still earn the credit through their first year, a one-time value. Ask your tax advisor to confirm those certifications.</p>
+    <p>Hires × eligible share × credit per hire × gap × capture. The credit is 40% of first-year wages up to $6,000, so <b>$2,400 is the maximum</b> for the main target groups ($9,600 for certain veterans)<sup class="src-sup"><a href="#src-3">3</a></sup>. Published eligibility runs 20–30% of hourly hires<sup class="src-sup"><a href="#src-4">4</a></sup>; the 15% default is deliberately conservative. Authorization lapsed for hires after December 31, 2025, but 2025 hires still earn the credit on first-year wages<sup class="src-sup"><a href="#src-5">5</a></sup>. A bipartisan bill would renew it retroactively from January 1, 2026 at a 50% rate<sup class="src-sup"><a href="#src-6">6</a></sup>. It is shown hatched and kept out of the headline until renewal; screening now preserves the 28-day certification window. <b>Not in the annual totals:</b> 2025 hires still earn the credit through their first year, a one-time value. Ask your tax advisor to confirm those certifications.</p>
     <div class="rates"><label>Eligible hires % <input type="number" id="a-elig" min="0" max="100" step="1"></label><label>Credit / hire $ (max $2,400; typical realized $1,000–$2,150) <input type="number" id="a-cred" min="0" max="9600" step="100"></label></div></div>
   <div class="arith"><h4>02 · Qualify: Training substantiation · credit protected</h4>
     <p>Records don’t create a credit; they keep one. Value = credits claimed (project credits, plus WOTC if counted) × share disallowed when records are missing × gap × capture. The IRS requires specific recordkeeping to claim the increased credit amounts, and a claim that cannot be evidenced is a claim that gets disallowed. No published disallowance rate exists; set it from what your advisers have seen.</p>
@@ -327,9 +327,9 @@ function buildAssume(){
     <p>Projects beginning construction on or after 1 January 2024 must have apprentices work <b>at least 15% of total labor hours</b>, follow the registered program’s apprentice-to-journeyworker ratio, and employ <b>at least one qualified apprentice on any crew of four or more</b>. Missing prevailing wage and apprenticeship drops the clean-energy credit to its base rate, one fifth of the full amount, so <b>80% of the credit is at stake</b>. Exposure = project credits × 80% × chance of a miss at the worst state × gap × capture. The miss probability is an assumption to set with your team.</p>
     <div class="rates"><label>Miss probability at worst state % <input type="number" id="a-pmax" min="0" max="100" step="5"></label></div></div>
   <div class="arith"><h4>04 · Work: Time capture · cash</h4>
-    <p>Payroll × leakage rate × gap × capture. Industry estimates put unverified time at <b>2–5% of wages</b>; the conservative case sits on the 2% floor, so the number only moves one way once a site is measured. Industry estimates put hours nobody can confirm at up to 5% of gross payroll<sup class="src-sup"><a href="#src-1">1</a></sup>, and one worker clocking in for another at 2.2%<sup class="src-sup"><a href="#src-2">2</a></sup>: corroboration for the range, not a guarantee for your sites.</p></div>
+    <p>Payroll × leakage rate × gap × capture. The cases use <b>2%, 3% and 5% of wages</b> as assumptions to replace with your own measured number. The conservative 2% sits just under the 2.2% one study puts on one worker clocking in for another alone<sup class="src-sup"><a href="#src-1">1</a></sup>: a reference point, not a guarantee for your sites.</p></div>
   <div class="arith"><h4>05 · Exit: Early turnover · cost avoided</h4>
-    <p>Hires × share who leave in their first 90 days × cost to replace each one × share of those exits that earlier warning could prevent × gap × capture. Only early exits are counted, because that is where attendance and hours data gives a usable warning. All three rates are assumptions to set with your team; replacement cost should include recruiting, onboarding, training and lost output. For context, construction must attract 349,000 net new workers in 2026<sup class="src-sup"><a href="#src-10">10</a></sup>, so a trained worker who stays is worth more each year.</p>
+    <p>Hires × share who leave in their first 90 days × cost to replace each one × share of those exits that earlier warning could prevent × gap × capture. Only early exits are counted, because that is where attendance and hours data gives a usable warning. All three rates are assumptions to set with your team; replacement cost should include recruiting, onboarding, training and lost output. For context, construction must attract 349,000 net new workers in 2026<sup class="src-sup"><a href="#src-9">9</a></sup>, so a trained worker who stays is worth more each year.</p>
     <div class="rates"><label>Leave in 90 days % <input type="number" id="a-early" min="0" max="100" step="5"></label><label>Replacement cost $ <input type="number" id="a-repl" min="0" step="500"></label><label>Avoidable % <input type="number" id="a-redux" min="0" max="100" step="5"></label></div></div>
   <div class="arith"><h4>Platform cost</h4>
     <p>A single year-one figure covering licence and setup, used only to net the case down and to produce the return and payback above. Enter the figure from your own quote; <b>no price is assumed here</b>, and commercial terms are set with you, not on this page.</p>
@@ -401,7 +401,7 @@ function calc(){
     {n:'Apprenticeship ratio',t:'Credit protected',e:'Assumption',v:ratio,w:'Wave 1',why:'Largest single exposure when project credits are material; a slip is only fixable while the job is running.'},
     {n:'Training substantiation',t:'Credit protected',e:'Assumption',v:train,w:'Wave 2',why:'Falls out of the same rollout at no extra effort; its value is defending the credits above.'},
     {n:'Early turnover',t:'Cost avoided',e:'Assumption',v:exitV,w:'Wave 2',why:'Runs on the same attendance and hours data as time capture; the value grows with turnover.'},
-    {n:'WOTC screening',t:'Contingent',e:'Pending renewal',v:wotc,w:'Wave 3',why:wotcOn?'Credit is live: add screening to onboarding at every site.':'Screen now to keep the option; claim only if Congress restores the credit.'}
+    {n:'WOTC screening',t:'Contingent',e:'Pending renewal',v:wotc,w:'Wave 3',why:wotcOn?'Credit is live: add screening to onboarding at every site.':'Screened and tracked now, ready to claim if it’s reinstated.'}
   ].sort((a,b)=>(a.w>b.w)-(a.w<b.w)||b.v-a.v);
   $('rank').innerHTML=ranked.map(r=>`<tr><td><b>${r.n}</b></td><td>${r.t}</td><td>${r.e}</td><td class="num">${fmt(r.v)}</td><td class="wave">${r.w}</td><td>${r.why}</td></tr>`).join('');
 

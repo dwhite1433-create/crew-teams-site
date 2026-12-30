@@ -1,0 +1,130 @@
+---
+// Recent product work (Dec 30, Eng lead brief item 4). Short screens drawn in HTML from the product,
+// demo data and made-up names only, no faces.
+---
+<section class="section soft" id="in-the-product">
+  <div class="wrap">
+    <span class="eyebrow">In the product</span>
+    <h2>Small moments that keep a crew working, and keep the cost in view.</h2>
+    <div class="rw-grid">
+
+      <figure class="rw">
+        <div class="rw-screen rw-phone">
+          <div class="rw-bar"><b>Your offer</b><span>Demo</span></div>
+          <div class="rw-card">
+            <span class="rw-k">Controls technician II</span>
+            <div class="rw-row"><span>Pay rate</span><b>$38.50/h</b></div>
+            <div class="rw-row"><span>Starts</span><b>Mon, Jan 11, 6:30</b></div>
+            <div class="rw-row"><span>Where</span><b>Campus North, C</b></div>
+          </div>
+          <div class="rw-card">
+            <span class="rw-k">Your cards</span>
+            <div class="rw-chk">OSHA-10</div><div class="rw-chk">NFPA 70E</div><div class="rw-chk">Site badge</div>
+          </div>
+          <div class="rw-card rw-crew"><span class="rw-k">Your crew</span><p>Foreman T. Alvarez · crew of 5</p></div>
+          <div class="rw-btn">Accept and sign</div>
+        </div>
+        <figcaption><b>Hire to first shift</b>The offer, the pay rate, the cards and the crew, on one screen. A yes takes them to day one.</figcaption>
+      </figure>
+
+      <figure class="rw">
+        <div class="rw-screen rw-console">
+          <div class="rw-bar"><b>Overtime this week</b><span>Wed</span></div>
+          <div class="rw-alert">3 people head into overtime by Friday</div>
+          <div class="rw-line"><span>R. Ibáñez</span><i style="--w:96%"></i><b>46 h</b></div>
+          <div class="rw-line"><span>K. Dorsey</span><i style="--w:90%"></i><b>44 h</b></div>
+          <div class="rw-line"><span>M. Okafor</span><i style="--w:84%"></i><b>42 h</b></div>
+          <div class="rw-line rw-ok"><span>J. Lindell</span><i style="--w:62%"></i><b>31 h</b></div>
+          <div class="rw-note"><span class="rw-built">Built to suggest</span>Move Friday’s shift to J. Lindell? Saves 8 h at 1.5×.</div>
+        </div>
+        <figcaption><b>Overtime seen mid-week</b>Forecast from the hours already worked, while there’s still time to move a shift.</figcaption>
+      </figure>
+
+      <figure class="rw">
+        <div class="rw-screen rw-phone rw-dark">
+          <span class="rw-k rw-lime">On the clock</span>
+          <div class="rw-timer">4:12:08</div>
+          <div class="rw-sub">Lab B · Level 2 · Air handlers</div>
+          <div class="rw-break"><b>Meal break due by 11:30 AM</b><span>18 min left</span><i></i></div>
+          <div class="rw-btn rw-btn-lime">Start meal break</div>
+        </div>
+        <figcaption><b>Break reminders on the phone</b>A reminder before the break is due, so nobody misses one and nobody owes a penalty.</figcaption>
+      </figure>
+
+      <figure class="rw">
+        <div class="rw-screen rw-console">
+          <div class="rw-bar"><b>Crew now</b><span class="rw-live">Live</span></div>
+          <div class="rw-stats"><div><b>18</b><span>On site</span></div><div><b>2</b><span>On break</span></div><div><b>1</b><span>Late</span></div></div>
+          <div class="rw-p"><i class="on"></i><span>D. Reyes</span><em>Bldg C · since 6:24</em></div>
+          <div class="rw-p"><i class="on"></i><span>A. Novak</span><em>Data hall 2 · since 6:31</em></div>
+          <div class="rw-p"><i class="brk"></i><span>L. Huang</span><em>On break · 9 min</em></div>
+          <div class="rw-p"><i class="late"></i><span>S. Patel</span><em>Not in · shift 7:00</em></div>
+        </div>
+        <figcaption><b>Crew now, live</b>Who’s on site, on break or missing, by building, without a phone call.</figcaption>
+      </figure>
+
+      <figure class="rw">
+        <div class="rw-screen rw-phone rw-sms">
+          <div class="rw-bar"><b>WorkCrews</b><span>Texto</span></div>
+          <div class="rw-msg">Turno abierto mañana: Campus Norte, Edif. C, 6:30–3:00, $38.50/h. ¿Lo tomas? Responde SÍ o NO.</div>
+          <div class="rw-msg rw-me">SÍ</div>
+          <div class="rw-msg">Listo, es tuyo. Te esperamos a las 6:30. Trae tu credencial del sitio.</div>
+        </div>
+        <figcaption><b>Open shifts by text, in Spanish</b>Offered in the worker’s language, answered with one word, no app needed.</figcaption>
+      </figure>
+
+    </div>
+    <p class="rw-fine">Illustrative screens · demo data</p>
+  </div>
+</section>
+<style>
+  .rw-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; margin-top: 28px; }
+  @media (max-width: 1200px) { .rw-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 760px) { .rw-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 520px) { .rw-grid { grid-template-columns: 1fr; } }
+  .rw { margin: 0; display: flex; flex-direction: column; gap: 12px; }
+  .rw figcaption { font-size: .92rem; color: var(--muted); line-height: 1.45; }
+  .rw figcaption b { display: block; color: var(--navy); font-size: 1rem; margin-bottom: 2px; }
+  .rw-screen { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 14px; min-height: 300px; display: flex; flex-direction: column; gap: 8px; font-size: .8rem; color: var(--text); box-shadow: var(--shadow); }
+  .rw-phone { border-radius: 24px; border: 6px solid var(--navy); }
+  .rw-dark { background: var(--navy); color: #fff; }
+  .rw-bar { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--line); padding-bottom: 6px; }
+  .rw-bar b { color: var(--navy); font-size: .9rem; }
+  .rw-bar span { color: var(--muted); font-size: .72rem; }
+  .rw-card { background: var(--bg-soft); border-radius: 10px; padding: 8px 10px; display: grid; gap: 4px; }
+  .rw-k { font-size: .64rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--green); }
+  .rw-lime { color: var(--lime); }
+  .rw-row { display: flex; justify-content: space-between; gap: 8px; }
+  .rw-row span { color: var(--muted); }
+  .rw-row b { color: var(--navy); text-align: right; }
+  .rw-chk::before { content: '✓ '; color: var(--green); font-weight: 800; }
+  .rw-crew p { margin: 0; }
+  .rw-btn { margin-top: auto; background: var(--navy); color: #fff; text-align: center; border-radius: 999px; padding: 8px; font-weight: 700; }
+  .rw-btn-lime { background: var(--lime); color: var(--navy); }
+  .rw-alert { background: #FFF3C4; color: #4A3B00; border-radius: 8px; padding: 6px 8px; font-weight: 700; }
+  .rw-line { display: grid; grid-template-columns: 64px 1fr 34px; align-items: center; gap: 6px; }
+  .rw-line i { height: 8px; border-radius: 4px; background: linear-gradient(90deg, var(--navy) var(--w), var(--line) var(--w)); }
+  .rw-line:not(.rw-ok) i { background: linear-gradient(90deg, #C9861A var(--w), var(--line) var(--w)); }
+  .rw-line b { text-align: right; color: var(--navy); }
+  .rw-built { display: block; font-size: .62rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--green); margin-bottom: 2px; }
+  .rw-note { margin-top: auto; background: var(--bg-soft); border-left: 3px solid var(--lime); border-radius: 6px; padding: 6px 8px; }
+  .rw-timer { font-size: 2rem; font-weight: 800; letter-spacing: -.02em; }
+  .rw-sub { color: #C9D6E3; }
+  .rw-break { background: rgba(255,255,255,.08); border-radius: 10px; padding: 8px 10px; display: grid; gap: 4px; }
+  .rw-break span { color: var(--lime); }
+  .rw-break i { height: 6px; border-radius: 3px; background: linear-gradient(90deg, var(--lime) 85%, rgba(255,255,255,.2) 85%); }
+  .rw-live { color: var(--green) !important; font-weight: 800; }
+  .rw-live::before { content: '● '; }
+  .rw-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; text-align: center; }
+  .rw-stats div { background: var(--bg-soft); border-radius: 8px; padding: 6px 2px; }
+  .rw-stats b { display: block; font-size: 1.2rem; color: var(--navy); }
+  .rw-stats span { color: var(--muted); font-size: .68rem; }
+  .rw-p { display: grid; grid-template-columns: 10px 1fr; column-gap: 6px; align-items: center; }
+  .rw-p i { width: 8px; height: 8px; border-radius: 50%; background: var(--green); }
+  .rw-p i.brk { background: #C9861A; } .rw-p i.late { background: var(--red); }
+  .rw-p span { font-weight: 700; color: var(--navy); }
+  .rw-p em { grid-column: 2; font-style: normal; color: var(--muted); font-size: .72rem; }
+  .rw-msg { background: var(--bg-soft); border-radius: 12px 12px 12px 4px; padding: 8px 10px; max-width: 90%; line-height: 1.4; }
+  .rw-me { align-self: flex-end; background: var(--navy); color: #fff; border-radius: 12px 12px 4px 12px; font-weight: 700; }
+  .rw-fine { margin: 18px 0 0; font-size: .8rem; color: var(--muted); }
+</style>
