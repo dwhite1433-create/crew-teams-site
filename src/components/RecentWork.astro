@@ -2,7 +2,7 @@
 // Recent product work (Dec 30, Eng lead brief item 4). Short screens drawn in HTML from the product,
 // demo data and made-up names only, no faces.
 ---
-<section class="section soft" id="in-the-product">
+<section class="section" id="in-the-product">
   <div class="wrap">
     <span class="eyebrow">In the product</span>
     <h2>Small moments that keep a crew working, and keep the cost in view.</h2>
@@ -64,6 +64,18 @@
       </figure>
 
       <figure class="rw">
+        <div class="rw-screen rw-phone rw-mb">
+          <div class="rw-bar"><b>Morning brief</b><span>Pier 4 Electrical</span></div>
+          <div class="rw-mbs"><span class="rw-k">Today’s toolbox talk</span><p>Ladders: three points of contact</p></div>
+          <div class="rw-mbs"><span class="rw-k">Since the last one</span><p>4 of 5 read it</p></div>
+          <div class="rw-mbs"><span class="rw-k">Concerns</span><p>1 done: tell the crew what was done <em class="rw-done">Done</em></p></div>
+          <div class="rw-mbs"><span class="rw-k">First day</span><p>Andre W.</p></div>
+          <div class="rw-mbs"><span class="rw-k">To thank</span><p>Kim T. picked up a shift at short notice.</p></div>
+        </div>
+        <figcaption><b>The foreman’s morning brief</b>The talk to give, what was done about last week’s concerns, who’s new and who to thank, before the crew starts.</figcaption>
+      </figure>
+
+      <figure class="rw">
         <div class="rw-screen rw-phone rw-sms">
           <div class="rw-bar"><b>WorkCrews</b><span>Texto</span></div>
           <div class="rw-msg">Turno abierto mañana: Campus Norte, Edif. C, 6:30–3:00, $38.50/h. ¿Lo tomas? Responde SÍ o NO.</div>
@@ -78,8 +90,11 @@
   </div>
 </section>
 <style>
-  .rw-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; margin-top: 28px; }
-  @media (max-width: 1200px) { .rw-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .rw-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 28px; }
+  .rw-mbs { border-bottom: 1px solid var(--line); padding-bottom: 5px; }
+  .rw-mbs:last-child { border-bottom: 0; }
+  .rw-mbs p { margin: 1px 0 0; }
+  .rw-done { font-style: normal; font-size: .64rem; font-weight: 700; background: #DDF3E4; color: #1C6B3A; border-radius: 999px; padding: 1px 6px; margin-left: 4px; }
   @media (max-width: 760px) { .rw-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 520px) { .rw-grid { grid-template-columns: 1fr; } }
   .rw { margin: 0; display: flex; flex-direction: column; gap: 12px; }

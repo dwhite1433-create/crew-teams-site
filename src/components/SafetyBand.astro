@@ -1,0 +1,29 @@
+---
+// Safety band (Dan, Dec 31). Figures from BLS CFOI 2024; "built to" for what isn't live.
+import ProblemStats from './ProblemStats.astro';
+const cards = [
+  { h: 'Toolbox talks that count.', t: 'Given from the foreman’s phone, with who attended, verified, in English and Spanish. Concerns raised at the talk get an owner and get closed, and the crew hears what was done.' },
+  { h: 'Hurt or unsafe today?', t: 'One question at clock-out. A yes is built to reach a person the same day.' },
+  { h: 'Who’s on site, when it matters.', t: 'Built to run a muster roll call by zone, with an evacuation alert people tap to acknowledge. It supports your emergency plan; it doesn’t replace it.' },
+];
+---
+<section class="section dark" id="safety">
+  <div class="wrap">
+    <span class="eyebrow">Safety</span>
+    <h2>Everyone home tonight, and proof you looked after them.</h2>
+    <ProblemStats dark items={[
+      { big: '1,034', text: 'construction workers died on the job in 2024, the most of any private industry.', src: 'bls_cfoi' },
+      { big: '865', text: 'deaths in transportation and warehousing, the next highest.', src: 'bls_cfoi' },
+    ]} />
+    <div class="sf-grid">
+      {cards.map((c) => <article><h3>{c.h}</h3><p>{c.t}</p></article>)}
+    </div>
+  </div>
+</section>
+<style>
+  .sf-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 22px; }
+  @media (max-width: 900px) { .sf-grid { grid-template-columns: 1fr; } }
+  .sf-grid article { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); border-radius: 12px; padding: 20px; }
+  .sf-grid h3 { margin: 0 0 6px; color: #fff; font-size: 1.1rem; }
+  .sf-grid p { margin: 0; color: #C9D6E3; font-size: .95rem; line-height: 1.5; }
+</style>
