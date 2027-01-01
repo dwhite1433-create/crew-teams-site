@@ -1,0 +1,28 @@
+---
+// Why WorkCrews (Dan, Dec 31): six cards, words as given.
+const cards = [
+  { h: 'Verified people, offline.', t: 'A selfie confirms who’s on site and that their certs are current, with or without signal. Punches sync in the order they happened.' },
+  { h: 'Job posting to paycheck.', t: 'Hire, onboard, schedule, verify and pay in one app, so nothing is re-keyed.' },
+  { h: 'Built on motivation science.', t: 'Schedules they can plan around, pay they understand, thanks from the foreman who saw the hard day.' },
+  { h: 'AI that drafts; the foreman decides.', t: 'CARI™ does the daily follow-up and drafts the plan. Nothing goes out without a person’s yes.' },
+  { h: 'Configured, not coded.', t: 'Prevailing wage, apprentice ratios, break rules and your workflows are settings, not a software project.' },
+  { h: 'Delivered with partners.', t: 'Run it yourself, or with alliant’s managed services and the payroll systems you already use.' },
+];
+---
+<section class="section soft" id="why-workcrews">
+  <div class="wrap">
+    <span class="eyebrow">Why WorkCrews</span>
+    <h2 class="ww-h">WorkCrews gets the right crew there, proves the hours, and keeps them coming back.</h2>
+    <div class="ww-grid">
+      {cards.map((c) => <article><h3>{c.h}</h3><p>{c.t}</p></article>)}
+    </div>
+  </div>
+</section>
+<style>
+  .ww-h { max-width: 980px; text-wrap: balance; }
+  .ww-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 28px; }
+  @media (max-width: 900px) { .ww-grid { grid-template-columns: 1fr; } }
+  .ww-grid article { background: #fff; border: 1px solid var(--line); border-top: 4px solid var(--lime); border-radius: 12px; padding: 20px; }
+  .ww-grid h3 { margin: 0 0 6px; color: var(--navy); font-size: 1.1rem; }
+  .ww-grid p { margin: 0; color: var(--muted); font-size: .95rem; line-height: 1.5; }
+</style>
